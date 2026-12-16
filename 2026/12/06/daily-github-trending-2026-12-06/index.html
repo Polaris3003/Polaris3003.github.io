@@ -1,0 +1,987 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/icon.JPG">
+  <link rel="icon" href="/img/icon.JPG">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Polaris">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="GITHUB TRENDING · 2026.12.06   本文采用 GitHub all-languages 日榜的 2026-12-06 快照：14 个候选中保留 8 个。今天的主线很清楚：本地推理正在从“能跑”走向桌面应用、硬件适配和 Agent 接入；与此同时，技能、生成式 UI、浏览器调试和密钥代理正在补齐 Agent 的执行边界。日榜 stars 只是注意力信号，许可证、硬件&#x2F;平">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2026-12-06 GitHub 热榜简报：本地推理下沉，Agent 工具链接上执行边界">
+<meta property="og:url" content="https://www.polarisac.top/2026/12/06/daily-github-trending-2026-12-06/index.html">
+<meta property="og:site_name" content="Polarisのblog">
+<meta property="og:description" content="GITHUB TRENDING · 2026.12.06   本文采用 GitHub all-languages 日榜的 2026-12-06 快照：14 个候选中保留 8 个。今天的主线很清楚：本地推理正在从“能跑”走向桌面应用、硬件适配和 Agent 接入；与此同时，技能、生成式 UI、浏览器调试和密钥代理正在补齐 Agent 的执行边界。日榜 stars 只是注意力信号，许可证、硬件&#x2F;平">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.polarisac.top/img/covers/pixiv-weekly/2026-11-15/pixiv-rank-005-151846278.jpg">
+<meta property="article:published_time" content="2026-12-06T01:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T02:03:04.343Z">
+<meta property="article:author" content="Polaris">
+<meta property="article:tag" content="LLM">
+<meta property="article:tag" content="GitHub">
+<meta property="article:tag" content="开源">
+<meta property="article:tag" content="MCP">
+<meta property="article:tag" content="本地推理">
+<meta property="article:tag" content="Agent Skills">
+<meta property="article:tag" content="Generative UI">
+<meta property="article:tag" content="端侧 AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.polarisac.top/img/covers/pixiv-weekly/2026-11-15/pixiv-rank-005-151846278.jpg">
+  
+  
+  
+  <title>2026-12-06 GitHub 热榜简报：本地推理下沉，Agent 工具链接上执行边界 - Polarisのblog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css">
+<link rel="stylesheet" href="//cdn.jsdelivr.net/gh/bynotes/texiao/source/css/shubiao.css# 鼠标指针.css">
+<link rel="stylesheet" href="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/scroll.css">
+<link rel="stylesheet" href="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/gradient.css">
+<link rel="stylesheet" href="//cdn.jsdelivr.net/gh/bynotes/texiao/source/css/gundongtiao.css# 滚动条颜色.css">
+<link rel="stylesheet" href="/css/cloudedGlass.css">
+<link rel="stylesheet" href="/css/mac.css">
+<link rel="stylesheet" href="/css/scrollAnimation.css">
+<link rel="stylesheet" href="/css/quantDoc.css">
+<link rel="stylesheet" href="/css/dailyBriefing.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"www.polarisac.top","root":"/","version":"1.9.7","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":"4619a4e86212bdbd71da264ccce66185","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":"TWgwMoIn138RL2suCBNDihzh-MdYXbMMI","app_key":"pVouTJxhL8gR9SmK3t9P5Vvn","server_url":null,"path":"window.location.pathname","ignore_local":true}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+    <!-- Baidu Analytics -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        var _hmt = _hmt || [];
+        (function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?4619a4e86212bdbd71da264ccce66185";
+          var s = document.getElementsByTagName("script")[0];
+          s.parentNode.insertBefore(hm, s);
+        })();
+      }
+    </script>
+  
+
+  
+    <!-- Google tag (gtag.js) -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        Fluid.utils.createScript("https://www.googletagmanager.com/gtag/js?id=", function() {
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', '');
+        });
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+  
+<!-- hexo injector head_end start --><script> let HEXO_MMEDIA_DATA = { js: [], css: [], aplayerData: [], metingData: [], artPlayerData: [], dplayerData: []}; </script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Polarisのblog" type="application/atom+xml">
+</head>
+
+
+<body><!-- hexo injector body_begin start --><div id="web_bg"></div><!-- hexo injector body_begin end -->
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Polaris</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/covers/pixiv-weekly/2026-10-25/pixiv-rank-008-150974592.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="2026-12-06 GitHub 热榜简报：本地推理下沉，Agent 工具链接上执行边界"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-06 09:00" pubdate>
+          2026年12月6日 上午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1.9k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          17 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="leancloud-page-views-container" class="post-meta" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="leancloud-page-views"></span> 次
+        </span>
+        
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">2026-12-06 GitHub 热榜简报：本地推理下沉，Agent 工具链接上执行边界</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <div class="briefing-masthead">
+<p class="briefing-masthead__eyebrow">
+GITHUB TRENDING · 2026.12.06
+</p>
+<p>
+本文采用 <a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">GitHub
+all-languages 日榜</a>的 2026-12-06 快照：14 个候选中保留 8
+个。今天的主线很清楚：本地推理正在从“能跑”走向桌面应用、硬件适配和 Agent
+接入；与此同时，技能、生成式 UI、浏览器调试和密钥代理正在补齐 Agent
+的执行边界。日榜 stars
+只是注意力信号，许可证、硬件/平台限制、数据暴露和可复核性才决定项目是否值得长期采用。
+</p>
+<div class="briefing-masthead__topics">
+<span>本地推理</span><span>Apple
+Silicon</span><span>端侧微调</span><span>Agent
+Skills</span><span>Generative UI</span><span>浏览器
+MCP</span><span>密钥边界</span><span>跨硬件运行时</span>
+</div>
+</div>
+<span id="more"></span>
+<h2 id="今日要点">今日要点</h2>
+<p>今天的榜单把“本地模型”拆成了三层：<a target="_blank" rel="noopener" href="https://github.com/ggml-org/llama.cpp#readme">llama.cpp</a>提供跨硬件的基础推理路径，<a target="_blank" rel="noopener" href="https://github.com/Niko1221/Strata#readme">Strata</a>和
+<a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth#readme">Unsloth</a>把安装、桌面交互、训练和
+Agent
+连接包装起来，<a target="_blank" rel="noopener" href="https://github.com/jundot/omlx#readme">oMLX</a>则针对
+Apple Silicon 的连续 batching 与分层 KV cache
+做了更窄但更深的优化。值得学习的不是“哪个模型最大”，而是如何把模型、硬件、API
+和工作流组合成可使用的产品。</p>
+<p>另一条主线是执行约束：<a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills#readme">mattpocock/skills</a>把工程判断写成可安装技能，<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme">OpenUI</a>把模型输出限制在组件契约，<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp#readme">Chrome
+DevTools MCP</a>把浏览器反馈接回 coding
+agent，<a target="_blank" rel="noopener" href="https://github.com/Infisical/infisical#readme">Infisical</a>则试图让
+Agent 通过代理获得短时凭据。Agent
+的价值越来越不在“能不能调用工具”，而在“调用什么、暴露什么、能否复盘”。</p>
+<h2 id="值得尝试">值得尝试</h2>
+<h3 id="infisicalinfisical"><a target="_blank" rel="noopener" href="https://github.com/Infisical/infisical#readme">Infisical/infisical</a></h3>
+<p>Infisical 把 secrets、证书、特权访问和 AI Agent access
+放进同一套安全基础设施；README 中的 Agent Vault
+通过代理在网络边界附加真实凭据，并为一次运行签发按访问包限定的时效会话。它适合平台工程师研究如何让
+Agent 调用 LLM、GitHub 或 Slack 等 API
+而不直接持有长期密钥；限制是主仓库虽按 MIT 发布，但 <code>ee</code>
+目录包含需要 Infisical 许可的企业功能，自托管还要承担
+Docker、升级和安全运营成本。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/Infisical/infisical">TypeScript</a>
+· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+499★</a>
+·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">31,991★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/Infisical/infisical/blob/main/LICENSE">MIT（<code>ee</code>
+目录另有许可边界）</a> · 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/Infisical/infisical/releases/tag/v0.167.23">v0.167.23（2026-12-04
+UTC）</a></p>
+<h3 id="jundotomlx"><a target="_blank" rel="noopener" href="https://github.com/jundot/omlx#readme">jundot/omlx</a></h3>
+<p>oMLX 是面向 Apple Silicon 的本地 LLM 推理服务器，提供连续
+batching、热内存与冷 SSD 分层 KV cache，并用 macOS 菜单栏应用管理模型和
+OpenAI 兼容 API。它适合有 M 系列 Mac、希望把本地模型接入 coding agent
+或同时服务文本、视觉、embedding 和 reranker 的开发者；限制是要求 macOS
+15+ 与 Apple Silicon，分布式多 Mac
+等能力仍标为实验性，模型格式和显存/统一内存条件也会影响实际效果。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/jundot/omlx">Python</a> ·
+日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+81★</a> ·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">24,500★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/jundot/omlx/blob/main/LICENSE">Apache-2.0</a>
+· 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/jundot/omlx/releases/tag/v0.8.5">v0.8.5（2026-12-04
+UTC）</a></p>
+<h3 id="unslothaiunsloth"><a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth#readme">unslothai/unsloth</a></h3>
+<p>Unsloth 将桌面应用、Web UI 和代码库合并成一套本地运行与训练入口，覆盖
+LLM、MLX、GGUF、扩散、音频等模型，并提供接入 Claude Code、Codex 和 MCP
+的路径。它适合想在自己的硬件上运行、微调和部署模型，同时保留 Agent
+工具调用或沙箱边界的开发者；限制是 README
+中的速度与显存收益属于项目自有表述，不能外推到所有模型和硬件，远程/LAN
+暴露时还必须审慎处理默认可用的服务端工具。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth">Python</a> ·
+日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+181★</a> ·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">81,241★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth/blob/main/LICENSE">Apache-2.0</a>
+· 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth/releases/tag/v0.1.929-beta">v0.1.929-beta（2026-12-04
+UTC）</a></p>
+<h3 id="mattpocockskills"><a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills#readme">mattpocock/skills</a></h3>
+<p>这个仓库把需求澄清、共享术语、TDD、调试、代码审查和交付等工程实践拆成小型、可组合的
+Agent Skills，并提供 Claude、Codex、Copilot、Gemini
+等宿主的安装方式。它适合希望把 coding agent
+从“直接生成代码”改造成可审阅工作流的个人开发者和团队；限制是它本质上是方法与技能集合，不是独立测试框架，宿主的自动更新、触发规则和权限模型仍决定最终行为，重复安装多个插件还可能造成技能重叠。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills">Shell</a> ·
+日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,125★</a>
+·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">340,534★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills/blob/main/LICENSE">MIT</a>
+·
+最近提交：<a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills/commit/f72828b1963140a33111a18bb3c4c64ebac305bc">f72828b（2026-12-05
+UTC）</a></p>
+<h3 id="niko1221strata"><a target="_blank" rel="noopener" href="https://github.com/Niko1221/Strata#readme">Niko1221/Strata</a></h3>
+<p>Strata 用桌面应用或终端命令把本地大模型部署到 Windows、Linux 和
+Mac，并通过 OpenAI/Anthropic 兼容 API 连接 Claude Code、Codex
+CLI、OpenCode
+等工具；首次启动会按显卡下载对应推理引擎。它适合想在消费级硬件上快速试用本地模型、又不想先搭一整套推理服务的开发者；限制是不同
+GPU、驱动和模型包的兼容性差异很大，README 将部分 AMD/Intel
+路径标为实验性，硬件能力不能只看安装是否成功。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/Niko1221/Strata">C++</a> ·
+日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+804★</a> ·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">52,052★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/Niko1221/Strata/blob/main/LICENSE">MIT</a>
+· 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/Niko1221/Strata/releases/tag/v0.2.28">v0.2.28（2026-12-05
+UTC）</a></p>
+<h3 id="ggml-orgllama.cpp"><a target="_blank" rel="noopener" href="https://github.com/ggml-org/llama.cpp#readme">ggml-org/llama.cpp</a></h3>
+<p>llama.cpp 以较少的部署依赖提供 LLM/MLLM 推理，既能通过
+<code>llama cli</code> 直接运行模型，也能启动 OpenAI 兼容的
+<code>llama serve</code>，并覆盖 Docker、Android、多 GPU
+和多模态等路径。它适合想理解本地推理底层边界、构建自己的模型服务或验证上层工具兼容性的工程师；限制是它更像基础运行时而不是开箱即用的桌面产品，模型量化、后端选择、编译参数和硬件调优仍需要自行判断。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/ggml-org/llama.cpp">C++</a> ·
+日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+173★</a> ·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">137,655★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/ggml-org/llama.cpp/blob/master/LICENSE">MIT</a>
+· 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1">v1.1.1（2026-12-04
+UTC）</a></p>
+<h3 id="thesysdevopenui"><a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme">thesysdev/openui</a></h3>
+<p>OpenUI 是面向生成式 UI 的全栈、跨框架方案：用紧凑且面向流式输出的
+OpenUI Lang 表达模型生成的组件，并提供 React、Vue、Svelte 和 Angular
+运行时及组件库。它适合构建 Agent
+UI、Copilot、动态表单或图表，希望把输出限制在允许组件集合内的前端团队；限制是
+token 效率和 benchmark
+结论来自项目自己的场景测试，实际收益仍受模型、组件契约和流式解析稳定性影响。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui">TypeScript</a>
+· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+964★</a>
+·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">18,258★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui/blob/main/LICENSE">MIT</a>
+· 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui/releases/tag/%40openuidev/devtools%400.3.2"><span class="citation" data-cites="openuidev/devtools">@openuidev/devtools</span><span class="citation" data-cites="0.3.2">@0.3.2</span>（2026-12-04
+UTC）</a></p>
+<h3 id="chromedevtoolschrome-devtools-mcp"><a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp#readme">ChromeDevTools/chrome-devtools-mcp</a></h3>
+<p>Chrome DevTools MCP 同时提供 MCP server 和 CLI，让 coding agent
+读取性能 trace、网络请求、截图、控制台与 source-mapped 错误，并借助
+Puppeteer
+做更可靠的浏览器自动化。它适合前端性能分析、可观察的网页调试和需要把真实浏览器反馈接回
+Agent 的工作流；限制是官方只支持 Google Chrome 与 Chrome for
+Testing，浏览器内容会暴露给 MCP 客户端，使用统计默认开启，需要按 README
+配置退出或在 CI 环境中显式控制。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp">TypeScript</a>
+· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+345★</a>
+·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">61,005★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE">Apache-2.0</a>
+· 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.15.0">chrome-devtools-mcp-v1.15.0（2026-12-02
+UTC）</a></p>
+<h2 id="快速浏览">快速浏览</h2>
+<div class="briefing-quick-list">
+<p><a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/Infisical/infisical#readme"><span class="briefing-quick-item__source">密钥边界 · TypeScript · +499/日 ·
+31,991★</span><span class="briefing-quick-item__body"><strong>Infisical/infisical</strong><small>用代理、限时会话和审计边界让
+Agent 调 API 而不持有长期密钥。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/jundot/omlx#readme"><span class="briefing-quick-item__source">Apple Silicon · Python · +81/日 ·
+24,500★</span><span class="briefing-quick-item__body"><strong>jundot/omlx</strong><small>用连续
+batching 和分层 KV cache 管理 Mac 上的本地模型服务。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth#readme"><span class="briefing-quick-item__source">本地训练 · Python · +181/日 ·
+81,241★</span><span class="briefing-quick-item__body"><strong>unslothai/unsloth</strong><small>把本地运行、微调、部署和
+Agent 接入放进桌面与 Web UI。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/mattpocock/skills#readme"><span class="briefing-quick-item__source">Agent Skills · Shell · +1,125/日 ·
+340,534★</span><span class="briefing-quick-item__body"><strong>mattpocock/skills</strong><small>把需求澄清、TDD、调试和交付实践变成可安装的
+Agent 技能。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/Niko1221/Strata#readme"><span class="briefing-quick-item__source">跨硬件运行时 · C++ · +804/日 ·
+52,052★</span><span class="briefing-quick-item__body"><strong>Niko1221/Strata</strong><small>用桌面或终端入口把本地模型接到多种消费级硬件和
+coding agent。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/ggml-org/llama.cpp#readme"><span class="briefing-quick-item__source">推理运行时 · C++ · +173/日 ·
+137,655★</span><span class="briefing-quick-item__body"><strong>ggml-org/llama.cpp</strong><small>以较少依赖提供本地
+LLM/MLLM 推理和 OpenAI 兼容服务。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme"><span class="briefing-quick-item__source">Generative UI · TypeScript · +964/日
+· 18,258★</span><span class="briefing-quick-item__body"><strong>thesysdev/openui</strong><small>用流式语言和组件契约生成跨框架的结构化界面。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp#readme"><span class="briefing-quick-item__source">浏览器 MCP · TypeScript · +345/日 ·
+61,005★</span><span class="briefing-quick-item__body"><strong>ChromeDevTools/chrome-devtools-mcp</strong><small>把
+trace、网络、控制台和 Puppeteer 自动化接到 coding
+agent。</small></span><span class="briefing-quick-item__arrow">↗</span></a></p>
+</div>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/GitHub-%E7%83%AD%E6%A6%9C/" class="category-chain-item">GitHub 热榜</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/LLM/" class="print-no-link">#LLM</a>
+      
+        <a href="/tags/GitHub/" class="print-no-link">#GitHub</a>
+      
+        <a href="/tags/%E5%BC%80%E6%BA%90/" class="print-no-link">#开源</a>
+      
+        <a href="/tags/MCP/" class="print-no-link">#MCP</a>
+      
+        <a href="/tags/%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86/" class="print-no-link">#本地推理</a>
+      
+        <a href="/tags/Agent-Skills/" class="print-no-link">#Agent Skills</a>
+      
+        <a href="/tags/Generative-UI/" class="print-no-link">#Generative UI</a>
+      
+        <a href="/tags/%E7%AB%AF%E4%BE%A7-AI/" class="print-no-link">#端侧 AI</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>2026-12-06 GitHub 热榜简报：本地推理下沉，Agent 工具链接上执行边界</div>
+      <div>https://www.polarisac.top/2026/12/06/daily-github-trending-2026-12-06/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Polaris</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月6日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/12/06/daily-briefing-2026-12-06/" title="每日信息简报｜2026 年 12 月 06 日">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">每日信息简报｜2026 年 12 月 06 日</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/05/daily-papers-2026-12-05/" title="每日 AI / 金融论文简报｜2026 年 12 月 5 日">
+                        <span class="hidden-mobile">每日 AI / 金融论文简报｜2026 年 12 月 5 日</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <div> <span id="timeDate">载入天数...</span> <span id="times">载入时分秒...</span> <script src="/js/duration.js"></script> </div> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="leancloud-site-pv-container" style="display: none">
+        总访问量 
+        <span id="leancloud-site-pv"></span>
+         次
+      </span>
+    
+    
+      <span id="leancloud-site-uv-container" style="display: none">
+        总访客数 
+        <span id="leancloud-site-uv"></span>
+         人
+      </span>
+    
+    
+
+  
+</div>
+
+  
+  
+    <!-- 备案信息 ICP for China -->
+    <div class="beian">
+  <span>
+    <a href="http://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">
+      京ICP证123456号
+    </a>
+  </span>
+  
+    
+      <span>
+        <a
+          href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=12345678"
+          rel="nofollow noopener"
+          class="beian-police"
+          target="_blank"
+        >
+          
+            <span style="visibility: hidden; width: 0">|</span>
+            <img src="/img/police_beian.png" srcset="/img/loading.gif" lazyload alt="police-icon"/>
+          
+          <span>京公网安备12345678号</span>
+        </a>
+      </span>
+    
+  
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script defer src="/js/leancloud.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/DynamicLine.js"></script>
+<script src="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/DynamicRibbon.min.js"></script>
+<script src="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/star.min.js"></script>
+<script src="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/snowflake.min.js"></script>
+<script src="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/love.min.js"></script>
+<script src="/js/scrollAnimation.js"></script>
+<script src="//cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script>
+<script src="//cdn.jsdelivr.net/gh/metowolf/MetingJS@1.2/dist/Meting.min.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+<!-- hexo injector body_end start --><script src="/assets/mmedia/mmedia-loader.js"></script><script src="/js/backgroundize.js"></script><!-- hexo injector body_end end --><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"/live2dw/assets/koharu.model.json"},"display":{"position":"right","width":150,"height":300},"mobile":{"show":true},"react":{"opacity":0.7},"log":false});</script></body>
+</html>
