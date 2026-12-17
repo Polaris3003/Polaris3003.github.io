@@ -33,6 +33,45 @@
   
   
   <entry>
+    <title>2026-12-17 GitHub 热榜简报：Agent 工程化向工作流、原生客户端与硬件适配延伸</title>
+    <link href="/2026/12/17/daily-github-trending-2026-12-17/"/>
+    <url>/2026/12/17/daily-github-trending-2026-12-17/</url>
+    
+    <content type="html"><![CDATA[<div class="briefing-masthead"><p class="briefing-masthead__eyebrow">GITHUB TRENDING · 2026.12.17</p><p>本文采用 <a href="https://github.com/trending?since=daily">GitHuball-languages 日榜</a> 的 2026-12-17 页面快照：12 个候选中保留 8个。今天的信号从 Agent本身向周边工程层扩散：<a href="https://github.com/shanraisshan/claude-code-best-practice#readme">工程实践资料库</a>与 <a href="https://github.com/mattpocock/skills#readme">可组合skills</a>负责把经验变成流程，<a href="https://github.com/danieldaeschle/rusty-teams#readme">RustyTeams</a> 与<a href="https://github.com/Zaneris/passenger#readme">Passenger</a> 把Agent带进原生桌面，<a href="https://github.com/heygen-com/hyperframes#readme">HyperFrames</a>和 <a href="https://github.com/vllm-project/vllm-ascend#readme">vLLMAscend</a>则分别把自动化推向视频渲染与异构推理。星标只表示当日注意力，项目价值仍以README、许可证、近期活动和已知限制判断。</p><div class="briefing-masthead__topics"><span>Agent工程化</span><span>原生桌面</span><span>程序化视频</span><span>红队自动化</span><span>Rust</span><span>AscendNPU</span></div></div><span id="more"></span><h2 id="今日要点">今日要点</h2><p>Agent的竞争焦点正在从“能不能调用工具”转向“能不能被工程化管理”。<a href="https://github.com/shanraisshan/claude-code-best-practice#readme">claude-code-best-practice</a>把 subagents、commands、skills、hooks、MCP、memory 和 workflows放进一套可检索的实践目录，<a href="https://github.com/mattpocock/skills#readme">mattpocock/skills</a>则把需求澄清、领域语言和反馈循环拆成更小的可组合文件；它们的共同价值不是替开发者做决定，而是减少每次会话重新发明流程的成本。</p><p>另一条明显的线索是 Agent开始进入“有状态的真实应用”。<a href="https://github.com/danieldaeschle/rusty-teams#readme">RustyTeams</a> 用 Rust 重做 Teams 原生客户端，并让 MCP默认保持关闭；<a href="https://github.com/Zaneris/passenger#readme">Passenger</a>把调试、Hot Reload、性能分析和 MCP 接入同一个 .NETIDE。再往外一层，<a href="https://github.com/BitterSecurity/Decepticon#readme">Decepticon</a>将授权红队的攻击链放进隔离网络，<a href="https://github.com/vllm-project/vllm-ascend#readme">vLLMAscend</a> 则把 vLLM 的后端边界延伸到 AscendNPU；真正值得学习的是权限、状态、隔离和版本耦合，而不是单日星标本身。</p><h2 id="值得尝试">值得尝试</h2><h3 id="danieldaeschlerusty-teams"><a href="https://github.com/danieldaeschle/rusty-teams#readme">danieldaeschle/rusty-teams</a></h3><p>Rusty Teams 是用 Rust 与 GPUI 编写的跨平台 Microsoft Teams原生客户端，覆盖 Windows、Linux 和 macOS，并从本地缓存开始再通过 Teams实时 socket同步（<a href="https://github.com/danieldaeschle/rusty-teams#readme">README</a>）。它把本地MCP 默认关闭，Agent只能读取用户允许的聊天并提出回复，发送动作仍由用户完成，适合研究原生桌面、私有数据缓存和Agent权限边界（<a href="https://github.com/danieldaeschle/rusty-teams#readme">README</a>）。限制是项目明确非微软官方、依赖Teams Web API，通话功能仍不稳定，macOS首次安装还未公证（<a href="https://github.com/danieldaeschle/rusty-teams#readme">README</a>）。</p><p>主要语言：<a href="https://github.com/danieldaeschle/rusty-teams">Rust</a>· 日榜新增：<a href="https://github.com/trending?since=daily">+825★</a>· API总星标：<a href="https://github.com/danieldaeschle/rusty-teams">2,634★</a>·许可证：<a href="https://github.com/danieldaeschle/rusty-teams/blob/main/LICENSE">MIT</a>·<a href="https://github.com/danieldaeschle/rusty-teams/commit/70533ccbd43109154446a399fc2c99c7f1f138fb">最近提交70533cb（2026-12-16 UTC）</a> ·<a href="https://github.com/danieldaeschle/rusty-teams/releases/tag/v0.10.1">最近Release v0.10.1</a></p><h3 id="heygen-comhyperframes"><a href="https://github.com/heygen-com/hyperframes#readme">heygen-com/hyperframes</a></h3><p>HyperFrames 把 HTML、CSS、JavaScript、媒体和可 seek动画定义成可逐帧渲染的 MP4，CLI 与 skills 可被 Claude Code、Codex 等coding agent调用（<a href="https://github.com/heygen-com/hyperframes#readme">README</a>）。它适合研究“HTML即视频”、确定性渲染与 CI/自动化媒体流水线；不要求React，也不要求传统构建步骤（<a href="https://github.com/heygen-com/hyperframes#readme">README</a>）。限制是本地渲染依赖Node.js 22.19+、FFmpeg 和 headlessChrome，素材、编码和云渲染成本仍需自行承担（<a href="https://github.com/heygen-com/hyperframes#readme">README</a>）。</p><p>主要语言：<a href="https://github.com/heygen-com/hyperframes">TypeScript</a>·日榜新增：<a href="https://github.com/trending?since=daily">+2,118★</a>· API总星标：<a href="https://github.com/heygen-com/hyperframes">108,656★</a>·许可证：<a href="https://github.com/heygen-com/hyperframes/blob/main/LICENSE">Apache-2.0</a>·<a href="https://github.com/heygen-com/hyperframes/commit/eb811ad4bee057746f4a6e8ecf4517e8746b16ce">最近提交eb811ad（2026-12-17 UTC）</a> ·<a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.46">最近Release v0.10.46</a></p><h3 id="shanraisshanclaude-code-best-practice"><a href="https://github.com/shanraisshan/claude-code-best-practice#readme">shanraisshan/claude-code-best-practice</a></h3><p>claude-code-best-practice 是以 Claude Code 为中心的工程实践资料库，把subagents、commands、skills、hooks、MCP、settings、memory 和 workflows按概念、实现、提示与报告组织起来（<a href="https://github.com/shanraisshan/claude-code-best-practice#readme">README</a>）。它适合想把一次性提示升级为可复用工程流程的人，尤其适合对比Agent编排、权限、记忆和上下文管理的落地方式（<a href="https://github.com/shanraisshan/claude-code-best-practice#readme">README</a>）。限制是资料与Claude Code功能和外部链接强绑定，内容量大且含社区与商业推荐，不能直接等同于一套通用运行框架（<a href="https://github.com/shanraisshan/claude-code-best-practice#readme">README</a>）。</p><p>主要语言：<a href="https://github.com/shanraisshan/claude-code-best-practice">HTML</a>· 日榜新增：<a href="https://github.com/trending?since=daily">+753★</a>· API总星标：<a href="https://github.com/shanraisshan/claude-code-best-practice">71,370★</a>·许可证：<a href="https://github.com/shanraisshan/claude-code-best-practice">MIT（GitHub元数据）</a> ·<a href="https://github.com/shanraisshan/claude-code-best-practice/commit/cee187ab7d46154f86f301749adfafbfdb5cc6c4">最近提交cee187a（2026-12-16 UTC）</a></p><h3 id="mattpocockskills"><a href="https://github.com/mattpocock/skills#readme">mattpocock/skills</a></h3><p>Skills for Real Engineers 提供一组小型、可组合、易改造的 coding-agentskills，覆盖需求澄清、领域语言和反馈循环，并提供 Codex、ClaudeCode、Copilot CLI等安装方式（<a href="https://github.com/mattpocock/skills#readme">README</a>）。它适合想让Agent 遵循工程纪律、又不想被一套大流程锁死的开发者；README还明确建议同一 Agent只选一套来源，避免重复安装（<a href="https://github.com/mattpocock/skills#readme">README</a>）。限制是技能本质上是可编辑的提示和流程文件，效果依赖模型、项目规范与用户维护，不是独立运行时（<a href="https://github.com/mattpocock/skills#readme">README</a>）。</p><p>主要语言：<a href="https://github.com/mattpocock/skills">Shell</a> ·日榜新增：<a href="https://github.com/trending?since=daily">+1,313★</a>· API总星标：<a href="https://github.com/mattpocock/skills">349,674★</a> ·许可证：<a href="https://github.com/mattpocock/skills/blob/main/LICENSE">MIT</a>·<a href="https://github.com/mattpocock/skills/commit/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3">最近提交0cf239c（2026-12-16 UTC）</a> ·<a href="https://github.com/mattpocock/skills/releases/tag/v1.3.2">最近Release v1.3.2</a></p><h3 id="bittersecuritydecepticon"><a href="https://github.com/BitterSecurity/Decepticon#readme">BitterSecurity/Decepticon</a></h3><p>Decepticon 是面向授权红队演练的自主安全Agent，支持侦察、利用、提权、横向移动和C2，并把终端、浏览器、BloodHound、Ghidra 等工作负载放进 Docker Compose工作区（<a href="https://github.com/BitterSecurity/Decepticon#readme">README</a>）。它把管理平面与Kali sandbox 分成两个网络，并要求每次 Red engagement都有操作员批准的目标与规则，适合研究 Agent如何执行有证据链的攻击链（<a href="https://github.com/BitterSecurity/Decepticon#readme">README</a>）。限制是重依赖Docker/Compose、本地模型与服务配置，项目正迁移到 Rust 和桌面端；README明确要求书面授权，不能用于未授权目标（<a href="https://github.com/BitterSecurity/Decepticon#readme">README</a>）。</p><p>主要语言：<a href="https://github.com/BitterSecurity/Decepticon">Python</a>·日榜新增：<a href="https://github.com/trending?since=daily">+2,614★</a>· API总星标：<a href="https://github.com/BitterSecurity/Decepticon">18,017★</a>·许可证：<a href="https://github.com/BitterSecurity/Decepticon/blob/main/LICENSE">Apache-2.0</a>·<a href="https://github.com/BitterSecurity/Decepticon/commit/549cc883db2ba6c2ec897915708791d30ada85e6">最近提交549cc88（2026-12-17 UTC）</a></p><h3 id="zanerispassenger"><a href="https://github.com/Zaneris/passenger#readme">Zaneris/passenger</a></h3><p>Passenger 是基于 .NET 11 与 C# 15 的跨平台开源 IDE，把 Roslyn编辑器、调试、Hot Reload、CPU/内存分析、测试、数据库工具以及Avalonia/WPF设计器放进同一环境（<a href="https://github.com/Zaneris/passenger#readme">README</a>）。它还提供MCP Server，允许 Claude Code、Codex 等 Agent 构建、测试和驱动 IDE内应用；会改变状态的工具调用仍需要用户确认（<a href="https://github.com/Zaneris/passenger#readme">README</a>）。它适合.NET 工程师研究 Agent 操作桌面 IDE 与可观测开发循环，限制是功能强绑定.NET 11，部分调试能力有平台条件，Linux 还依赖 X11 与fontconfig（<a href="https://github.com/Zaneris/passenger#readme">README</a>）。</p><p>主要语言：<a href="https://github.com/Zaneris/passenger">C#</a> ·日榜新增：<a href="https://github.com/trending?since=daily">+523★</a> ·API 总星标：<a href="https://github.com/Zaneris/passenger">1,911★</a> ·许可证：<a href="https://github.com/Zaneris/passenger#readme">MIT（README）</a>·<a href="https://github.com/Zaneris/passenger/commit/c2b57fa5cceaf88c439b2f6443dde904c3c2aaa0">最近提交c2b57fa（2026-12-16 UTC）</a> ·<a href="https://github.com/Zaneris/passenger/releases/tag/v0.5.7">最近Release v0.5.7</a></p><h3 id="horizon-rusthorizon"><a href="https://github.com/horizon-rust/horizon#readme">horizon-rust/horizon</a></h3><p>Horizon 用 Rust 从头重写 Minecraft26.3，目标是兼容现有世界与服务器，并提供跨平台客户端、Mod系统和高性能专用服务器（<a href="https://github.com/horizon-rust/horizon#readme">README</a>）。它适合研究大型Rust 客户端/服务器、渲染、网络和兼容层，README 还给出与 Java Edition 和Sodium的基准对比（<a href="https://github.com/horizon-rust/horizon#readme">README</a>）。限制是必须拥有Minecraft Java Edition 26.3，项目不附带游戏文件；项目原始代码采用LGPL-3-or-later，旧代码与依赖另有许可证（<a href="https://github.com/horizon-rust/horizon#readme">README</a>）。</p><p>主要语言：<a href="https://github.com/horizon-rust/horizon">Rust</a>·日榜新增：<a href="https://github.com/trending?since=daily">+1,040★</a>· API总星标：<a href="https://github.com/horizon-rust/horizon">14,847★</a> ·许可证：<a href="https://github.com/horizon-rust/horizon/blob/main/LICENSE">LGPL-3.0-or-later</a>·<a href="https://github.com/horizon-rust/horizon/commit/2da1c007d805b4090fc10812762944a3d1a59667">最近提交2da1c00（2026-12-17 UTC）</a> ·<a href="https://github.com/horizon-rust/horizon/releases/tag/launcher%400.2.110">最近Release launcher@0.2.110</a></p><h3 id="vllm-projectvllm-ascend"><a href="https://github.com/vllm-project/vllm-ascend#readme">vllm-project/vllm-ascend</a></h3><p>vLLM Ascend 是社区维护的 vLLM 硬件插件，为华为 Ascend NPU提供可插拔后端，可让 Transformer、MoE、Embedding 与多模态模型接入vLLM（<a href="https://github.com/vllm-project/vllm-ascend#readme">README</a>）。它是观察推理框架从CUDA 单一生态向硬件插件与版本分支扩展的入口，适合有 Ascend设备或做推理基础设施的人（<a href="https://github.com/vllm-project/vllm-ascend#readme">README</a>）。限制是需要指定Atlas 系列硬件、Linux、Python 3.12、CANN 9.2.1、TorchNPU 及对应 vLLM版本，支持矩阵和版本耦合必须先核对（<a href="https://github.com/vllm-project/vllm-ascend#readme">README</a>）。</p><p>主要语言：<a href="https://github.com/vllm-project/vllm-ascend">Python</a>· 日榜新增：<a href="https://github.com/trending?since=daily">+6★</a> ·API总星标：<a href="https://github.com/vllm-project/vllm-ascend">3,373★</a>·许可证：<a href="https://github.com/vllm-project/vllm-ascend/blob/main/LICENSE">Apache-2.0</a>·<a href="https://github.com/vllm-project/vllm-ascend/commit/fca2d78ad773a59c9cb11b682373ba5da62c4501">最近提交fca2d78（2026-12-17 UTC）</a> ·<a href="https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0.post2">最近Release v0.30.0.post2</a></p><h2 id="快速浏览">快速浏览</h2><div class="briefing-quick-list"><p><a class="briefing-quick-item" href="https://github.com/danieldaeschle/rusty-teams#readme"><span class="briefing-quick-item__source">原生协作客户端 · Rust · +825/日 ·2,634★</span><span class="briefing-quick-item__body"><strong>danieldaeschle/rusty-teams</strong><small>用Rust 构建跨平台 Teams 客户端，并把 Agent发送权限留给用户。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br><a class="briefing-quick-item" href="https://github.com/heygen-com/hyperframes#readme"><span class="briefing-quick-item__source">程序化视频 · TypeScript · +2,118/日· 108,656★</span><span class="briefing-quick-item__body"><strong>heygen-com/hyperframes</strong><small>把HTML、CSS、JavaScript 和媒体渲染成可编辑、可复现的MP4。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br><a class="briefing-quick-item" href="https://github.com/shanraisshan/claude-code-best-practice#readme"><span class="briefing-quick-item__source">Agent 实践库 · HTML · +753/日 ·71,370★</span><span class="briefing-quick-item__body"><strong>shanraisshan/claude-code-best-practice</strong><small>把Claude Code 的Agent、技能、权限和工作流整理成可检索资料库。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br><a class="briefing-quick-item" href="https://github.com/mattpocock/skills#readme"><span class="briefing-quick-item__source">可组合技能 · Shell · +1,313/日 ·349,674★</span><span class="briefing-quick-item__body"><strong>mattpocock/skills</strong><small>把需求澄清、领域语言和工程反馈拆成可适配的Agent skills。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br><a class="briefing-quick-item" href="https://github.com/BitterSecurity/Decepticon#readme"><span class="briefing-quick-item__source">红队自动化 · Python · +2,614/日 ·18,017★</span><span class="briefing-quick-item__body"><strong>BitterSecurity/Decepticon</strong><small>把授权攻击链、沙箱和安全工具编排进自主红队Agent。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br><a class="briefing-quick-item" href="https://github.com/Zaneris/passenger#readme"><span class="briefing-quick-item__source">.NET 原生 IDE · C# · +523/日 ·1,911★</span><span class="briefing-quick-item__body"><strong>Zaneris/passenger</strong><small>把调试、分析、HotReload 与 MCP Agent 驱动放进跨平台 .NET IDE。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br><a class="briefing-quick-item" href="https://github.com/horizon-rust/horizon#readme"><span class="briefing-quick-item__source">Rust 游戏基础设施 · Rust · +1,040/日· 14,847★</span><span class="briefing-quick-item__body"><strong>horizon-rust/horizon</strong><small>用Rust 重写 Minecraft26.3，覆盖客户端、模组和专用服务器。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br><a class="briefing-quick-item" href="https://github.com/vllm-project/vllm-ascend#readme"><span class="briefing-quick-item__source">异构推理 · Python · +6/日 ·3,373★</span><span class="briefing-quick-item__body"><strong>vllm-project/vllm-ascend</strong><small>把vLLM 的推理后端接到华为 Ascend NPU，并维护版本分支。</small></span><span class="briefing-quick-item__arrow">↗</span></a></p></div>]]></content>
+    
+    
+    <categories>
+      
+      <category>GitHub 热榜</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>GitHub</tag>
+      
+      <tag>开源</tag>
+      
+      <tag>Agent</tag>
+      
+      <tag>工程工作流</tag>
+      
+      <tag>Rust</tag>
+      
+      <tag>推理基础设施</tag>
+      
+      <tag>程序化视频</tag>
+      
+      <tag>原生桌面</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
     <title>每日 AI / 金融论文简报｜2026 年 12 月 16 日</title>
     <link href="/2026/12/16/daily-papers-2026-12-16/"/>
     <url>/2026/12/16/daily-papers-2026-12-16/</url>
@@ -1014,9 +1053,9 @@
       
       <tag>Generative UI</tag>
       
-      <tag>容器运行时</tag>
-      
       <tag>密钥管理</tag>
+      
+      <tag>容器运行时</tag>
       
       <tag>金融研究</tag>
       
@@ -1113,9 +1152,9 @@
       
       <tag>模型训练</tag>
       
-      <tag>推理部署</tag>
-      
       <tag>媒体工具</tag>
+      
+      <tag>推理部署</tag>
       
       <tag>移动合规</tag>
       
@@ -1247,9 +1286,9 @@
       
       <tag>模型训练</tag>
       
-      <tag>推理部署</tag>
-      
       <tag>媒体工具</tag>
+      
+      <tag>推理部署</tag>
       
       <tag>移动合规</tag>
       
@@ -1356,9 +1395,9 @@
       
       <tag>模型训练</tag>
       
-      <tag>推理部署</tag>
-      
       <tag>媒体工具</tag>
+      
+      <tag>推理部署</tag>
       
       <tag>移动合规</tag>
       
@@ -1459,9 +1498,9 @@
       
       <tag>模型训练</tag>
       
-      <tag>推理部署</tag>
-      
       <tag>媒体工具</tag>
+      
+      <tag>推理部署</tag>
       
       <tag>移动合规</tag>
       
@@ -1543,9 +1582,9 @@
       
       <tag>模型训练</tag>
       
-      <tag>推理部署</tag>
-      
       <tag>媒体工具</tag>
+      
+      <tag>推理部署</tag>
       
       <tag>移动合规</tag>
       
@@ -1625,9 +1664,9 @@
       
       <tag>模型训练</tag>
       
-      <tag>推理部署</tag>
-      
       <tag>媒体工具</tag>
+      
+      <tag>推理部署</tag>
       
       <tag>移动合规</tag>
       
@@ -1703,9 +1742,9 @@
       
       <tag>模型训练</tag>
       
-      <tag>推理部署</tag>
-      
       <tag>媒体工具</tag>
+      
+      <tag>推理部署</tag>
       
       <tag>移动合规</tag>
       
@@ -1835,9 +1874,9 @@
       
       <tag>模型训练</tag>
       
-      <tag>推理部署</tag>
-      
       <tag>媒体工具</tag>
+      
+      <tag>推理部署</tag>
       
     </tags>
     
@@ -1965,9 +2004,9 @@
       
       <tag>模型训练</tag>
       
-      <tag>推理部署</tag>
-      
       <tag>媒体工具</tag>
+      
+      <tag>推理部署</tag>
       
     </tags>
     
@@ -2037,9 +2076,9 @@
       
       <tag>模型训练</tag>
       
-      <tag>媒体工具</tag>
-      
       <tag>本地知识库</tag>
+      
+      <tag>媒体工具</tag>
       
     </tags>
     
@@ -2109,9 +2148,9 @@
       
       <tag>模型训练</tag>
       
-      <tag>推理部署</tag>
-      
       <tag>媒体工具</tag>
+      
+      <tag>推理部署</tag>
       
     </tags>
     
@@ -2543,15 +2582,15 @@
       
       <tag>代码审查</tag>
       
-      <tag>Agent 交付</tag>
-      
       <tag>人类反馈</tag>
+      
+      <tag>本地工具链</tag>
+      
+      <tag>Agent 交付</tag>
       
       <tag>Office SDK</tag>
       
       <tag>小模型训练</tag>
-      
-      <tag>本地工具链</tag>
       
     </tags>
     
@@ -2638,15 +2677,15 @@
       
       <tag>代码审查</tag>
       
-      <tag>人类反馈</tag>
-      
-      <tag>本地工具链</tag>
-      
       <tag>Agent 协议</tag>
+      
+      <tag>人类反馈</tag>
       
       <tag>技能评估</tag>
       
       <tag>浏览器调试</tag>
+      
+      <tag>本地工具链</tag>
       
     </tags>
     
@@ -3164,11 +3203,11 @@
       
       <tag>安全审计</tag>
       
+      <tag>可观测性</tag>
+      
       <tag>浏览器自动化</tag>
       
       <tag>Kubernetes</tag>
-      
-      <tag>可观测性</tag>
       
       <tag>Python</tag>
       
@@ -4247,9 +4286,9 @@
       
       <tag>Agent</tag>
       
-      <tag>AI 基础设施</tag>
-      
       <tag>安全工程</tag>
+      
+      <tag>AI 基础设施</tag>
       
       <tag>运行时</tag>
       
@@ -4427,9 +4466,9 @@
       
       <tag>Agent</tag>
       
-      <tag>AI 基础设施</tag>
-      
       <tag>工作流</tag>
+      
+      <tag>AI 基础设施</tag>
       
     </tags>
     
@@ -5293,13 +5332,13 @@
       
       <tag>Agent</tag>
       
-      <tag>系统工具</tag>
-      
       <tag>代码质量</tag>
       
       <tag>多模态</tag>
       
       <tag>3D 视觉</tag>
+      
+      <tag>系统工具</tag>
       
     </tags>
     
@@ -6714,9 +6753,9 @@
       
       <tag>Agent</tag>
       
-      <tag>本地软件</tag>
-      
       <tag>模型推理</tag>
+      
+      <tag>本地软件</tag>
       
     </tags>
     
@@ -14692,11 +14731,11 @@
       
       <tag>Binary Search</tag>
       
+      <tag>Codeforces</tag>
+      
       <tag>Sorting</tag>
       
       <tag>Offline Queries</tag>
-      
-      <tag>Codeforces</tag>
       
       <tag>Union-Find</tag>
       
@@ -15010,6 +15049,10 @@
       
       <tag>Binary Search</tag>
       
+      <tag>Sorting</tag>
+      
+      <tag>Offline Queries</tag>
+      
       <tag>Sliding Window</tag>
       
       <tag>Subarray Sum</tag>
@@ -15018,15 +15061,11 @@
       
       <tag>Array Manipulation</tag>
       
-      <tag>Sorting</tag>
-      
       <tag>Queue</tag>
       
       <tag>Interval Problem</tag>
       
       <tag>Longest Increasing Subsequence (LIS)</tag>
-      
-      <tag>Offline Queries</tag>
       
       <tag>Data Structures</tag>
       
@@ -15317,8 +15356,6 @@
       
       <tag>6.824</tag>
       
-      <tag>分布式系统</tag>
-      
       <tag>比特币</tag>
       
       <tag>电子现金</tag>
@@ -15334,6 +15371,8 @@
       <tag>工作量证明</tag>
       
       <tag>加密货币</tag>
+      
+      <tag>分布式系统</tag>
       
       <tag>交易验证</tag>
       
