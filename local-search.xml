@@ -33,6 +33,47 @@
   
   
   <entry>
+    <title>2026-12-19 GitHub 热榜简报：Agent 技能扩张，治理与硬件推理升温</title>
+    <link href="/2026/12/19/daily-github-trending-2026-12-19/"/>
+    <url>/2026/12/19/daily-github-trending-2026-12-19/</url>
+    
+    <content type="html"><![CDATA[<div class="briefing-masthead"><p class="briefing-masthead__eyebrow">GITHUB TRENDING · 2026.12.19</p><p>本文采用 <a href="https://github.com/trending?since=daily">GitHuball-languages 日榜</a> 的 2026-12-19 页面快照：13 个候选中保留 10个。今天最明显的信号是 Agent技能从单个提示词走向可安装的工程资产：<a href="https://github.com/Leonxlnx/cinetic#readme">Cinetic</a>把这条路线带到视频渲染，<a href="https://github.com/mattpocock/skills#readme">mattpocock/skills</a>、<a href="https://github.com/google-gemini/gemini-skills#readme">GeminiSkills</a>、<a href="https://github.com/obra/superpowers#readme">Superpowers</a>与<a href="https://github.com/shanraisshan/claude-code-best-practice#readme">ClaudeCode Best Practice</a> 则把知识、方法和工作流显式化；另一端是<a href="https://github.com/commaai/openpilot#readme">openpilot</a>、<a href="https://github.com/unitycatalog/unitycatalog#readme">UnityCatalog</a>、<a href="https://github.com/fastrepl/anarlog#readme">anarlog</a>、<a href="https://github.com/vllm-project/vllm-ascend#readme">vLLMAscend</a> 与<a href="https://github.com/NVIDIA/physicsnemo#readme">PhysicsNeMo</a>对真实设备、数据边界和算力栈提出更具体的约束。日增与总星标取公开快照，星标只表示注意力，不作为质量证明。</p><div class="briefing-masthead__topics"><span>AgentSkills</span><span>视频生成</span><span>工程方法论</span><span>机器人系统</span><span>数据治理</span><span>本地AI</span><span>Ascend NPU</span><span>Physics AI</span></div></div><span id="more"></span><h2 id="今日要点">今日要点</h2><p>Agent工程化正在形成一层可移植的“技能与流程”中间件。<a href="https://github.com/mattpocock/skills#readme">mattpocock/skills</a>、<a href="https://github.com/google-gemini/gemini-skills#readme">google-gemini/gemini-skills</a>、<a href="https://github.com/obra/superpowers#readme">obra/superpowers</a>和<a href="https://github.com/shanraisshan/claude-code-best-practice#readme">claude-code-best-practice</a>分别把工程习惯、模型专属知识、需求到测试的流程，以及 Claude Code的编排实践放进可版本化文件；<a href="https://github.com/Leonxlnx/cinetic#readme">Cinetic</a>说明同一种机制也能覆盖脚本、动画、音频和导出检查。它们的共同限制是：技能不是独立运行时，效果依赖宿主Agent、模型能力、外部 API和持续维护，安装数量越多也越容易出现职责重叠。</p><p>另一条线索是“边界先于能力”。<a href="https://github.com/commaai/openpilot#readme">openpilot</a>受车辆、硬件和安全法规约束，<a href="https://github.com/unitycatalog/unitycatalog#readme">UnityCatalog</a> 受数据权限、目录协议和仍处于 sandbox的产品阶段约束，<a href="https://github.com/fastrepl/anarlog#readme">anarlog</a>把会议记录默认放进本地SQLite，<a href="https://github.com/vllm-project/vllm-ascend#readme">vLLMAscend</a> 把推理能力绑定到 Ascend NPU软件栈，<a href="https://github.com/NVIDIA/physicsnemo#readme">PhysicsNeMo</a>则把科学模型、CUDA 版本和实验性 API的边界写进框架。真正值得学习的不是榜单排名，而是这些项目如何把权限、数据、设备、版本和验证条件写成系统的一部分。</p><h2 id="值得尝试">值得尝试</h2><h3 id="leonxlnxcinetic"><a href="https://github.com/Leonxlnx/cinetic#readme">Leonxlnx/cinetic</a></h3><p>Cinetic v3 是面向 coding agent 的 motion design skill：README说明它可以根据 launch、feature demo 或 explainer brief生成脚本、动画、音乐剪辑、导出检查和可编辑代码，并提供可运行的examples（<a href="https://github.com/Leonxlnx/cinetic#readme">README</a>）。它适合产品设计、营销视频和想研究Agent 如何操控渲染工具的开发者；限制是本地工具需要 Python 3.10+、FFmpeg以及额外依赖，音频目录中的第三方录音还要遵守各自授权（<a href="https://github.com/Leonxlnx/cinetic/blob/main/docs/studio.md">Studio文档</a>、<a href="https://github.com/Leonxlnx/cinetic/blob/main/LICENSE">许可证说明</a>）。</p><p>主要语言：<a href="https://github.com/Leonxlnx/cinetic">TypeScript</a>· 日榜新增：<a href="https://github.com/trending?since=daily">+677★</a>·总星标（快照）：<a href="https://github.com/Leonxlnx/cinetic">4,082★</a>·许可证：<a href="https://github.com/Leonxlnx/cinetic/blob/main/LICENSE">MIT</a>·<a href="https://github.com/Leonxlnx/cinetic/commit/ba59853731b5c1a8053fcdc979120f62921ce040">最近提交ba59853（2026-12-16 UTC）</a></p><h3 id="mattpocockskills"><a href="https://github.com/mattpocock/skills#readme">mattpocock/skills</a></h3><p>这个仓库提供小型、易改造、可组合的 coding-agentskills，覆盖需求澄清、领域建模、架构改进、测试和交接，并给出 ClaudeCode、Codex、Copilot CLI、Gemini CLI等安装路径（<a href="https://github.com/mattpocock/skills#readme">README</a>）。它适合想把工程习惯拆成可复用文件、又不想被一套大流程锁定的开发者；限制是这些文件不是运行时，必须按项目选择和维护，README还提醒同一个 Agent不要重复安装不同来源的同类技能（<a href="https://github.com/mattpocock/skills#readme">安装说明</a>）。</p><p>主要语言：<a href="https://github.com/mattpocock/skills">Shell</a> ·日榜新增：<a href="https://github.com/trending?since=daily">+1,243★</a>·总星标（快照）：<a href="https://github.com/mattpocock/skills">352,090★</a>·许可证：<a href="https://github.com/mattpocock/skills/blob/main/LICENSE">MIT</a>·<a href="https://github.com/mattpocock/skills/commit/349eb107553f051004ac8fb48323ba4e0e804193">最近提交349eb10（2026-12-18 UTC）</a></p><h3 id="google-geminigemini-skills"><a href="https://github.com/google-gemini/gemini-skills#readme">google-gemini/gemini-skills</a></h3><p>Gemini Skills 是一组面向 Gemini API、SDK 和模型交互的可安装技能，覆盖API开发、命令行调用、Embeddings/RAG、实时多模态交互等场景（<a href="https://github.com/google-gemini/gemini-skills#readme">README</a>）。它适合需要让coding agent 跟上 Gemini API变化的开发者，也适合研究“模型专属知识如何进入 Agent上下文”；已知限制是仓库明确声明它不是 Google官方支持产品，技能内容仍会随 API变化而需要维护（<a href="https://github.com/google-gemini/gemini-skills#readme">免责声明</a>）。</p><p>主要语言：<a href="https://github.com/google-gemini/gemini-skills">Python</a>· 日榜新增：<a href="https://github.com/trending?since=daily">+718★</a>·总星标（快照）：<a href="https://github.com/google-gemini/gemini-skills">6,599★</a>·许可证：<a href="https://github.com/google-gemini/gemini-skills/blob/main/LICENSE">Apache-2.0</a>·<a href="https://github.com/google-gemini/gemini-skills/commit/f4f25e3c8b55af599231b0a00f97dfd56d031cb2">最近提交f4f25e3（2026-12-18 UTC）</a></p><h3 id="obrasuperpowers"><a href="https://github.com/obra/superpowers#readme">obra/superpowers</a></h3><p>Superpowers 是面向 coding agent 的软件开发方法论，由可组合 skills和初始指令组成，覆盖需求澄清、设计、计划、red/green TDD、YAGNI、DRY 与子Agent驱动开发（<a href="https://github.com/obra/superpowers#readme">README</a>）。它适合研究如何把工程纪律编码进Agent工作流，并为多个宿主工具提供安装路径；限制是它仍是方法论与技能集合，不是独立Agent 运行时，不同 harness还需要分别安装和适配（<a href="https://github.com/obra/superpowers#readme">安装说明</a>）。</p><p>主要语言：<a href="https://github.com/obra/superpowers">Shell</a> ·日榜新增：<a href="https://github.com/trending?since=daily">+712★</a> ·总星标（快照）：<a href="https://github.com/obra/superpowers">340,471★</a>·许可证：<a href="https://github.com/obra/superpowers/blob/main/LICENSE">MIT</a>·<a href="https://github.com/obra/superpowers/commit/522986dabe61efd8bee711a6ffe30df679cf6195">最近提交522986d（2026-12-12 UTC）</a></p><h3 id="shanraisshanclaude-code-best-practice"><a href="https://github.com/shanraisshan/claude-code-best-practice#readme">shanraisshan/claude-code-best-practice</a></h3><p>这是一个围绕 Claude Code 的工程实践资料库，把agents、commands、skills、hooks、MCP、memory、权限和编排工作流按概念与实现线索组织起来，也整理了跨模型协作方式（<a href="https://github.com/shanraisshan/claude-code-best-practice#readme">README</a>）。它适合想比较Agent编排、权限、记忆和上下文管理落地方式的人，更适合作为实践索引而不是直接安装的框架；限制是内容与Claude Code功能和外部链接强绑定，并混有社区与商业推荐，不能直接等同于通用运行时（<a href="https://github.com/shanraisshan/claude-code-best-practice#readme">实践目录</a>）。</p><p>主要语言：<a href="https://github.com/shanraisshan/claude-code-best-practice">HTML</a>·日榜新增：<a href="https://github.com/trending?since=daily">+1,184★</a>·总星标（快照）：<a href="https://github.com/shanraisshan/claude-code-best-practice">73,617★</a>·许可证：<a href="https://github.com/shanraisshan/claude-code-best-practice/blob/main/LICENSE">MIT</a>·<a href="https://github.com/shanraisshan/claude-code-best-practice/commit/8836a5356a709518c3b9b90090ae453f8e73ce82">最近提交8836a53（2026-12-18 UTC）</a></p><h3 id="commaaiopenpilot"><a href="https://github.com/commaai/openpilot#readme">commaai/openpilot</a></h3><p>openpilot 将自己定位为机器人操作系统，目前把驾驶辅助系统扩展到 325多种支持车型，并配套软件在环、硬件在环和安全模型测试（<a href="https://github.com/commaai/openpilot#readme">README</a>）。它适合学习软件如何与真实硬件、车辆协议和安全关键系统协同；限制是需要指定设备与支持车型，README明确把软件标为研究用途的 alpha质量，默认还会上传驾驶数据到其服务器，不能把开发分支当作稳定部署（<a href="https://github.com/commaai/openpilot#readme">使用与安全说明</a>）。</p><p>主要语言：<a href="https://github.com/commaai/openpilot">Python</a> ·日榜新增：<a href="https://github.com/trending?since=daily">+719★</a> ·总星标（快照）：<a href="https://github.com/commaai/openpilot">65,852★</a>·许可证：<a href="https://github.com/commaai/openpilot/blob/master/LICENSE">MIT</a>·<a href="https://github.com/commaai/openpilot/commit/7b463c9ba4eef682ba179e5ac24da4110d65d573">最近提交7b463c9（2026-12-17 UTC）</a></p><h3 id="unitycatalogunitycatalog"><a href="https://github.com/unitycatalog/unitycatalog#readme">unitycatalog/unitycatalog</a></h3><p>Unity Catalog 是面向数据、AI、Agent 和 MCP资产的开放式多模态目录与治理实现，兼容 Apache Hive metastore API 和Apache Iceberg REST catalog API；README 还给出了统一审计、访问控制和ontology context layer的设计（<a href="https://github.com/unitycatalog/unitycatalog#readme">README</a>）。它适合数据平台、AI治理和 Agent 上下文工程的开发者；限制是项目当前仍是 LF AI &amp; DataFoundation 的 sandbox，Ontology 还是 <code>ontology</code> 分支上的prototype，快速开始还要求 JDK 17+并自行编译（<a href="https://github.com/unitycatalog/unitycatalog#readme">项目状态与Quickstart</a>）。</p><p>主要语言：<a href="https://github.com/unitycatalog/unitycatalog">Java</a>· 日榜新增：<a href="https://github.com/trending?since=daily">+68★</a> ·总星标（快照）：<a href="https://github.com/unitycatalog/unitycatalog">4,039★</a>·许可证：<a href="https://github.com/unitycatalog/unitycatalog/blob/main/LICENSE">Apache-2.0</a>·<a href="https://github.com/unitycatalog/unitycatalog/commit/60e4a4afaa68c81daa1f73ee8772a511717d4be5">最近提交60e4a4a（2026-12-19 UTC）</a></p><h3 id="fastreplanarlog"><a href="https://github.com/fastrepl/anarlog#readme">fastrepl/anarlog</a></h3><p>anarlog 是 local-first的开源会议笔记应用，不让机器人加入通话，而是直接监听设备音频、可在本机转录，并把笔记与转录保存到本地SQLite；它也支持导出 Markdown 和自带 APIkey（<a href="https://github.com/fastrepl/anarlog#readme">README</a>）。它适合研究本地数据、桌面音频和可选云服务如何组合；限制是Windows/Linux 构建仍标为 beta，实时本地转录需要支持的 Apple Silicon，Pro的托管AI、同步和分享属于可选云功能且运行在美国（<a href="https://github.com/fastrepl/anarlog#readme">安装与数据说明</a>）。</p><p>主要语言：<a href="https://github.com/fastrepl/anarlog">Rust</a> ·日榜新增：<a href="https://github.com/trending?since=daily">+24★</a> ·总星标（快照）：<a href="https://github.com/fastrepl/anarlog">10,589★</a>·许可证：<a href="https://github.com/fastrepl/anarlog/blob/main/LICENSE">MIT</a>·<a href="https://github.com/fastrepl/anarlog/commit/cc0e42fe4ab86bdb73b94e051caffe147b61471e">最近提交cc0e42f（2026-12-19 UTC）</a></p><h3 id="vllm-projectvllm-ascend"><a href="https://github.com/vllm-project/vllm-ascend#readme">vllm-project/vllm-ascend</a></h3><p>vLLM Ascend 是社区维护的硬件插件，用来在 Huawei Ascend NPU 上运行vLLM，并覆盖 Transformer、MoE、Embedding 和多模态 LLM等模型类型；仓库最新稳定后续版本标为<code>v0.30.0.post2</code>（<a href="https://github.com/vllm-project/vllm-ascend#readme">README</a>、<a href="https://github.com/vllm-project/vllm-ascend/releases/tag/v0.30.0.post2">Release</a>）。它适合做国产NPU推理适配、插件化后端和性能工程；限制是硬件与软件栈绑定很强，当前前置条件包括Linux、Python 3.12、CANN 9.2.1、指定 PyTorch/TorchNPU版本以及与插件匹配的vLLM（<a href="https://github.com/vllm-project/vllm-ascend#readme">Prerequisites</a>）。</p><p>主要语言：<a href="https://github.com/vllm-project/vllm-ascend">Python</a>· 日榜新增：<a href="https://github.com/trending?since=daily">+22★</a> ·总星标（快照）：<a href="https://github.com/vllm-project/vllm-ascend">3,518★</a>·许可证：<a href="https://github.com/vllm-project/vllm-ascend/blob/main/LICENSE">Apache-2.0</a>·<a href="https://github.com/vllm-project/vllm-ascend/commit/808f7242d1ab950760cf04e60cf2f483eb77a290">最近提交808f724（2026-12-19 UTC）</a></p><h3 id="nvidiaphysicsnemo"><a href="https://github.com/NVIDIA/physicsnemo#readme">NVIDIA/physicsnemo</a></h3><p>PhysicsNeMo 是基于 PyTorch 的 Physics ML、科学机器学习和 AI forScience/Engineering 框架，提供模型、数据管道、训练组件和CFD、天气、地球物理等recipe，并支持分布式训练（<a href="https://github.com/NVIDIA/physicsnemo#readme">README</a>）。它适合研究人员和工程师把物理约束、模拟数据与神经网络接起来；限制是安装要根据CUDA 12/13 和 PyTorch版本选择依赖，<code>physicsnemo.experimental</code> 下的 API明确可能在版本间变化，部分 examples 还会按需下载数据集或checkpoint（<a href="https://github.com/NVIDIA/physicsnemo#readme">安装、API稳定性与免责声明</a>）。</p><p>主要语言：<a href="https://github.com/NVIDIA/physicsnemo">Python</a>· 日榜新增：<a href="https://github.com/trending?since=daily">+38★</a> ·总星标（快照）：<a href="https://github.com/NVIDIA/physicsnemo">3,837★</a>·许可证：<a href="https://github.com/NVIDIA/physicsnemo/blob/main/LICENSE.txt">Apache-2.0</a>·<a href="https://github.com/NVIDIA/physicsnemo/commit/c34108443f3bb5f491d4e4d587606cfcb1ad3322">最近提交c341084（2026-12-19 UTC）</a></p><h2 id="快速浏览">快速浏览</h2><div class="briefing-quick-list"><p><a class="briefing-quick-item" href="https://github.com/Leonxlnx/cinetic#readme"><span class="briefing-quick-item__source">Agent 视频工具 · TypeScript ·+677/日 · 4,082★</span><span class="briefing-quick-item__body"><strong>Leonxlnx/cinetic</strong><small>让coding agent 生成可编辑的产品演示与 motion design。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br><a class="briefing-quick-item" href="https://github.com/mattpocock/skills#readme"><span class="briefing-quick-item__source">可组合工程技能 · Shell · +1,243/日 ·352,090★</span><span class="briefing-quick-item__body"><strong>mattpocock/skills</strong><small>把需求澄清、领域建模和工程反馈拆成可适配的Agent skills。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br><a class="briefing-quick-item" href="https://github.com/google-gemini/gemini-skills#readme"><span class="briefing-quick-item__source">Gemini 专属 Skills · Python ·+718/日 · 6,599★</span><span class="briefing-quick-item__body"><strong>google-gemini/gemini-skills</strong><small>把Gemini API、SDK 与模型交互知识包装成可安装技能。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br><a class="briefing-quick-item" href="https://github.com/obra/superpowers#readme"><span class="briefing-quick-item__source">Agent 方法论 · Shell · +712/日 ·340,471★</span><span class="briefing-quick-item__body"><strong>obra/superpowers</strong><small>把需求、设计、TDD和子 Agent 协作固化为可安装流程。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br><a class="briefing-quick-item" href="https://github.com/shanraisshan/claude-code-best-practice#readme"><span class="briefing-quick-item__source">Claude Code 实践库 · HTML ·+1,184/日 · 73,617★</span><span class="briefing-quick-item__body"><strong>shanraisshan/claude-code-best-practice</strong><small>整理Agent、技能、权限、记忆和工作流的实践索引。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br><a class="briefing-quick-item" href="https://github.com/commaai/openpilot#readme"><span class="briefing-quick-item__source">机器人系统 · Python · +719/日 ·65,852★</span><span class="briefing-quick-item__body"><strong>commaai/openpilot</strong><small>把软件、车辆适配、硬件测试和安全模型放进机器人系统。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br><a class="briefing-quick-item" href="https://github.com/unitycatalog/unitycatalog#readme"><span class="briefing-quick-item__source">数据与 AI 治理 · Java · +68/日 ·4,039★</span><span class="briefing-quick-item__body"><strong>unitycatalog/unitycatalog</strong><small>为数据、AI、Agent和 MCP 资产提供开放目录与治理边界。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br><a class="briefing-quick-item" href="https://github.com/fastrepl/anarlog#readme"><span class="briefing-quick-item__source">本地会议记录 · Rust · +24/日 ·10,589★</span><span class="briefing-quick-item__body"><strong>fastrepl/anarlog</strong><small>不让机器人入会，把音频、转录和笔记优先留在本机。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br><a class="briefing-quick-item" href="https://github.com/vllm-project/vllm-ascend#readme"><span class="briefing-quick-item__source">Ascend 推理插件 · Python · +22/日 ·3,518★</span><span class="briefing-quick-item__body"><strong>vllm-project/vllm-ascend</strong><small>把vLLM 后端适配到 Huawei Ascend NPU。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br><a class="briefing-quick-item" href="https://github.com/NVIDIA/physicsnemo#readme"><span class="briefing-quick-item__source">Physics AI · Python · +38/日 ·3,837★</span><span class="briefing-quick-item__body"><strong>NVIDIA/physicsnemo</strong><small>用PyTorch 训练和部署面向物理与工程问题的 AI 模型。</small></span><span class="briefing-quick-item__arrow">↗</span></a></p></div>]]></content>
+    
+    
+    <categories>
+      
+      <category>GitHub 热榜</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>GitHub</tag>
+      
+      <tag>开源</tag>
+      
+      <tag>Agent</tag>
+      
+      <tag>本地 AI</tag>
+      
+      <tag>机器人</tag>
+      
+      <tag>Skills</tag>
+      
+      <tag>数据治理</tag>
+      
+      <tag>硬件推理</tag>
+      
+      <tag>Physics AI</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
     <title>每日 AI / 金融论文简报｜2026-12-18</title>
     <link href="/2026/12/18/daily-papers-2026-12-18/"/>
     <url>/2026/12/18/daily-papers-2026-12-18/</url>
@@ -113,9 +154,9 @@
       
       <tag>Agent</tag>
       
-      <tag>机器人</tag>
-      
       <tag>Rust</tag>
+      
+      <tag>机器人</tag>
       
       <tag>原生桌面</tag>
       
@@ -1313,11 +1354,11 @@
       
       <tag>移动合规</tag>
       
+      <tag>Agent 工作流</tag>
+      
       <tag>Agent-native CLI</tag>
       
       <tag>Local-first</tag>
-      
-      <tag>Agent 工作流</tag>
       
       <tag>设计系统</tag>
       
@@ -1447,15 +1488,15 @@
       
       <tag>移动合规</tag>
       
-      <tag>Agent-native CLI</tag>
+      <tag>Agent 工作流</tag>
       
-      <tag>多源研究</tag>
+      <tag>Agent-native CLI</tag>
       
       <tag>Local-first</tag>
       
-      <tag>Agent 工作流</tag>
-      
       <tag>设计系统</tag>
+      
+      <tag>多源研究</tag>
       
     </tags>
     
@@ -1542,9 +1583,9 @@
       
       <tag>开源</tag>
       
-      <tag>安全研究</tag>
-      
       <tag>Agent Skills</tag>
+      
+      <tag>安全研究</tag>
       
       <tag>CI/CD</tag>
       
@@ -1556,13 +1597,13 @@
       
       <tag>移动合规</tag>
       
-      <tag>Agent-native CLI</tag>
-      
-      <tag>Local-first</tag>
-      
       <tag>Agent 工作流</tag>
       
+      <tag>Agent-native CLI</tag>
+      
       <tag>设计到代码</tag>
+      
+      <tag>Local-first</tag>
       
     </tags>
     
@@ -1659,15 +1700,15 @@
       
       <tag>移动合规</tag>
       
+      <tag>Agent 工作流</tag>
+      
       <tag>Agent-native CLI</tag>
+      
+      <tag>设计到代码</tag>
       
       <tag>Local-first</tag>
       
-      <tag>Agent 工作流</tag>
-      
       <tag>信息检索</tag>
-      
-      <tag>设计到代码</tag>
       
     </tags>
     
@@ -1745,9 +1786,9 @@
       
       <tag>Agent-native CLI</tag>
       
-      <tag>多源研究</tag>
-      
       <tag>Local-first</tag>
+      
+      <tag>多源研究</tag>
       
     </tags>
     
@@ -2737,15 +2778,15 @@
       
       <tag>代码审查</tag>
       
-      <tag>人类反馈</tag>
-      
-      <tag>本地工具链</tag>
-      
       <tag>Agent 交付</tag>
+      
+      <tag>人类反馈</tag>
       
       <tag>Office SDK</tag>
       
       <tag>小模型训练</tag>
+      
+      <tag>本地工具链</tag>
       
     </tags>
     
@@ -2834,13 +2875,13 @@
       
       <tag>Agent 协议</tag>
       
-      <tag>人类反馈</tag>
-      
       <tag>技能评估</tag>
       
-      <tag>浏览器调试</tag>
+      <tag>人类反馈</tag>
       
       <tag>本地工具链</tag>
+      
+      <tag>浏览器调试</tag>
       
     </tags>
     
@@ -3139,9 +3180,9 @@
       
       <tag>浏览器自动化</tag>
       
-      <tag>Web 平台</tag>
-      
       <tag>应用安全</tag>
+      
+      <tag>Web 平台</tag>
       
     </tags>
     
@@ -3358,11 +3399,11 @@
       
       <tag>安全审计</tag>
       
-      <tag>可观测性</tag>
-      
       <tag>浏览器自动化</tag>
       
       <tag>Kubernetes</tag>
+      
+      <tag>可观测性</tag>
       
       <tag>Python</tag>
       
@@ -4189,9 +4230,9 @@
       
       <tag>自托管</tag>
       
-      <tag>研究工具</tag>
-      
       <tag>设计工程</tag>
+      
+      <tag>研究工具</tag>
       
     </tags>
     
@@ -6095,9 +6136,9 @@
       
       <tag>开发者工具</tag>
       
-      <tag>多媒体</tag>
-      
       <tag>RAG</tag>
+      
+      <tag>多媒体</tag>
       
     </tags>
     
@@ -6331,9 +6372,9 @@
       
       <tag>开发者工具</tag>
       
-      <tag>模型编译</tag>
-      
       <tag>多媒体</tag>
+      
+      <tag>模型编译</tag>
       
     </tags>
     
@@ -6567,9 +6608,9 @@
       
       <tag>本地软件</tag>
       
-      <tag>部署基础设施</tag>
-      
       <tag>系统学习</tag>
+      
+      <tag>部署基础设施</tag>
       
     </tags>
     
@@ -6908,9 +6949,9 @@
       
       <tag>Agent</tag>
       
-      <tag>本地软件</tag>
-      
       <tag>模型推理</tag>
+      
+      <tag>本地软件</tag>
       
     </tags>
     
@@ -7239,9 +7280,9 @@
       
       <tag>自托管</tag>
       
-      <tag>网络协议</tag>
-      
       <tag>数字安全</tag>
+      
+      <tag>网络协议</tag>
       
     </tags>
     
@@ -7789,9 +7830,9 @@
       
       <tag>Agent</tag>
       
-      <tag>本地优先</tag>
-      
       <tag>工程工作流</tag>
+      
+      <tag>本地优先</tag>
       
     </tags>
     
@@ -15511,6 +15552,8 @@
       
       <tag>6.824</tag>
       
+      <tag>分布式系统</tag>
+      
       <tag>比特币</tag>
       
       <tag>电子现金</tag>
@@ -15526,8 +15569,6 @@
       <tag>工作量证明</tag>
       
       <tag>加密货币</tag>
-      
-      <tag>分布式系统</tag>
       
       <tag>交易验证</tag>
       
