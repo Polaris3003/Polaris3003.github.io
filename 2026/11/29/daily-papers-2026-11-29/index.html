@@ -347,247 +347,461 @@
             
               <div class="markdown-body">
                 
-                <h2 id="今日论文概览"><a class="markdownIt-Anchor" href="#今日论文概览"></a> 今日论文概览</h2>
-<p>本期收录 <strong>30 篇未发布论文</strong>：AI <strong>22</strong> 篇、金融 <strong>13</strong> 篇，含 <strong>5 篇双主题</strong>（去重后 30 篇）。重点关注 <strong>5 篇</strong>，其余 <strong>25 篇简介仅依据官方摘要</strong>；摘要结果均为作者报告，尚不代表独立验证。</p>
+                <h2 id="今日论文概览">今日论文概览</h2>
+<p>本期收录 <strong>30 篇未发布论文</strong>：AI <strong>22</strong>
+篇、金融 <strong>13</strong> 篇，含 <strong>5 篇双主题</strong>（去重后
+30 篇）。重点关注 <strong>5 篇</strong>，其余 <strong>25
+篇简介仅依据官方摘要</strong>；摘要结果均为作者报告，尚不代表独立验证。</p>
 <span id="more"></span>
-<h2 id="重点关注"><a class="markdownIt-Anchor" href="#重点关注"></a> 重点关注</h2>
+<h2 id="重点关注">重点关注</h2>
 <p>以下重点论文均尽可能依据公开全文核阅；重点数值均为作者报告，并注明适用边界。</p>
-<h3 id="lazy-agents-answer-against-their-own-beliefs-reinforcement-learning-with-verifiable-beliefs-teaches-them-to-act-on-what-they-believe261132884"><a class="markdownIt-Anchor" href="#lazy-agents-answer-against-their-own-beliefs-reinforcement-learning-with-verifiable-beliefs-teaches-them-to-act-on-what-they-believe261132884"></a> Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe（2611.32884）</h3>
-<p><strong>作者</strong>：Richmond Sin Jing Xuan、Peilin Feng、Wenbin Wang、等<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.AI">cs.AI</a><br>
+<h3 id="lazy-agents-answer-against-their-own-beliefs-reinforcement-learning-with-verifiable-beliefs-teaches-them-to-act-on-what-they-believe2611.32884">Lazy
+Agents Answer Against Their Own Beliefs: Reinforcement Learning with
+Verifiable Beliefs Teaches Them to Act on What They
+Believe（2611.32884）</h3>
+<p><strong>作者</strong>：Richmond Sin Jing Xuan、Peilin Feng、Wenbin
+Wang、等<br>
+<strong>来源 / 分类</strong>：arXiv · cs.AI<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.32884">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.32884v1">PDF</a></p>
-<p><strong>问题与方法</strong>：长任务智能体常在证据不足时过早作答，最终结果奖励不能区分碰巧答对与有证据地答对。RLVB 在规则已知的隐藏答案任务中，让模拟器计算每一步精确后验，再奖励继续搜证或在证据充分时作答；无需 LLM 裁判、critic 或 reward model。作者以三个 VLM、HiddenGames、Pro-Worlds、RoboQuest 三个基准，对照基础模型、SFT、GRPO/PPO 结果奖励及 LLM 过程奖励，均值基于三个采样种子。<br>
-<strong>主要结果（作者报告）</strong>：九种模型—基准组合平均准确率比基础模型高 17.1%；两个训练未见基准最高提升 17.6% 和 32.8%。相较 PPO+LLM 过程奖励，平均准确率高 9.3%、GPU 小时少约 1.6 倍。充分证据后作答比例在三基准上为 51%、12%、74%，基础模型为 8%、0.4%、36%；但 HiddenGames 中仍有 19% 回合没有作答。<br>
+<p><strong>问题与方法</strong>：长任务智能体常在证据不足时过早作答，最终结果奖励不能区分碰巧答对与有证据地答对。RLVB
+在规则已知的隐藏答案任务中，让模拟器计算每一步精确后验，再奖励继续搜证或在证据充分时作答；无需
+LLM 裁判、critic 或 reward model。作者以三个
+VLM、HiddenGames、Pro-Worlds、RoboQuest
+三个基准，对照基础模型、SFT、GRPO/PPO 结果奖励及 LLM
+过程奖励，均值基于三个采样种子。<br>
+<strong>主要结果（作者报告）</strong>：九种模型—基准组合平均准确率比基础模型高
+17.1%；两个训练未见基准最高提升 17.6% 和 32.8%。相较 PPO+LLM
+过程奖励，平均准确率高 9.3%、GPU 小时少约 1.6
+倍。充分证据后作答比例在三基准上为 51%、12%、74%，基础模型为
+8%、0.4%、36%；但 HiddenGames 中仍有 19% 回合没有作答。<br>
 <strong>创新与适合读者</strong>：把“何时停止搜证”变成环境可验证训练信号，适合智能体强化学习、工具调用与可验证奖励研究者；结果不代表通用开放域推理能力。<br>
-<strong>局限与失败条件</strong>：精确后验要求任务规则、先验和观测似然已知；开放规则任务只能估计后验，大动作空间教师前瞻成本会增长。作者报告每步几乎不增加信息的 MineSweeper 场景没有收益。<br>
-<strong>优先阅读</strong>：第 3 节基准、第 4 节主结果、第 5 节局限。已读 arXiv HTML 全文。</p>
-<h3 id="agentic-level-adversarial-purification-revisiting-diffusion-purifiers-on-native-resolution-agentic-inputs261134181"><a class="markdownIt-Anchor" href="#agentic-level-adversarial-purification-revisiting-diffusion-purifiers-on-native-resolution-agentic-inputs261134181"></a> Agentic-Level Adversarial Purification: Revisiting Diffusion Purifiers on Native-Resolution Agentic Inputs（2611.34181）</h3>
+<strong>局限与失败条件</strong>：精确后验要求任务规则、先验和观测似然已知；开放规则任务只能估计后验，大动作空间教师前瞻成本会增长。作者报告每步几乎不增加信息的
+MineSweeper 场景没有收益。<br>
+<strong>优先阅读</strong>：第 3 节基准、第 4 节主结果、第 5 节局限。已读
+arXiv HTML 全文。</p>
+<h3 id="agentic-level-adversarial-purification-revisiting-diffusion-purifiers-on-native-resolution-agentic-inputs2611.34181">Agentic-Level
+Adversarial Purification: Revisiting Diffusion Purifiers on
+Native-Resolution Agentic Inputs（2611.34181）</h3>
 <p><strong>作者</strong>：Yan Lin、Zhongliang Guo、Jingyu Lin、等<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.AI">cs.AI</a>、<a target="_blank" rel="noopener" href="http://cs.CR">cs.CR</a>、<a target="_blank" rel="noopener" href="http://cs.CV">cs.CV</a><br>
+<strong>来源 / 分类</strong>：arXiv · cs.AI、cs.CR、cs.CV<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34181">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34181v1">PDF</a></p>
-<p><strong>问题与方法</strong>：网页智能体使用原生分辨率、多元素页面，传统扩散净化器缩放输入可能抹掉文本和商品细节。作者在 Qwen3-VL-8B 上比较原生分辨率 DC、SSNI、DiffCAP 与 JPEG/模糊/噪声等廉价变换；攻击者知道模型和任务但不知道防御，并按近似干净准确率损失比较。任务有 TextVQA 和商品卡片网页，另用不重叠留出集及 Qwen2.5-VL-7B 复核。<br>
-<strong>主要结果（作者报告）</strong>：TextVQA 上缩放版 DC-R 的干净准确率代价为 35.7 点，原生分辨率 DC-4 为 4.0 点。商品页上 DC-4 对 web-hardened 扰动的灰盒鲁棒准确率为 85.0%，同等干净代价下廉价变换最高 40.0%；留出页分别为 83.2% 和最高 44.0%。作者称收益主要来自全局噪声水平，输入估计掩码和噪声水平没有额外帮助。<br>
+<p><strong>问题与方法</strong>：网页智能体使用原生分辨率、多元素页面，传统扩散净化器缩放输入可能抹掉文本和商品细节。作者在
+Qwen3-VL-8B 上比较原生分辨率 DC、SSNI、DiffCAP 与
+JPEG/模糊/噪声等廉价变换；攻击者知道模型和任务但不知道防御，并按近似干净准确率损失比较。任务有
+TextVQA 和商品卡片网页，另用不重叠留出集及 Qwen2.5-VL-7B 复核。<br>
+<strong>主要结果（作者报告）</strong>：TextVQA 上缩放版 DC-R
+的干净准确率代价为 35.7 点，原生分辨率 DC-4 为 4.0 点。商品页上 DC-4 对
+web-hardened 扰动的灰盒鲁棒准确率为 85.0%，同等干净代价下廉价变换最高
+40.0%；留出页分别为 83.2% 和最高
+44.0%。作者称收益主要来自全局噪声水平，输入估计掩码和噪声水平没有额外帮助。<br>
 <strong>创新与适合读者</strong>：把净化防御放回智能体真实输入，并在匹配干净代价后比较，适合视觉智能体、安全评测和预处理工程读者。<br>
-<strong>局限与失败条件</strong>：实验集中于两类受控任务和两种 VLM，灰盒攻击不能代表未知攻击；不能据此推断多步开放网页代理同样安全。页面和扰动构造也会影响结果，生产环境仍需独立复现。<br>
-<strong>优先阅读</strong>：第 3 节威胁模型与指标、第 4 节主表、留出集和第二模型结果。已打开 arXiv PDF 全文。</p>
-<h3 id="embodied-ai-fails-the-mirror-test-how-a-simple-mirror-breaks-robot-policies261133010"><a class="markdownIt-Anchor" href="#embodied-ai-fails-the-mirror-test-how-a-simple-mirror-breaks-robot-policies261133010"></a> Embodied AI Fails the Mirror Test: How a Simple Mirror Breaks Robot Policies（2611.33010）</h3>
-<p><strong>作者</strong>：Xuanchen Liu、Hejun Zhang、Boxuan Dong、等<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.AI">cs.AI</a>、<a target="_blank" rel="noopener" href="http://cs.CV">cs.CV</a>、<a target="_blank" rel="noopener" href="http://cs.RO">cs.RO</a><br>
+<strong>局限与失败条件</strong>：实验集中于两类受控任务和两种
+VLM，灰盒攻击不能代表未知攻击；不能据此推断多步开放网页代理同样安全。页面和扰动构造也会影响结果，生产环境仍需独立复现。<br>
+<strong>优先阅读</strong>：第 3 节威胁模型与指标、第 4
+节主表、留出集和第二模型结果。已打开 arXiv PDF 全文。</p>
+<h3 id="embodied-ai-fails-the-mirror-test-how-a-simple-mirror-breaks-robot-policies2611.33010">Embodied
+AI Fails the Mirror Test: How a Simple Mirror Breaks Robot
+Policies（2611.33010）</h3>
+<p><strong>作者</strong>：Xuanchen Liu、Hejun Zhang、Boxuan
+Dong、等<br>
+<strong>来源 / 分类</strong>：arXiv · cs.AI、cs.CV、cs.RO<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33010">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33010v1">PDF</a> · <a target="_blank" rel="noopener" href="https://github.com/iPPLab/robodojo-mirror">代码</a></p>
-<p><strong>问题与方法</strong>：机器人会不会把镜中反射误当成可操作物体？RoboDojo-Mirror 固定目标、成功标准和策略检查点，比较无镜、单镜、双镜、镜面桌面；覆盖五种 VLA、World Action Model 与智能体策略，并以尺寸匹配的非反光面板区分碰撞与反射误导。<br>
-<strong>主要结果（作者报告）</strong>：所有镜面条件都降低成功率；跨策略、三类镜面条件平均降幅为 10.8–56.7 个百分点，镜面桌面最高降 62.5 点。50%–88% 的镜面特有失败没有记录机器人与面板接触，轨迹分析更符合追逐虚像或真实物体定位偏差。实体机器人 π0.5 与 FastWAM 在立镜和镜面桌面下也出现下降。<br>
+<p><strong>问题与方法</strong>：机器人会不会把镜中反射误当成可操作物体？RoboDojo-Mirror
+固定目标、成功标准和策略检查点，比较无镜、单镜、双镜、镜面桌面；覆盖五种
+VLA、World Action Model
+与智能体策略，并以尺寸匹配的非反光面板区分碰撞与反射误导。<br>
+<strong>主要结果（作者报告）</strong>：所有镜面条件都降低成功率；跨策略、三类镜面条件平均降幅为
+10.8–56.7 个百分点，镜面桌面最高降 62.5 点。50%–88%
+的镜面特有失败没有记录机器人与面板接触，轨迹分析更符合追逐虚像或真实物体定位偏差。实体机器人
+π0.5 与 FastWAM 在立镜和镜面桌面下也出现下降。<br>
 <strong>创新与适合读者</strong>：固定任务和检查点、增加非反射障碍对照，把反射造成的视觉—动作错配单独测出；适合机器人操作与具身基准研究者。<br>
 <strong>局限与失败条件</strong>：镜面是定向压力测试，不是环境总体失败率；实体实验仅报告两种策略和有限布置，其他相机、材质、光照和任务尚待验证。<br>
-<strong>优先阅读</strong>：第 2 节基准、第 3 节主结果与错误类型、第 4 节实体机器人实验。代码：<a target="_blank" rel="noopener" href="https://github.com/iPPLab/robodojo-mirror">robodojo-mirror</a>。已打开 arXiv PDF 全文。</p>
-<h3 id="reading-the-room-with-ai-fomc-deliberation-and-growth-at-risk261134423"><a class="markdownIt-Anchor" href="#reading-the-room-with-ai-fomc-deliberation-and-growth-at-risk261134423"></a> Reading the Room with AI: FOMC Deliberation and Growth-at-Risk（2611.34423）</h3>
+<strong>优先阅读</strong>：第 2 节基准、第 3 节主结果与错误类型、第 4
+节实体机器人实验。代码：<a target="_blank" rel="noopener" href="https://github.com/iPPLab/robodojo-mirror">robodojo-mirror</a>。已打开
+arXiv PDF 全文。</p>
+<h3 id="reading-the-room-with-ai-fomc-deliberation-and-growth-at-risk2611.34423">Reading
+the Room with AI: FOMC Deliberation and
+Growth-at-Risk（2611.34423）</h3>
 <p><strong>作者</strong>：Alvaro Ortiz、Tomasa Rodrigo<br>
 <strong>来源 / 分类</strong>：arXiv · econ.EM<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34423">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34423v1">PDF</a></p>
-<p><strong>问题与方法</strong>：FOMC 讨论中未进入投票的分歧，能否改善未来增长风险分布预测？作者把会议纪要中的 Hidden Dissent 等信号加入含 FRED-MD 123 个宏观序列的增长分位数模型；纪要在会议三周后公开。模型递归样本外预测未来四季度增长的 19 个分位点，共 70 个目标期（2008Q4–2026Q1），对照公共数据面板、金融条件、专业/工作人员/委员会预测。<br>
-<strong>主要结果（作者报告）</strong>：Hidden Dissent 使全分布样本外分位损失降低 4.1%，中心区间降低 5.6%；加入金融条件后分别为 5.9% 和 8.3%。全分布比较是预先固定检验之一，并通过多重检验调整；实时数据版本下结果仍存在。但若对信号施加与 123 序列面板同等强度收缩，全分布增益降至 0.03%（p=.24），不再显著。<br>
+<p><strong>问题与方法</strong>：FOMC
+讨论中未进入投票的分歧，能否改善未来增长风险分布预测？作者把会议纪要中的
+Hidden Dissent 等信号加入含 FRED-MD 123
+个宏观序列的增长分位数模型；纪要在会议三周后公开。模型递归样本外预测未来四季度增长的
+19 个分位点，共 70
+个目标期（2008Q4–2026Q1），对照公共数据面板、金融条件、专业/工作人员/委员会预测。<br>
+<strong>主要结果（作者报告）</strong>：Hidden Dissent
+使全分布样本外分位损失降低 4.1%，中心区间降低 5.6%；加入金融条件后分别为
+5.9% 和
+8.3%。全分布比较是预先固定检验之一，并通过多重检验调整；实时数据版本下结果仍存在。但若对信号施加与
+123 序列面板同等强度收缩，全分布增益降至
+0.03%（p=.24），不再显著。<br>
 <strong>创新与适合读者</strong>：把公开讨论异议和最终投票分开测量并递归样本外评估，适合宏观金融、央行沟通、文本测量读者。<br>
-<strong>局限与失败条件</strong>：这是预测增量而非分歧导致增长变化的因果识别；纪要延迟三周公开，信号定义与收缩设定影响结论。证据来自美国 FOMC 历史样本，不能直接外推其他央行。<br>
-<strong>优先阅读</strong>：第 2 节信号构造、第 3.3 节递归评估、第 4.1 节主结果及第 5 节稳健性。已打开 125 页 arXiv PDF 全文。</p>
-<h3 id="delta-vega-hedging-with-deep-reinforcement-learning-from-simulation-to-reality261132790"><a class="markdownIt-Anchor" href="#delta-vega-hedging-with-deep-reinforcement-learning-from-simulation-to-reality261132790"></a> Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality（2611.32790）</h3>
-<p><strong>作者</strong>：Michele Colombi、Marco Di Francesco、Pietro Rossi<br>
+<strong>局限与失败条件</strong>：这是预测增量而非分歧导致增长变化的因果识别；纪要延迟三周公开，信号定义与收缩设定影响结论。证据来自美国
+FOMC 历史样本，不能直接外推其他央行。<br>
+<strong>优先阅读</strong>：第 2 节信号构造、第 3.3 节递归评估、第 4.1
+节主结果及第 5 节稳健性。已打开 125 页 arXiv PDF 全文。</p>
+<h3 id="delta-vega-hedging-with-deep-reinforcement-learning-from-simulation-to-reality2611.32790">Delta-Vega
+Hedging with Deep Reinforcement Learning: From Simulation to
+Reality（2611.32790）</h3>
+<p><strong>作者</strong>：Michele Colombi、Marco Di Francesco、Pietro
+Rossi<br>
 <strong>来源 / 分类</strong>：arXiv · q-fin.CP、q-fin.RM<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.32790">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.32790v1">PDF</a></p>
-<p><strong>问题与方法</strong>：只用标的资产做 Delta 对冲仍暴露于波动率变化；增加较长期期权可对冲 Vega，但成本更高。作者用 Heston 随机波动率模拟数据训练 PPO，只输入市场可观察状态，再对照 Black–Scholes Delta 和 Delta-Vega 对冲。2018 年保留用于模型校准，2019–2022 年 SPX 期权数据作为样本外测试，形成 1,193 个不重叠、每个 60 个交易日的窗口。<br>
-<strong>主要结果（作者报告）</strong>：在标的交易成本 1bp、对冲期权成本 1% 的设定下，总 P&amp;L 标准差（占初始标的价格百分比）为 PPO 0.484%、Delta-Vega 0.560%、单工具 Delta 1.174%。PPO 平均 P&amp;L +0.051%，Delta-Vega −0.047%；但作者指出有效独立样本约 15 个时间窗口，均值差异无法与零区分，优势集中于高波动时期。<br>
-<strong>创新与适合读者</strong>：将双工具动态对冲的 RL 从模拟迁移到历史期权数据，显式处理离散调仓与设定的交易成本；适合期权风控和金融强化学习研究者。<br>
+<p><strong>问题与方法</strong>：只用标的资产做 Delta
+对冲仍暴露于波动率变化；增加较长期期权可对冲 Vega，但成本更高。作者用
+Heston 随机波动率模拟数据训练 PPO，只输入市场可观察状态，再对照
+Black–Scholes Delta 和 Delta-Vega 对冲。2018
+年保留用于模型校准，2019–2022 年 SPX 期权数据作为样本外测试，形成 1,193
+个不重叠、每个 60 个交易日的窗口。<br>
+<strong>主要结果（作者报告）</strong>：在标的交易成本 1bp、对冲期权成本
+1% 的设定下，总 P&amp;L 标准差（占初始标的价格百分比）为 PPO
+0.484%、Delta-Vega 0.560%、单工具 Delta 1.174%。PPO 平均 P&amp;L
++0.051%，Delta-Vega −0.047%；但作者指出有效独立样本约 15
+个时间窗口，均值差异无法与零区分，优势集中于高波动时期。<br>
+<strong>创新与适合读者</strong>：将双工具动态对冲的 RL
+从模拟迁移到历史期权数据，显式处理离散调仓与设定的交易成本；适合期权风控和金融强化学习研究者。<br>
 <strong>局限与失败条件</strong>：样本外历史回测不是真实交易；成交与市场冲击由模型设定。均值没有统计显著性，不能声称稳定利润；平静市场相对优势较弱。<br>
-<strong>优先阅读</strong>：第 3–4 节训练与样本划分、第 5.3 节 sim-to-real、表 4–5 及均值显著性讨论。已打开 arXiv PDF 全文。</p>
-<h2 id="ai-论文"><a class="markdownIt-Anchor" href="#ai-论文"></a> AI 论文</h2>
-<h3 id="sage-med-scaling-medical-multimodal-intelligence261134575"><a class="markdownIt-Anchor" href="#sage-med-scaling-medical-multimodal-intelligence261134575"></a> Sage-Med: Scaling Medical Multimodal Intelligence（2611.34575）</h3>
+<strong>优先阅读</strong>：第 3–4 节训练与样本划分、第 5.3 节
+sim-to-real、表 4–5 及均值显著性讨论。已打开 arXiv PDF 全文。</p>
+<h2 id="ai-论文">AI 论文</h2>
+<h3 id="sage-med-scaling-medical-multimodal-intelligence2611.34575">Sage-Med:
+Scaling Medical Multimodal Intelligence（2611.34575）</h3>
 <p><strong>作者</strong>：Sage-Med Team、Ming Hu、Cheng Tang、等<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.AI">cs.AI</a>、<a target="_blank" rel="noopener" href="http://cs.CV">cs.CV</a><br>
+<strong>来源 / 分类</strong>：arXiv · cs.AI、cs.CV<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34575">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34575v1">PDF</a></p>
-<p>研究医学多模态大模型的数据和训练如何扩展；作者用 35B 总参数、3B 激活参数的 Sage-Med-Preview、分阶段训练及大规模候选数据，在 77 个模型、238 项临床任务中报告公开基准平均 58.26%。私有基准、临床外推、数据污染审计、算力成本和独立复现尚未核验；仅依据摘要。</p>
-<h3 id="multimodal-safety-evaluation-of-vision-language-models-in-japanese261133789"><a class="markdownIt-Anchor" href="#multimodal-safety-evaluation-of-vision-language-models-in-japanese261133789"></a> Multimodal Safety Evaluation of Vision-Language Models in Japanese（2611.33789）</h3>
-<p><strong>作者</strong>：Su Myat Noe、Hisami Suzuki、Kouta Nakayama、等<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.CL">cs.CL</a><br>
+<p>研究医学多模态大模型的数据和训练如何扩展；作者用 35B 总参数、3B
+激活参数的 Sage-Med-Preview、分阶段训练及大规模候选数据，在 77
+个模型、238 项临床任务中报告公开基准平均
+58.26%。私有基准、临床外推、数据污染审计、算力成本和独立复现尚未核验；仅依据摘要。</p>
+<h3 id="multimodal-safety-evaluation-of-vision-language-models-in-japanese2611.33789">Multimodal
+Safety Evaluation of Vision-Language Models in
+Japanese（2611.33789）</h3>
+<p><strong>作者</strong>：Su Myat Noe、Hisami Suzuki、Kouta
+Nakayama、等<br>
+<strong>来源 / 分类</strong>：arXiv · cs.CL<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33789">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33789v1">PDF</a></p>
-<p>研究日语 VLM 多模态安全评测；作者构造 320 个翻译后人工修订案例和 82 张本地化图片，在五个 VLM 上与人工判断对照，发现模型安全表现差异明显、LLM 裁判对不安全回答的召回仍有限。翻译与文化覆盖限制外推，数据计划发表后发布；仅依据摘要。</p>
-<h3 id="agentic-reinforcement-learning-with-immediate-and-prospective-credit-assignment-for-medical-visual-reasoning261133777"><a class="markdownIt-Anchor" href="#agentic-reinforcement-learning-with-immediate-and-prospective-credit-assignment-for-medical-visual-reasoning261133777"></a> Agentic Reinforcement Learning with Immediate and Prospective Credit Assignment for Medical Visual Reasoning（2611.33777）</h3>
+<p>研究日语 VLM 多模态安全评测；作者构造 320 个翻译后人工修订案例和 82
+张本地化图片，在五个 VLM 上与人工判断对照，发现模型安全表现差异明显、LLM
+裁判对不安全回答的召回仍有限。翻译与文化覆盖限制外推，数据计划发表后发布；仅依据摘要。</p>
+<h3 id="agentic-reinforcement-learning-with-immediate-and-prospective-credit-assignment-for-medical-visual-reasoning2611.33777">Agentic
+Reinforcement Learning with Immediate and Prospective Credit Assignment
+for Medical Visual Reasoning（2611.33777）</h3>
 <p><strong>作者</strong>：Yuqi Cheng、Rui Meng、Yijin Li、等<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.CV">cs.CV</a><br>
+<strong>来源 / 分类</strong>：arXiv · cs.CV<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33777">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33777v1">PDF</a></p>
-<p>研究医疗视觉问答中智能体如何选择观察并归因证据；MedPACT 以真实和匹配替代观察估计即时/前瞻信用，再用于 GRPO 工具调用训练。作者在 4B/8B 模型和六个基准上报告准确率、分布外泛化改善且推理成本下降，但没有摘要级数字；临床安全与对照细节未核验，仅依据摘要。</p>
-<h3 id="self-supervised-clipped-objective-reinforcement-leaning-framework-for-risk-aware-portfolio-management261133652-双主题"><a class="markdownIt-Anchor" href="#self-supervised-clipped-objective-reinforcement-leaning-framework-for-risk-aware-portfolio-management261133652-双主题"></a> Self-supervised Clipped-objective Reinforcement Leaning Framework for Risk-aware Portfolio Management（2611.33652） <strong>【双主题】</strong></h3>
+<p>研究医疗视觉问答中智能体如何选择观察并归因证据；MedPACT
+以真实和匹配替代观察估计即时/前瞻信用，再用于 GRPO 工具调用训练。作者在
+4B/8B
+模型和六个基准上报告准确率、分布外泛化改善且推理成本下降，但没有摘要级数字；临床安全与对照细节未核验，仅依据摘要。</p>
+<h3 id="self-supervised-clipped-objective-reinforcement-leaning-framework-for-risk-aware-portfolio-management2611.33652-双主题">Self-supervised
+Clipped-objective Reinforcement Leaning Framework for Risk-aware
+Portfolio Management（2611.33652） <strong>【双主题】</strong></h3>
 <p><strong>作者</strong>：Zongshen Mu<br>
 <strong>来源 / 分类</strong>：arXiv · cs.LG<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33652">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33652v1">PDF</a></p>
-<p>【双主题】SCP 将日内微观结构与宏观指标用于组合管理，并用自监督 clipped-objective 策略优化降低强化学习方差；作者在中国 A 股三个指数上称风险—收益权衡优于基线，但摘要没有回报、回撤、成本或显著性数值。属于历史评估，不是因果或实盘证据；仅依据摘要。</p>
-<h3 id="tracking-any-point-with-agentic-visual-reasoning261134943"><a class="markdownIt-Anchor" href="#tracking-any-point-with-agentic-visual-reasoning261134943"></a> Tracking Any Point with Agentic Visual Reasoning（2611.34943）</h3>
+<p>【双主题】SCP 将日内微观结构与宏观指标用于组合管理，并用自监督
+clipped-objective 策略优化降低强化学习方差；作者在中国 A
+股三个指数上称风险—收益权衡优于基线，但摘要没有回报、回撤、成本或显著性数值。属于历史评估，不是因果或实盘证据；仅依据摘要。</p>
+<h3 id="tracking-any-point-with-agentic-visual-reasoning2611.34943">Tracking
+Any Point with Agentic Visual Reasoning（2611.34943）</h3>
 <p><strong>作者</strong>：Xuweiyi Chen、Jin Yao、Linzhan Mou、等<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.CV">cs.CV</a><br>
+<strong>来源 / 分类</strong>：arXiv · cs.CV<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34943">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34943v1">PDF</a></p>
-<p>研究 VLM 能否主动追踪视频中的同一物理表面点；AgenTAP 迭代检查帧并估计坐标/可见性，还构建 EgoTAP-4D。作者称其超过专家视觉模型并改善 D4RT 三维追踪；GPT-6 Astra 基座、版本和数据污染控制限制复现，摘要未给具体幅度；仅依据摘要。</p>
-<h3 id="agentic-level-adversarial-purification-revisiting-diffusion-purifiers-on-native-resolution-agentic-inputs261134181-2"><a class="markdownIt-Anchor" href="#agentic-level-adversarial-purification-revisiting-diffusion-purifiers-on-native-resolution-agentic-inputs261134181-2"></a> Agentic-Level Adversarial Purification: Revisiting Diffusion Purifiers on Native-Resolution Agentic Inputs（2611.34181）</h3>
+<p>研究 VLM 能否主动追踪视频中的同一物理表面点；AgenTAP
+迭代检查帧并估计坐标/可见性，还构建
+EgoTAP-4D。作者称其超过专家视觉模型并改善 D4RT 三维追踪；GPT-6 Astra
+基座、版本和数据污染控制限制复现，摘要未给具体幅度；仅依据摘要。</p>
+<h3 id="agentic-level-adversarial-purification-revisiting-diffusion-purifiers-on-native-resolution-agentic-inputs2611.34181-1">Agentic-Level
+Adversarial Purification: Revisiting Diffusion Purifiers on
+Native-Resolution Agentic Inputs（2611.34181）</h3>
 <p><strong>作者</strong>：Yan Lin、Zhongliang Guo、Jingyu Lin、等<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.AI">cs.AI</a>、<a target="_blank" rel="noopener" href="http://cs.CR">cs.CR</a>、<a target="_blank" rel="noopener" href="http://cs.CV">cs.CV</a><br>
+<strong>来源 / 分类</strong>：arXiv · cs.AI、cs.CR、cs.CV<br>
 <strong>全文状态</strong>：重点论文全文已核阅<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34181">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34181v1">PDF</a></p>
 <p>重点方法与结果见上文“重点关注”；本条用于主题分类索引。</p>
-<h3 id="ai-buckingham-agentic-discovery-of-dimensionless-scaling-laws-across-physical-regimes261133961"><a class="markdownIt-Anchor" href="#ai-buckingham-agentic-discovery-of-dimensionless-scaling-laws-across-physical-regimes261133961"></a> AI Buckingham: Agentic Discovery of Dimensionless Scaling Laws Across Physical Regimes（2611.33961）</h3>
+<h3 id="ai-buckingham-agentic-discovery-of-dimensionless-scaling-laws-across-physical-regimes2611.33961">AI
+Buckingham: Agentic Discovery of Dimensionless Scaling Laws Across
+Physical Regimes（2611.33961）</h3>
 <p><strong>作者</strong>：Ao Cheng、Lei Zhang、Guowei He<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.AI">cs.AI</a>、physics.comp-ph、physics.flu-dyn<br>
+<strong>来源 / 分类</strong>：arXiv ·
+cs.AI、physics.comp-ph、physics.flu-dyn<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33961">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33961v1">PDF</a></p>
-<p>研究 LLM 智能体能否从物理描述和数据发现无量纲标度律；方法结合符号工具、文献检索、梯度聚类和互信息，在十类物理系统恢复既有表示，并为粗糙表面湍流阻力提出重参数化。摘要没有统一数值基线，案例规模与专家复核仍待核查；仅依据摘要。</p>
-<h3 id="how-llm-agents-reshape-financial-knowledge-graphs-a-survey261133584-双主题"><a class="markdownIt-Anchor" href="#how-llm-agents-reshape-financial-knowledge-graphs-a-survey261133584-双主题"></a> How LLM Agents Reshape Financial Knowledge Graphs: A Survey（2611.33584） <strong>【双主题】</strong></h3>
+<p>研究 LLM
+智能体能否从物理描述和数据发现无量纲标度律；方法结合符号工具、文献检索、梯度聚类和互信息，在十类物理系统恢复既有表示，并为粗糙表面湍流阻力提出重参数化。摘要没有统一数值基线，案例规模与专家复核仍待核查；仅依据摘要。</p>
+<h3 id="how-llm-agents-reshape-financial-knowledge-graphs-a-survey2611.33584-双主题">How
+LLM Agents Reshape Financial Knowledge Graphs: A Survey（2611.33584）
+<strong>【双主题】</strong></h3>
 <p><strong>作者</strong>：Yunbai Zhang、Heze Ma、Nan Jiang、等<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://q-fin.GN">q-fin.GN</a><br>
+<strong>来源 / 分类</strong>：arXiv · q-fin.GN<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33584">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33584v1">PDF</a></p>
-<p>【双主题】综述 LLM 智能体如何构建、维护、核验并使用金融知识图谱，归纳自适应搜证的收益及证据充分性、错误传播和跨域复用等未解问题。适合金融数据与智能体研究者；这是文献分类而非统一实证比较，纳入范围会影响结论；仅依据摘要。</p>
-<h3 id="scalpel-and-brush-pruning-and-targeted-weight-editing-of-a-small-language-model-by-a-single-llm-agent261133426"><a class="markdownIt-Anchor" href="#scalpel-and-brush-pruning-and-targeted-weight-editing-of-a-small-language-model-by-a-single-llm-agent261133426"></a> Scalpel and Brush: Pruning and Targeted Weight Editing of a Small Language Model by a Single LLM Agent（2611.33426）</h3>
-<p><strong>作者</strong>：Sergei Koltcov、Vera Ignatenko、Anton Surkov、等<br>
+<p>【双主题】综述 LLM
+智能体如何构建、维护、核验并使用金融知识图谱，归纳自适应搜证的收益及证据充分性、错误传播和跨域复用等未解问题。适合金融数据与智能体研究者；这是文献分类而非统一实证比较，纳入范围会影响结论；仅依据摘要。</p>
+<h3 id="scalpel-and-brush-pruning-and-targeted-weight-editing-of-a-small-language-model-by-a-single-llm-agent2611.33426">Scalpel
+and Brush: Pruning and Targeted Weight Editing of a Small Language Model
+by a Single LLM Agent（2611.33426）</h3>
+<p><strong>作者</strong>：Sergei Koltcov、Vera Ignatenko、Anton
+Surkov、等<br>
 <strong>来源 / 分类</strong>：arXiv · cs.LG<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33426">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33426v1">PDF</a></p>
-<p>研究 LLM 智能体改权重的收益是否超出随机编辑或标准算法；作者在小型 Qwen 模型上比较权重修复、剪枝和删层，并用隐藏测试集。BLEU 大幅提高经替换检查主要是符号对齐而非正确性改善；剪枝可缩小约 9.4%–11.2%且 BLEU 损失很小，标准方法在已知干预位置后能复现不少收益；仅依据摘要。</p>
-<h3 id="hybrid-ai-for-ai-native-ran-control-a-functional-perspective261133035"><a class="markdownIt-Anchor" href="#hybrid-ai-for-ai-native-ran-control-a-functional-perspective261133035"></a> Hybrid AI for AI-Native RAN Control: A Functional Perspective（2611.33035）</h3>
-<p><strong>作者</strong>：Sabrine Aroua、Osama Arouk、Pegah Alizadeh<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.AI">cs.AI</a><br>
+<p>研究 LLM 智能体改权重的收益是否超出随机编辑或标准算法；作者在小型
+Qwen 模型上比较权重修复、剪枝和删层，并用隐藏测试集。BLEU
+大幅提高经替换检查主要是符号对齐而非正确性改善；剪枝可缩小约
+9.4%–11.2%且 BLEU
+损失很小，标准方法在已知干预位置后能复现不少收益；仅依据摘要。</p>
+<h3 id="hybrid-ai-for-ai-native-ran-control-a-functional-perspective2611.33035">Hybrid
+AI for AI-Native RAN Control: A Functional
+Perspective（2611.33035）</h3>
+<p><strong>作者</strong>：Sabrine Aroua、Osama Arouk、Pegah
+Alizadeh<br>
+<strong>来源 / 分类</strong>：arXiv · cs.AI<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33035">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33035v1">PDF</a> · <a target="_blank" rel="noopener" href="https://github.com/pegahani/Hybrid-AI-RAN-Survey">代码</a></p>
-<p>综述 AI 原生无线接入网控制的四类功能：表示推理、预测仿真、自适应控制和决策综合，并整理数据、模拟器与数字孪生。作者指出闭环资源多于统一任务/指标；适合通信控制研究者，但没有新的统一实验或能力验证；仅依据摘要。</p>
-<h3 id="lazy-agents-answer-against-their-own-beliefs-reinforcement-learning-with-verifiable-beliefs-teaches-them-to-act-on-what-they-believe261132884-2"><a class="markdownIt-Anchor" href="#lazy-agents-answer-against-their-own-beliefs-reinforcement-learning-with-verifiable-beliefs-teaches-them-to-act-on-what-they-believe261132884-2"></a> Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe（2611.32884）</h3>
-<p><strong>作者</strong>：Richmond Sin Jing Xuan、Peilin Feng、Wenbin Wang、等<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.AI">cs.AI</a><br>
+<p>综述 AI
+原生无线接入网控制的四类功能：表示推理、预测仿真、自适应控制和决策综合，并整理数据、模拟器与数字孪生。作者指出闭环资源多于统一任务/指标；适合通信控制研究者，但没有新的统一实验或能力验证；仅依据摘要。</p>
+<h3 id="lazy-agents-answer-against-their-own-beliefs-reinforcement-learning-with-verifiable-beliefs-teaches-them-to-act-on-what-they-believe2611.32884-1">Lazy
+Agents Answer Against Their Own Beliefs: Reinforcement Learning with
+Verifiable Beliefs Teaches Them to Act on What They
+Believe（2611.32884）</h3>
+<p><strong>作者</strong>：Richmond Sin Jing Xuan、Peilin Feng、Wenbin
+Wang、等<br>
+<strong>来源 / 分类</strong>：arXiv · cs.AI<br>
 <strong>全文状态</strong>：重点论文全文已核阅<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.32884">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.32884v1">PDF</a></p>
 <p>重点方法与结果见上文“重点关注”；本条用于主题分类索引。</p>
-<h3 id="delta-vega-hedging-with-deep-reinforcement-learning-from-simulation-to-reality261132790-双主题"><a class="markdownIt-Anchor" href="#delta-vega-hedging-with-deep-reinforcement-learning-from-simulation-to-reality261132790-双主题"></a> Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality（2611.32790） <strong>【双主题】</strong></h3>
-<p><strong>作者</strong>：Michele Colombi、Marco Di Francesco、Pietro Rossi<br>
+<h3 id="delta-vega-hedging-with-deep-reinforcement-learning-from-simulation-to-reality2611.32790-双主题">Delta-Vega
+Hedging with Deep Reinforcement Learning: From Simulation to
+Reality（2611.32790） <strong>【双主题】</strong></h3>
+<p><strong>作者</strong>：Michele Colombi、Marco Di Francesco、Pietro
+Rossi<br>
 <strong>来源 / 分类</strong>：arXiv · q-fin.CP、q-fin.RM<br>
 <strong>全文状态</strong>：重点论文全文已核阅<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.32790">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.32790v1">PDF</a></p>
 <p>重点方法与结果见上文“重点关注”；本条用于主题分类索引。</p>
-<h3 id="agentbank-banking-on-blockchain-agentic-payments261132389-双主题"><a class="markdownIt-Anchor" href="#agentbank-banking-on-blockchain-agentic-payments261132389-双主题"></a> AgentBank: Banking on Blockchain Agentic Payments（2611.32389） <strong>【双主题】</strong></h3>
-<p><strong>作者</strong>：Yuexin Xiang、Martin Perešíni、Yuchen Lei、等<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.CR">cs.CR</a>、<a target="_blank" rel="noopener" href="http://q-fin.GN">q-fin.GN</a><br>
+<h3 id="agentbank-banking-on-blockchain-agentic-payments2611.32389-双主题">AgentBank:
+Banking on Blockchain Agentic Payments（2611.32389）
+<strong>【双主题】</strong></h3>
+<p><strong>作者</strong>：Yuexin Xiang、Martin Perešíni、Yuchen
+Lei、等<br>
+<strong>来源 / 分类</strong>：arXiv · cs.CR、q-fin.GN<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.32389">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.32389v1">PDF</a></p>
-<p>【双主题】AgentBank 用智能合约与账户负债让 AI 代理在授权额度内支付，内部转账不移动底层资产，并共同管理储备与收益策略；作者报告相较独立钱包减少 52%–77%闲置流动性、降低批量支付 Gas。压力测试依赖历史 DeFi 流动性和储备假设，不是线上银行/真实支付表现；仅依据摘要。</p>
-<h3 id="agentic-longlive-asynchronous-agentic-memory-for-long-video-generation261134907"><a class="markdownIt-Anchor" href="#agentic-longlive-asynchronous-agentic-memory-for-long-video-generation261134907"></a> Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation（2611.34907）</h3>
+<p>【双主题】AgentBank 用智能合约与账户负债让 AI
+代理在授权额度内支付，内部转账不移动底层资产，并共同管理储备与收益策略；作者报告相较独立钱包减少
+52%–77%闲置流动性、降低批量支付 Gas。压力测试依赖历史 DeFi
+流动性和储备假设，不是线上银行/真实支付表现；仅依据摘要。</p>
+<h3 id="agentic-longlive-asynchronous-agentic-memory-for-long-video-generation2611.34907">Agentic
+LongLive: Asynchronous Agentic Memory for Long Video
+Generation（2611.34907）</h3>
 <p><strong>作者</strong>：Shaoteng Liu、Shuai Yang、Wei Huang、等<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.CV">cs.CV</a><br>
+<strong>来源 / 分类</strong>：arXiv · cs.CV<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34907">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34907v1">PDF</a></p>
-<p>研究实时长视频生成如何保持角色和场景连续；Agentic LongLive 以异步记忆代理维护文本/图像状态，在 25 个故事、857 个逐镜头任务上报告身份与地点一致性提升 26.3–44.9 点、额外耗时约 1%，并报告 8×B200 上 34.3 FPS。基准规模和算力门槛限制外推，训练成本未核验；仅依据摘要。</p>
-<h3 id="visualmontage-manipulating-the-beliefs-of-vision-language-agents-with-authentic-image-sequences261134603"><a class="markdownIt-Anchor" href="#visualmontage-manipulating-the-beliefs-of-vision-language-agents-with-authentic-image-sequences261134603"></a> VisualMontage: Manipulating the Beliefs of Vision-Language Agents with Authentic Image Sequences（2611.34603）</h3>
+<p>研究实时长视频生成如何保持角色和场景连续；Agentic LongLive
+以异步记忆代理维护文本/图像状态，在 25 个故事、857
+个逐镜头任务上报告身份与地点一致性提升 26.3–44.9 点、额外耗时约
+1%，并报告 8×B200 上 34.3
+FPS。基准规模和算力门槛限制外推，训练成本未核验；仅依据摘要。</p>
+<h3 id="visualmontage-manipulating-the-beliefs-of-vision-language-agents-with-authentic-image-sequences2611.34603">VisualMontage:
+Manipulating the Beliefs of Vision-Language Agents with Authentic Image
+Sequences（2611.34603）</h3>
 <p><strong>作者</strong>：Jinwei Hu、Lai Wei、Zhuoyun Li、等<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.AI">cs.AI</a>、<a target="_blank" rel="noopener" href="http://cs.CV">cs.CV</a>、<a target="_blank" rel="noopener" href="http://cs.MA">cs.MA</a>、<a target="_blank" rel="noopener" href="http://cs.SI">cs.SI</a><br>
+<strong>来源 / 分类</strong>：arXiv · cs.AI、cs.CV、cs.MA、cs.SI<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34603">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34603v1">PDF</a></p>
-<p>研究由真实图像与局部可信说明构成的信息流能否操纵 VLM 判断；VisualMontage 在 544 个目标案例、3.32 万图片和 12 个模型上报告攻击成功率为闭源 61.93%、开放权重 68.71%，审阅后仍有较高残余成功。相同攻击流未对单一受害模型优化；合成信息流和模型裁判限制现实外推；仅依据摘要。</p>
-<h3 id="agent-as-a-verifier-from-scores-to-evidence-for-general-verification261134132"><a class="markdownIt-Anchor" href="#agent-as-a-verifier-from-scores-to-evidence-for-general-verification261134132"></a> Agent-as-a-Verifier: From Scores to Evidence for General Verification（2611.34132）</h3>
+<p>研究由真实图像与局部可信说明构成的信息流能否操纵 VLM
+判断；VisualMontage 在 544 个目标案例、3.32 万图片和 12
+个模型上报告攻击成功率为闭源 61.93%、开放权重
+68.71%，审阅后仍有较高残余成功。相同攻击流未对单一受害模型优化；合成信息流和模型裁判限制现实外推；仅依据摘要。</p>
+<h3 id="agent-as-a-verifier-from-scores-to-evidence-for-general-verification2611.34132">Agent-as-a-Verifier:
+From Scores to Evidence for General Verification（2611.34132）</h3>
 <p><strong>作者</strong>：Yuxuan Sun、Hao、Chen、等<br>
 <strong>来源 / 分类</strong>：arXiv · cs.LG<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34132">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34132v1">PDF</a> · <a target="_blank" rel="noopener" href="https://github.com/sunyxedu/General-Verifier">代码</a></p>
-<p>Agent-as-a-Verifier 用主张—义务—证书流程，把生成结果转成可核验依据，并在 Terminal-Bench 2.1、FrontierMath、CyberGym 上评估；作者称其超过强基线且能发现 reward hacking。摘要没有准确率、成本和完整对照数字，证书仍需验证；代码已由摘要链接；仅依据摘要。</p>
-<h3 id="a-semantics-first-approach-to-multimodal-video-captioning-with-frozen-encoders-and-stabilized-reinforcement-learning261133409"><a class="markdownIt-Anchor" href="#a-semantics-first-approach-to-multimodal-video-captioning-with-frozen-encoders-and-stabilized-reinforcement-learning261133409"></a> A Semantics-First Approach to Multimodal Video Captioning with Frozen Encoders and Stabilized Reinforcement Learning（2611.33409）</h3>
+<p>Agent-as-a-Verifier
+用主张—义务—证书流程，把生成结果转成可核验依据，并在 Terminal-Bench
+2.1、FrontierMath、CyberGym 上评估；作者称其超过强基线且能发现 reward
+hacking。摘要没有准确率、成本和完整对照数字，证书仍需验证；代码已由摘要链接；仅依据摘要。</p>
+<h3 id="a-semantics-first-approach-to-multimodal-video-captioning-with-frozen-encoders-and-stabilized-reinforcement-learning2611.33409">A
+Semantics-First Approach to Multimodal Video Captioning with Frozen
+Encoders and Stabilized Reinforcement Learning（2611.33409）</h3>
 <p><strong>作者</strong>：Albert Chiwara、Erhan Guven<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.CL">cs.CL</a>、<a target="_blank" rel="noopener" href="http://cs.CV">cs.CV</a>、cs.LG<br>
+<strong>来源 / 分类</strong>：arXiv · cs.CL、cs.CV、cs.LG<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33409">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33409v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.1117/12.3097884">DOI</a></p>
-<p>AVQFormer 用 2.7B LLM 和 K=16 语义对齐模块做视频字幕；作者报告多模态基础模型 BERTScore F1 为 0.889，但去音频版本 CIDEr 63.0，低于 Qwen2.5-VL 的 67.4，并提出时间对齐摩擦假说。结果受指标偏向影响，不能证明综合多模态能力更强；仅依据摘要。</p>
-<h3 id="lost-on-campus-evaluating-embodied-spatial-reasoning-of-vision-language-models-in-the-wild261133145"><a class="markdownIt-Anchor" href="#lost-on-campus-evaluating-embodied-spatial-reasoning-of-vision-language-models-in-the-wild261133145"></a> Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild（2611.33145）</h3>
+<p>AVQFormer 用 2.7B LLM 和 K=16
+语义对齐模块做视频字幕；作者报告多模态基础模型 BERTScore F1 为
+0.889，但去音频版本 CIDEr 63.0，低于 Qwen2.5-VL 的
+67.4，并提出时间对齐摩擦假说。结果受指标偏向影响，不能证明综合多模态能力更强；仅依据摘要。</p>
+<h3 id="lost-on-campus-evaluating-embodied-spatial-reasoning-of-vision-language-models-in-the-wild2611.33145">Lost
+on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language
+Models in the Wild（2611.33145）</h3>
 <p><strong>作者</strong>：Zehan Zheng、Yanyuan Chen、Deming Li、等<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.CV">cs.CV</a><br>
+<strong>来源 / 分类</strong>：arXiv · cs.CV<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33145">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33145v1">PDF</a></p>
-<p>Lost on Campus 以 3D Gaussian Splatting 构建真实户外空间推理基准，把诊断问答与闭环导航合并，并拆解六项空间能力；作者称户外更难，空间前瞻和定位是瓶颈。摘要未给具体成绩与完整基线，重建场景对实地行动的代表性待核查；仅依据摘要。</p>
-<h3 id="embodied-ai-fails-the-mirror-test-how-a-simple-mirror-breaks-robot-policies261133010-2"><a class="markdownIt-Anchor" href="#embodied-ai-fails-the-mirror-test-how-a-simple-mirror-breaks-robot-policies261133010-2"></a> Embodied AI Fails the Mirror Test: How a Simple Mirror Breaks Robot Policies（2611.33010）</h3>
-<p><strong>作者</strong>：Xuanchen Liu、Hejun Zhang、Boxuan Dong、等<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.AI">cs.AI</a>、<a target="_blank" rel="noopener" href="http://cs.CV">cs.CV</a>、<a target="_blank" rel="noopener" href="http://cs.RO">cs.RO</a><br>
+<p>Lost on Campus 以 3D Gaussian Splatting
+构建真实户外空间推理基准，把诊断问答与闭环导航合并，并拆解六项空间能力；作者称户外更难，空间前瞻和定位是瓶颈。摘要未给具体成绩与完整基线，重建场景对实地行动的代表性待核查；仅依据摘要。</p>
+<h3 id="embodied-ai-fails-the-mirror-test-how-a-simple-mirror-breaks-robot-policies2611.33010-1">Embodied
+AI Fails the Mirror Test: How a Simple Mirror Breaks Robot
+Policies（2611.33010）</h3>
+<p><strong>作者</strong>：Xuanchen Liu、Hejun Zhang、Boxuan
+Dong、等<br>
+<strong>来源 / 分类</strong>：arXiv · cs.AI、cs.CV、cs.RO<br>
 <strong>全文状态</strong>：重点论文全文已核阅<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33010">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33010v1">PDF</a> · <a target="_blank" rel="noopener" href="https://github.com/iPPLab/robodojo-mirror">代码</a></p>
 <p>重点方法与结果见上文“重点关注”；本条用于主题分类索引。</p>
-<h3 id="cyphermas-benchmarking-routing-reliability-in-llm-based-multi-agent-systems261133242"><a class="markdownIt-Anchor" href="#cyphermas-benchmarking-routing-reliability-in-llm-based-multi-agent-systems261133242"></a> CypherMAS: Benchmarking Routing Reliability in LLM-Based Multi-Agent Systems（2611.33242）</h3>
-<p><strong>作者</strong>：Danil Kostromin、Andrey Sakhovskiy、Semen Budennyy<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.AI">cs.AI</a>、<a target="_blank" rel="noopener" href="http://cs.CL">cs.CL</a>、<a target="_blank" rel="noopener" href="http://cs.MA">cs.MA</a><br>
+<h3 id="cyphermas-benchmarking-routing-reliability-in-llm-based-multi-agent-systems2611.33242">CypherMAS:
+Benchmarking Routing Reliability in LLM-Based Multi-Agent
+Systems（2611.33242）</h3>
+<p><strong>作者</strong>：Danil Kostromin、Andrey Sakhovskiy、Semen
+Budennyy<br>
+<strong>来源 / 分类</strong>：arXiv · cs.AI、cs.CL、cs.MA<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33242">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33242v1">PDF</a> · <a target="_blank" rel="noopener" href="https://github.com/Andoree/CypherMAS">代码</a></p>
-<p>CypherMAS 在链、星、二部和环图中用加密消息隔离多智能体通信/路由错误，并测冗余调用；作者比较 11 个 4B–753B 开放模型，报告小模型路由易失败、较大模型也随图直径增加而退化。合成通信任务易诊断但不代表真实协作分布，具体错误率未列；代码已链接，仅依据摘要。</p>
-<h3 id="capta-identifying-llms-behind-ai-agents261132686"><a class="markdownIt-Anchor" href="#capta-identifying-llms-behind-ai-agents261132686"></a> CAPTA: Identifying LLMs Behind AI Agents（2611.32686）</h3>
+<p>CypherMAS
+在链、星、二部和环图中用加密消息隔离多智能体通信/路由错误，并测冗余调用；作者比较
+11 个 4B–753B
+开放模型，报告小模型路由易失败、较大模型也随图直径增加而退化。合成通信任务易诊断但不代表真实协作分布，具体错误率未列；代码已链接，仅依据摘要。</p>
+<h3 id="capta-identifying-llms-behind-ai-agents2611.32686">CAPTA:
+Identifying LLMs Behind AI Agents（2611.32686）</h3>
 <p><strong>作者</strong>：Kailun Yan、Yue Huang、Sisi Duan<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://cs.AI">cs.AI</a>、<a target="_blank" rel="noopener" href="http://cs.CR">cs.CR</a><br>
+<strong>来源 / 分类</strong>：arXiv · cs.AI、cs.CR<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.32686">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.32686v1">PDF</a></p>
-<p>CAPTA 通过多项选择挑战题的偏好差异识别代理背后的 LLM；作者在 25 个模型、10 个家族上以 10 题报告 99.0% 平均准确率，在 28 个代理—模型组合、30 个回答上报告 99.7%。封闭模型集合、版本变化和对抗伪装会影响识别率，污染与复现细节未核验；仅依据摘要。</p>
-<h3 id="graph-informed-deep-factor-model-for-statistical-arbitrage261134209-双主题"><a class="markdownIt-Anchor" href="#graph-informed-deep-factor-model-for-statistical-arbitrage261134209-双主题"></a> Graph-Informed Deep Factor Model for Statistical Arbitrage（2611.34209） <strong>【双主题】</strong></h3>
-<p><strong>作者</strong>：Evelyn Zhu、Mucheng Zhu、Brendan Martin、等<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://q-fin.ST">q-fin.ST</a><br>
+<p>CAPTA 通过多项选择挑战题的偏好差异识别代理背后的 LLM；作者在 25
+个模型、10 个家族上以 10 题报告 99.0% 平均准确率，在 28
+个代理—模型组合、30 个回答上报告
+99.7%。封闭模型集合、版本变化和对抗伪装会影响识别率，污染与复现细节未核验；仅依据摘要。</p>
+<h3 id="graph-informed-deep-factor-model-for-statistical-arbitrage2611.34209-双主题">Graph-Informed
+Deep Factor Model for Statistical Arbitrage（2611.34209）
+<strong>【双主题】</strong></h3>
+<p><strong>作者</strong>：Evelyn Zhu、Mucheng Zhu、Brendan
+Martin、等<br>
+<strong>来源 / 分类</strong>：arXiv · q-fin.ST<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34209">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34209v1">PDF</a></p>
-<p>【双主题】GIDF 用因子调整动态 EWMA 构图，再以带正负边的图注意力模型构造统计套利因子；作者在 2015–2024 年美国股票上报告样本外 Sharpe 1.78。摘要未列费用、换手、容量和显著性；这是历史回测而非实盘收益，需核查数据切分和基线公平性；仅依据摘要。</p>
-<h2 id="金融论文"><a class="markdownIt-Anchor" href="#金融论文"></a> 金融论文</h2>
+<p>【双主题】GIDF 用因子调整动态 EWMA
+构图，再以带正负边的图注意力模型构造统计套利因子；作者在 2015–2024
+年美国股票上报告样本外 Sharpe
+1.78。摘要未列费用、换手、容量和显著性；这是历史回测而非实盘收益，需核查数据切分和基线公平性；仅依据摘要。</p>
+<h2 id="金融论文">金融论文</h2>
 <p>回测和模型校准不等于真实可交易结果；相关性不等于因果识别，统计显著性也不自动代表经济显著性。本文不构成投资建议。</p>
-<p>以下双主题论文已在 AI 论文部分各自详细列出，此处只作金融主题索引：</p>
+<p>以下双主题论文已在 AI
+论文部分各自详细列出，此处只作金融主题索引：</p>
 <ul>
-<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33652">Self-supervised Clipped-objective Reinforcement Leaning Framework for Risk-aware Portfolio Management</a>（2611.33652，双主题；详见 AI 论文部分）</li>
-<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33584">How LLM Agents Reshape Financial Knowledge Graphs: A Survey</a>（2611.33584，双主题；详见 AI 论文部分）</li>
-<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.32790">Delta-Vega Hedging with Deep Reinforcement Learning: From Simulation to Reality</a>（2611.32790，双主题；详见 AI 论文部分）</li>
-<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.32389">AgentBank: Banking on Blockchain Agentic Payments</a>（2611.32389，双主题；详见 AI 论文部分）</li>
-<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34209">Graph-Informed Deep Factor Model for Statistical Arbitrage</a>（2611.34209，双主题；详见 AI 论文部分）</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33652">Self-supervised
+Clipped-objective Reinforcement Leaning Framework for Risk-aware
+Portfolio Management</a>（2611.33652，双主题；详见 AI 论文部分）</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33584">How LLM Agents Reshape
+Financial Knowledge Graphs: A Survey</a>（2611.33584，双主题；详见 AI
+论文部分）</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.32790">Delta-Vega Hedging with
+Deep Reinforcement Learning: From Simulation to
+Reality</a>（2611.32790，双主题；详见 AI 论文部分）</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.32389">AgentBank: Banking on
+Blockchain Agentic Payments</a>（2611.32389，双主题；详见 AI
+论文部分）</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34209">Graph-Informed Deep
+Factor Model for Statistical Arbitrage</a>（2611.34209，双主题；详见 AI
+论文部分）</li>
 </ul>
-<h3 id="semivariance-and-semivolatility-in-portfolio-selection-a-unified-framework-for-downside-risk-portfolio-models261132638"><a class="markdownIt-Anchor" href="#semivariance-and-semivolatility-in-portfolio-selection-a-unified-framework-for-downside-risk-portfolio-models261132638"></a> Semivariance and Semivolatility in Portfolio Selection: A Unified Framework for Downside-Risk Portfolio Models（2611.32638）</h3>
-<p><strong>作者</strong>：Francesco Cesarone、Massimiliano Corradini、Nicolò Giunta<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://q-fin.PM">q-fin.PM</a><br>
+<h3 id="semivariance-and-semivolatility-in-portfolio-selection-a-unified-framework-for-downside-risk-portfolio-models2611.32638">Semivariance
+and Semivolatility in Portfolio Selection: A Unified Framework for
+Downside-Risk Portfolio Models（2611.32638）</h3>
+<p><strong>作者</strong>：Francesco Cesarone、Massimiliano
+Corradini、Nicolò Giunta<br>
+<strong>来源 / 分类</strong>：arXiv · q-fin.PM<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.32638">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.32638v1">PDF</a></p>
-<p>研究半方差/半波动率下风险平价、最大分散化和 Sortino 组合的适定性与凸优化，并在道指、纳指 100 当前成分股回测 17 个多头策略、用区块自助法比较。摘要没有收益或经济显著性数字；当前成分股可能影响历史代表性，回测不等于实盘；仅依据摘要。</p>
-<h3 id="mental-models-of-fiscal-policyw36043"><a class="markdownIt-Anchor" href="#mental-models-of-fiscal-policyw36043"></a> Mental Models of Fiscal Policy（w36043）</h3>
-<p><strong>作者</strong>：Francesco Bianchi、Era Dabla-Norris、Radhika Goyal、等<br>
-<strong>来源 / 分类</strong>：NBER 工作论文（尚未经过期刊同行评审）<br>
+<p>研究半方差/半波动率下风险平价、最大分散化和 Sortino
+组合的适定性与凸优化，并在道指、纳指 100 当前成分股回测 17
+个多头策略、用区块自助法比较。摘要没有收益或经济显著性数字；当前成分股可能影响历史代表性，回测不等于实盘；仅依据摘要。</p>
+<h3 id="mental-models-of-fiscal-policyw36043">Mental Models of Fiscal
+Policy（w36043）</h3>
+<p><strong>作者</strong>：Francesco Bianchi、Era Dabla-Norris、Radhika
+Goyal、等<br>
+<strong>来源 / 分类</strong>：NBER
+工作论文（尚未经过期刊同行评审）<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://www.nber.org/papers/w36043">摘要页</a> · <a target="_blank" rel="noopener" href="https://www.nber.org/system/files/working_papers/w36043/w36043.pdf">PDF</a></p>
-<p>NBER 作者用 13 国逾 27,000 人调查财政调整预期，并随机提供财政信息；作者报告信息提高受访者表达经济推理的概率，而预期和组合配置还与不同心理模型相关。随机实验只识别表达推理的影响，不代表实际投资行为；调查外推有限。NBER 工作论文尚未经过期刊同行评审；仅依据摘要。</p>
-<h3 id="modelling-and-calibration-of-climate-related-credit-risk-under-the-emissions-trading-system261134771"><a class="markdownIt-Anchor" href="#modelling-and-calibration-of-climate-related-credit-risk-under-the-emissions-trading-system261134771"></a> Modelling and Calibration of Climate-Related Credit Risk Under the Emissions Trading System（2611.34771）</h3>
+<p>NBER 作者用 13 国逾 27,000
+人调查财政调整预期，并随机提供财政信息；作者报告信息提高受访者表达经济推理的概率，而预期和组合配置还与不同心理模型相关。随机实验只识别表达推理的影响，不代表实际投资行为；调查外推有限。NBER
+工作论文尚未经过期刊同行评审；仅依据摘要。</p>
+<h3 id="modelling-and-calibration-of-climate-related-credit-risk-under-the-emissions-trading-system2611.34771">Modelling
+and Calibration of Climate-Related Credit Risk Under the Emissions
+Trading System（2611.34771）</h3>
 <p><strong>作者</strong>：Ying Liao、Ankush Agarwal<br>
 <strong>来源 / 分类</strong>：arXiv · q-fin.RM<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34771">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34771v1">PDF</a></p>
-<p>结构模型把企业排放选择、区域 ETS 碳价出清和物理损失纳入信用风险；作者以欧盟 ETS 下 35 家电力生产商校准，报告复现 2018–2024 年 EUA 平均价格。该结果是校准而非样本外违约预测或因果估计，结论依赖政策与需求假设；仅依据摘要。</p>
-<h3 id="reading-the-room-with-ai-fomc-deliberation-and-growth-at-risk261134423-2"><a class="markdownIt-Anchor" href="#reading-the-room-with-ai-fomc-deliberation-and-growth-at-risk261134423-2"></a> Reading the Room with AI: FOMC Deliberation and Growth-at-Risk（2611.34423）</h3>
+<p>结构模型把企业排放选择、区域 ETS
+碳价出清和物理损失纳入信用风险；作者以欧盟 ETS 下 35
+家电力生产商校准，报告复现 2018–2024 年 EUA
+平均价格。该结果是校准而非样本外违约预测或因果估计，结论依赖政策与需求假设；仅依据摘要。</p>
+<h3 id="reading-the-room-with-ai-fomc-deliberation-and-growth-at-risk2611.34423-1">Reading
+the Room with AI: FOMC Deliberation and
+Growth-at-Risk（2611.34423）</h3>
 <p><strong>作者</strong>：Alvaro Ortiz、Tomasa Rodrigo<br>
 <strong>来源 / 分类</strong>：arXiv · econ.EM<br>
 <strong>全文状态</strong>：重点论文全文已核阅；详细分析见上文<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34423">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34423v1">PDF</a></p>
 <p>重点关注部分已基于全文详细说明；本条用于金融主题索引。</p>
-<h3 id="rough-log-normal-stochastic-volatility-with-quadratic-drift-second-moment-stability-and-the-martingale-property-under-positive-correlation261132791"><a class="markdownIt-Anchor" href="#rough-log-normal-stochastic-volatility-with-quadratic-drift-second-moment-stability-and-the-martingale-property-under-positive-correlation261132791"></a> Rough log-normal stochastic volatility with quadratic drift: second-moment stability and the martingale property under positive correlation（2611.32791）</h3>
+<h3 id="rough-log-normal-stochastic-volatility-with-quadratic-drift-second-moment-stability-and-the-martingale-property-under-positive-correlation2611.32791">Rough
+log-normal stochastic volatility with quadratic drift: second-moment
+stability and the martingale property under positive
+correlation（2611.32791）</h3>
 <p><strong>作者</strong>：Artur Sepp、Parviz Rakhmonov<br>
 <strong>来源 / 分类</strong>：arXiv · q-fin.MF<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.32791">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.32791v1">PDF</a></p>
-<p>研究带二次漂移的 rough log-normal 随机波动率何时二阶矩稳定、价格何时为真鞅，推导矩界并以 BTC/ETH 期权微笑校准示例；作者指出奇异分数核下真鞅必要条件仍未解决。理论依赖核函数与参数假设，校准不代表预测或交易绩效；仅依据摘要。</p>
-<h3 id="long-run-uncovered-interest-parity-in-emerging-marketsw36052"><a class="markdownIt-Anchor" href="#long-run-uncovered-interest-parity-in-emerging-marketsw36052"></a> Long-run Uncovered Interest Parity in Emerging Markets（w36052）</h3>
-<p><strong>作者</strong>：Alessandro Rebucci、Sinem Yagmur Toraman、Giorgio Valente、等<br>
-<strong>来源 / 分类</strong>：NBER 工作论文（尚未经过期刊同行评审）<br>
+<p>研究带二次漂移的 rough log-normal
+随机波动率何时二阶矩稳定、价格何时为真鞅，推导矩界并以 BTC/ETH
+期权微笑校准示例；作者指出奇异分数核下真鞅必要条件仍未解决。理论依赖核函数与参数假设，校准不代表预测或交易绩效；仅依据摘要。</p>
+<h3 id="long-run-uncovered-interest-parity-in-emerging-marketsw36052">Long-run
+Uncovered Interest Parity in Emerging Markets（w36052）</h3>
+<p><strong>作者</strong>：Alessandro Rebucci、Sinem Yagmur
+Toraman、Giorgio Valente、等<br>
+<strong>来源 / 分类</strong>：NBER
+工作论文（尚未经过期刊同行评审）<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://www.nber.org/papers/w36052">摘要页</a> · <a target="_blank" rel="noopener" href="https://www.nber.org/system/files/working_papers/w36052/w36052.pdf">PDF</a></p>
-<p>NBER 作者用 2000–2025 年新兴市场月度本币收益率曲线研究长期 UIP；作者报告五年期回归斜率低于 1，加入主权 CDS 后浮动汇率市场斜率与 1 统计上不可区分。回归不是信用风险的因果识别或可交易套利收益，币种样本受数据可得性限制；NBER 工作论文尚未经过期刊同行评审，仅依据摘要。</p>
-<h3 id="how-large-are-monetary-policy-effects-dentifying-the-shocks-in-a-var-also-identifies-the-constants261134722"><a class="markdownIt-Anchor" href="#how-large-are-monetary-policy-effects-dentifying-the-shocks-in-a-var-also-identifies-the-constants261134722"></a> How Large are Monetary Policy Effects? dentifying the Shocks in a VAR also Identifies the Constants（2611.34722）</h3>
+<p>NBER 作者用 2000–2025 年新兴市场月度本币收益率曲线研究长期
+UIP；作者报告五年期回归斜率低于 1，加入主权 CDS 后浮动汇率市场斜率与 1
+统计上不可区分。回归不是信用风险的因果识别或可交易套利收益，币种样本受数据可得性限制；NBER
+工作论文尚未经过期刊同行评审，仅依据摘要。</p>
+<h3 id="how-large-are-monetary-policy-effects-dentifying-the-shocks-in-a-var-also-identifies-the-constants2611.34722">How
+Large are Monetary Policy Effects? dentifying the Shocks in a VAR also
+Identifies the Constants（2611.34722）</h3>
 <p><strong>作者</strong>：Andrew Mountford<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://econ.GN">econ.GN</a><br>
+<strong>来源 / 分类</strong>：arXiv · econ.GN<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34722">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34722v1">PDF</a></p>
-<p>研究 SVAR 的冲击识别约束是否也限定结构常数项到约化式常数的映射，并以货币政策模型说明将结构常数先验纳入贝叶斯估计会改变政策规则与估计贡献。结论依赖识别限制和先验，不是无条件因果结果；摘要无具体数值；仅依据摘要。</p>
-<h3 id="rank-size-analysis-of-optimal-portfolio-weights-with-a-reverse-engineering-application261134171"><a class="markdownIt-Anchor" href="#rank-size-analysis-of-optimal-portfolio-weights-with-a-reverse-engineering-application261134171"></a> Rank-size analysis of optimal portfolio weights with a reverse-engineering application（2611.34171）</h3>
-<p><strong>作者</strong>：Roy Cerqueti、Francesco Cesarone、Alessio Di Paolo、等<br>
-<strong>来源 / 分类</strong>：arXiv · <a target="_blank" rel="noopener" href="http://q-fin.PM">q-fin.PM</a><br>
+<p>研究 SVAR
+的冲击识别约束是否也限定结构常数项到约化式常数的映射，并以货币政策模型说明将结构常数先验纳入贝叶斯估计会改变政策规则与估计贡献。结论依赖识别限制和先验，不是无条件因果结果；摘要无具体数值；仅依据摘要。</p>
+<h3 id="rank-size-analysis-of-optimal-portfolio-weights-with-a-reverse-engineering-application2611.34171">Rank-size
+analysis of optimal portfolio weights with a reverse-engineering
+application（2611.34171）</h3>
+<p><strong>作者</strong>：Roy Cerqueti、Francesco Cesarone、Alessio Di
+Paolo、等<br>
+<strong>来源 / 分类</strong>：arXiv · q-fin.PM<br>
 <strong>全文状态</strong>：仅依据摘要<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34171">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34171v1">PDF</a></p>
-<p>研究排序后的最优组合权重能否反推 GMV、最小 CVaR、风险平价或最大分散化策略；作者拟合七种 rank-size 形式并用阻塞交叉验证的随机森林分类。参数能区分部分策略，但 GMV 与最小 CVaR 较难区分；模型结构描述不等于收益优势，仍是历史数据分析；仅依据摘要。</p>
+<p>研究排序后的最优组合权重能否反推 GMV、最小
+CVaR、风险平价或最大分散化策略；作者拟合七种 rank-size
+形式并用阻塞交叉验证的随机森林分类。参数能区分部分策略，但 GMV 与最小
+CVaR
+较难区分；模型结构描述不等于收益优势，仍是历史数据分析；仅依据摘要。</p>
 
                 
               </div>

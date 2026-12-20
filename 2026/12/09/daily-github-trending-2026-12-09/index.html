@@ -18,12 +18,12 @@
   <meta name="author" content="Polaris">
   <meta name="keywords" content="">
   
-    <meta name="description" content="GITHUB TRENDING · 2026.12.09   本文采用 GitHub all-languages 日榜 的 2026-12-09 快照：21 个候选中保留 10 个。今天真正成形的主线不是“Agent 又多了几个工具”，而是执行开始被放进可观察、可审批、可审计的边界里；另一条线是本地推理不再只比较显存，而是把 GPU、RAM、SSD、模型分层和桌面入口一起设计。星标只说明注意">
+    <meta name="description" content="GITHUB TRENDING · 2026.12.09   本文采用 GitHub all-languages 日榜 的 2026-12-09 快照：21 个候选中保留 10 个。今天真正成形的主线不是“Agent 又多了几个工具”，而是执行开始被放进可观察、可审批、可审计的边界里；另一条线是本地推理不再只比较显存，而是把 GPU、RAM、SSD、模型分层和桌面入口一起设计。星标只说明注意力">
 <meta property="og:type" content="article">
 <meta property="og:title" content="2026-12-09 GitHub 热榜简报：Agent 进入可治理执行层，本地推理向硬件分层下沉">
 <meta property="og:url" content="https://www.polarisac.top/2026/12/09/daily-github-trending-2026-12-09/index.html">
 <meta property="og:site_name" content="Polarisのblog">
-<meta property="og:description" content="GITHUB TRENDING · 2026.12.09   本文采用 GitHub all-languages 日榜 的 2026-12-09 快照：21 个候选中保留 10 个。今天真正成形的主线不是“Agent 又多了几个工具”，而是执行开始被放进可观察、可审批、可审计的边界里；另一条线是本地推理不再只比较显存，而是把 GPU、RAM、SSD、模型分层和桌面入口一起设计。星标只说明注意">
+<meta property="og:description" content="GITHUB TRENDING · 2026.12.09   本文采用 GitHub all-languages 日榜 的 2026-12-09 快照：21 个候选中保留 10 个。今天真正成形的主线不是“Agent 又多了几个工具”，而是执行开始被放进可观察、可审批、可审计的边界里；另一条线是本地推理不再只比较显存，而是把 GPU、RAM、SSD、模型分层和桌面入口一起设计。星标只说明注意力">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.polarisac.top/img/covers/pixiv-weekly/2026-08-16/pixiv-rank-013-148245869.jpg">
 <meta property="article:published_time" content="2026-12-09T01:00:00.000Z">
@@ -353,58 +353,271 @@
               <div class="markdown-body">
                 
                 <div class="briefing-masthead">
-  <p class="briefing-masthead__eyebrow">GITHUB TRENDING · 2026.12.09</p>
-  <p>本文采用 <a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">GitHub all-languages 日榜</a> 的 2026-12-09 快照：21 个候选中保留 10 个。今天真正成形的主线不是“Agent 又多了几个工具”，而是执行开始被放进可观察、可审批、可审计的边界里；另一条线是本地推理不再只比较显存，而是把 GPU、RAM、SSD、模型分层和桌面入口一起设计。星标只说明注意力，README 的可复现程度、许可证、硬件门槛和最近活动才决定项目是否值得研究。</p>
-  <div class="briefing-masthead__topics"><span>可治理 Agent</span><span>浏览器反馈</span><span>本地推理</span><span>GPU/RAM/SSD 分层</span><span>Generative UI</span><span>AI 工程学习</span><span>安全边界</span></div>
+<p class="briefing-masthead__eyebrow">
+GITHUB TRENDING · 2026.12.09
+</p>
+<p>
+本文采用 <a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">GitHub
+all-languages 日榜</a> 的 2026-12-09 快照：21 个候选中保留 10
+个。今天真正成形的主线不是“Agent
+又多了几个工具”，而是执行开始被放进可观察、可审批、可审计的边界里；另一条线是本地推理不再只比较显存，而是把
+GPU、RAM、SSD、模型分层和桌面入口一起设计。星标只说明注意力，README
+的可复现程度、许可证、硬件门槛和最近活动才决定项目是否值得研究。
+</p>
+<div class="briefing-masthead__topics">
+<span>可治理
+Agent</span><span>浏览器反馈</span><span>本地推理</span><span>GPU/RAM/SSD
+分层</span><span>Generative UI</span><span>AI
+工程学习</span><span>安全边界</span>
+</div>
 </div>
 <span id="more"></span>
-<h2 id="今日要点"><a class="markdownIt-Anchor" href="#今日要点"></a> 今日要点</h2>
-<p>Agent 的执行层正在从“能调用工具”转向“能被观察和约束”：<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp#readme">Chrome DevTools MCP</a> 把 trace、网络、控制台和截图反馈给 coding agent，<a target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI#readme">OpenCLI</a> 把已登录浏览器变成带 JSON contract 的 CLI，<a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker#readme">OpenWorker</a> 则把审批、动作记录和沙箱放进桌面 Agent 的基本架构。它们的共同价值不是“自动化更多”，而是让动作边界、失败原因和人工接管点变得可检查。</p>
-<p>本地模型的瓶颈也在向内存系统迁移：<a target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude#readme">Magnitude</a> 把模型分到 GPU、RAM 和 SSD，<a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt#readme">Basalt</a> 针对 NVIDIA Blackwell 处理显存放不下的 MoE experts，<a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth#readme">Unsloth</a> 则把本地运行、训练、部署和 Agent 接入整合进桌面与 Studio 入口。它们适合拿来理解“更大模型如何留在本地”，但不能把项目自有 benchmark 或单一硬件结果当作普遍性能结论。</p>
-<p>剩下的信号更偏向工程方法：<a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch#readme">AI Engineering from Scratch</a> 把模型、检索和 Agent runtime 拆成可运行的课程与实验，<a target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect#readme">icm-architect</a> 用目录和 Markdown 代替部分编排代码，<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme">OpenUI</a> 用组件契约和流式语言约束生成式界面；<a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon#readme">Decepticon</a> 则把红队流程放进本地服务栈和隔离网络。它们值得学习的部分是边界设计，而不是榜单上的 star 数。</p>
-<h2 id="值得尝试"><a class="markdownIt-Anchor" href="#值得尝试"></a> 值得尝试</h2>
-<h3 id="a-hrefhttpsgithubcomrindigicm-architectreadmerindigicm-architecta"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomrindigicm-architectreadmerindigicm-architecta"></a> <a target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect#readme">RinDig/icm-architect</a></h3>
-<p><a target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect#readme">icm-architect</a> 是一个遵循 Agent Skills 格式的技能，把流程、问题或现有仓库组织成 ICM workspace：用编号文件夹表达顺序，用层级表达上下文，用 Markdown 保存状态，并让每一步以人、脚本或小模型检查收束。它适合研究没有隐式长记忆时，Agent 如何靠结构和 walk test 工作；限制是它更像方法论与可安装技能而非独立编排运行时，而且最近提交停在 2026-10-24，热度不能替代维护活跃度。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect">Python</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,709★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">10,078★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect/blob/main/LICENSE">MIT</a> · <a target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect/commit/8bc2f56">最近提交 8bc2f56（2026-10-24 UTC）</a> · <a target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect/releases">暂无公开 Release</a></p>
-<h3 id="a-hrefhttpsgithubcommagnitudedevmagnitudereadmemagnitudedevmagnitudea"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcommagnitudedevmagnitudereadmemagnitudedevmagnitudea"></a> <a target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude#readme">magnitudedev/magnitude</a></h3>
-<p><a target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude#readme">Magnitude</a> 是 Rust 编写的本地推理引擎，把模型分布在 GPU、RAM 和 NVMe SSD 上，并为具体芯片编译内核、预取稀疏 MoE experts，还能一键接入 Codex 等 Agent。它适合想把“模型太大”拆解为显存、内存、磁盘延迟和预取问题的开发者；限制是实际吞吐高度依赖激活 experts、RAM 容量和 SSD 速度，README 中的 benchmark 属于项目自有测量，不能外推到所有机器。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude">Rust</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,409★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">13,176★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude/blob/main/LICENSE">Apache-2.0</a> · <a target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.3.21">最近 Release @magnitudedev/cli@0.3.21（2026-12-09 UTC）</a> · <a target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude/commit/5685ec5">最近提交 5685ec5（2026-12-09 UTC）</a></p>
-<h3 id="a-hrefhttpsgithubcomthesysdevopenuireadmethesysdevopenuia"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomthesysdevopenuireadmethesysdevopenuia"></a> <a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme">thesysdev/openui</a></h3>
-<p><a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme">OpenUI</a> 用 OpenUI Lang 表达流式、结构化的模型生成界面，让组件库先定义可生成的边界，再把输出渐进式渲染到 React、Vue、Svelte、Angular、SwiftUI 或 Jetpack Compose。它适合构建 Agent UI、Copilot、动态表单和图表，尤其适合想把“模型生成 HTML”收束为类型化组件契约的前端团队；限制是 token 效率和 benchmark 来自项目自有场景，实际收益仍取决于模型、组件定义和流式解析的稳定性。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui">TypeScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,187★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">21,580★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui/blob/main/LICENSE">MIT</a> · <a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui/releases/tag/%40openuidev/cli%400.6.4">最近 Release @openuidev/cli@0.6.4（2026-12-08 UTC）</a> · <a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui/commit/3fc8310">最近提交 3fc8310（2026-12-08 UTC）</a></p>
-<h3 id="a-hrefhttpsgithubcombittersecuritydecepticonreadmebittersecuritydecepticona"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcombittersecuritydecepticonreadmebittersecuritydecepticona"></a> <a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon#readme">BitterSecurity/Decepticon</a></h3>
-<p><a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon#readme">Decepticon</a> 把红队 Agent 的 CLI/TUI、模型网关、知识图谱、LangGraph 和 sandbox 组织到 Docker Compose 服务栈里，并通过 MCP 接入 Claude Code 或 Codex；README 还明确区分管理平面与沙箱网络。它适合在获得书面授权的实验环境中研究安全评估如何拆成 Agent、工具、会话和隔离网络；限制是运行栈较重，项目仍在迁移到 Rust，任何扫描、利用或凭据操作都必须限定在获授权资产上。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon">Python</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+714★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">9,239★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon/blob/main/LICENSE">Apache-2.0</a> · <a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon/releases/tag/v2.2.2">最近 Release v2.2.2（2026-10-28 UTC）</a> · <a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon/commit/a3fa57b">最近提交 a3fa57b（2026-12-08 UTC）</a></p>
-<h3 id="a-hrefhttpsgithubcomjesdga95basaltreadmejesdga95basalta"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomjesdga95basaltreadmejesdga95basalta"></a> <a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt#readme">jesdga95/basalt</a></h3>
-<p><a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt#readme">Basalt</a> 是面向 NVIDIA Blackwell 的本地推理引擎，支持把 MoE 模型中放不进显存的 experts 放到系统内存，并提供 OpenAI 与 Anthropic API。它适合拥有 Blackwell 设备、想研究新 GPU 上模型运行时和内存分层的人；限制是硬件门槛非常窄，需要 CUDA 13，预编译 Linux 包要求 glibc 2.38，因此 Ubuntu 22.04 用户需要自行编译或使用容器。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt">C++</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+618★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">4,620★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt/blob/main/LICENSE">MIT</a> · <a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt/releases/tag/v0.7.1">最近 Release v0.7.1（2026-12-06 UTC）</a> · <a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt/commit/037047c">最近提交 037047c（2026-12-08 UTC）</a></p>
-<h3 id="a-hrefhttpsgithubcomjackweneropenclireadmejackweneropenclia"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomjackweneropenclireadmejackweneropenclia"></a> <a target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI#readme">jackwener/OpenCLI</a></h3>
-<p><a target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI#readme">OpenCLI</a> 通过 Chrome 扩展和本地 daemon，把已登录浏览器暴露成可供人和 Agent 使用的 CLI：既有站点适配器，也支持导航、点击、填写、提取、截图等浏览器原语，并以 JSON 返回成功或失败。它适合研究浏览器自动化如何从一次性脚本变成可测试的工具接口；限制是需要 Chrome/Chromium 登录态、扩展和 Node.js 20.18.1 以上，浏览器会话本身也是高权限边界，不能把“能操作任意网页”当成默认安全。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI">JavaScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+575★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">32,794★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI/blob/main/LICENSE">Apache-2.0</a> · <a target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI/releases/tag/v2.0.3">最近 Release v2.0.3（2026-11-07 UTC）</a> · <a target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI/commit/5ee6512">最近提交 5ee6512（2026-12-08 UTC）</a></p>
-<h3 id="a-hrefhttpsgithubcomunslothaiunslothreadmeunslothaiunslotha"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomunslothaiunslothreadmeunslothaiunslotha"></a> <a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth#readme">unslothai/unsloth</a></h3>
-<p><a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth#readme">Unsloth</a> 把 Desktop、Studio 和 Core 组合成本地运行与训练入口，覆盖 LLM、MLX、GGUF、扩散、音频等模型，并提供 Claude Code、Codex、MCP、浏览器/电脑操作、沙箱和 OpenAI 兼容 API 的接入路径。它适合想在自有硬件上运行、微调和部署模型，同时保留 Agent 工具调用的开发者；限制是模型与后端兼容性仍依赖机器和配置，且核心包为 Apache-2.0、Studio 等可选部分为 AGPL-3.0，不能只看一个许可证标签。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth">Python</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+465★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">82,562★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth#license">Apache-2.0（Studio 等部分为 AGPL-3.0）</a> · <a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth/releases/tag/v0.1.931-beta">最近 Release v0.1.931-beta（2026-12-08 UTC）</a> · <a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth/commit/5a1ee00">最近提交 5a1ee00（2026-12-09 UTC）</a></p>
-<h3 id="a-hrefhttpsgithubcomchromedevtoolschrome-devtools-mcpreadmechromedevtoolschrome-devtools-mcpa"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomchromedevtoolschrome-devtools-mcpreadmechromedevtoolschrome-devtools-mcpa"></a> <a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp#readme">ChromeDevTools/chrome-devtools-mcp</a></h3>
-<p><a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp#readme">Chrome DevTools MCP</a> 同时提供 MCP server 和 CLI，让 coding agent 读取性能 trace、网络请求、截图、控制台与 source-mapped 错误，并借助 Puppeteer 做浏览器自动化。它适合前端性能分析、可观察的网页调试和需要把真实浏览器反馈接回 Agent 的工作流；限制是官方只支持 Google Chrome 与 Chrome for Testing，浏览器内容会暴露给 MCP 客户端，使用统计默认开启，需要按 README 配置退出。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp">TypeScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+398★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">62,281★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE">Apache-2.0</a> · <a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.15.0">最近 Release chrome-devtools-mcp-v1.15.0（2026-12-02 UTC）</a> · <a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp/commit/df9c241">最近提交 df9c241（2026-12-08 UTC）</a></p>
-<h3 id="a-hrefhttpsgithubcomandrewyngopenworkerreadmeandrewyngopenworkera"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomandrewyngopenworkerreadmeandrewyngopenworkera"></a> <a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker#readme">andrewyng/openworker</a></h3>
-<p><a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker#readme">OpenWorker</a> 同时提供本地优先的桌面应用和 Harness SDK，把 Agent loop、工具调用、审批、流式输出、持久会话、连接器和可选 OpenShell 沙箱放进一个可运行的参考实现。它适合想研究“Agent 如何在真实桌面工作而不获得无限权限”的开发者，也适合拿 SDK 构建桌面或 Web Agent；限制是桌面应用仍处于 open beta，Windows 构建尚未代码签名，连接器的 OAuth 握手仍有一小段云端服务。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker">Python</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+247★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">22,208★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker/blob/main/LICENSE">MIT</a> · <a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker/releases/tag/v0.3.1">最近 Release v0.3.1（2026-10-05 UTC）</a> · <a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker/commit/83dc779">最近提交 83dc779（2026-12-04 UTC）</a></p>
-<h3 id="a-hrefhttpsgithubcomrohitg00ai-engineering-from-scratchreadmerohitg00ai-engineering-from-scratcha"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomrohitg00ai-engineering-from-scratchreadmerohitg00ai-engineering-from-scratcha"></a> <a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch#readme">rohitg00/ai-engineering-from-scratch</a></h3>
-<p><a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch#readme">AI Engineering from Scratch</a> 把模型内部、检索管线和 Agent runtime 拆成 20 个阶段、542 个 lesson，并提供从零实现、测试、失败检查和可运行项目实验，覆盖 Python、TypeScript、Rust、Julia 与 Go。它适合希望从“调用框架”退回机制层、再逐步理解生产工具的学习者；限制是它是课程与实验仓库而非生产框架，学习成本较高，课程网站和仓库内容的同步也需要自行确认。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch">Python</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+219★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">82,429★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/LICENSE">MIT</a> · <a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch/releases/tag/v2026.12.1">最近 Release v2026.12.1（2026-12-06 UTC）</a> · <a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch/commit/37de61e">最近提交 37de61e（2026-12-08 UTC）</a></p>
-<h2 id="快速浏览"><a class="markdownIt-Anchor" href="#快速浏览"></a> 快速浏览</h2>
+<h2 id="今日要点">今日要点</h2>
+<p>Agent
+的执行层正在从“能调用工具”转向“能被观察和约束”：<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp#readme">Chrome
+DevTools MCP</a> 把 trace、网络、控制台和截图反馈给 coding
+agent，<a target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI#readme">OpenCLI</a>
+把已登录浏览器变成带 JSON contract 的
+CLI，<a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker#readme">OpenWorker</a>
+则把审批、动作记录和沙箱放进桌面 Agent
+的基本架构。它们的共同价值不是“自动化更多”，而是让动作边界、失败原因和人工接管点变得可检查。</p>
+<p>本地模型的瓶颈也在向内存系统迁移：<a target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude#readme">Magnitude</a>
+把模型分到 GPU、RAM 和
+SSD，<a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt#readme">Basalt</a> 针对
+NVIDIA Blackwell 处理显存放不下的 MoE
+experts，<a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth#readme">Unsloth</a>
+则把本地运行、训练、部署和 Agent 接入整合进桌面与 Studio
+入口。它们适合拿来理解“更大模型如何留在本地”，但不能把项目自有 benchmark
+或单一硬件结果当作普遍性能结论。</p>
+<p>剩下的信号更偏向工程方法：<a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch#readme">AI
+Engineering from Scratch</a> 把模型、检索和 Agent runtime
+拆成可运行的课程与实验，<a target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect#readme">icm-architect</a>
+用目录和 Markdown
+代替部分编排代码，<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme">OpenUI</a>
+用组件契约和流式语言约束生成式界面；<a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon#readme">Decepticon</a>
+则把红队流程放进本地服务栈和隔离网络。它们值得学习的部分是边界设计，而不是榜单上的
+star 数。</p>
+<h2 id="值得尝试">值得尝试</h2>
+<h3 id="rindigicm-architect"><a target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect#readme">RinDig/icm-architect</a></h3>
+<p><a target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect#readme">icm-architect</a>
+是一个遵循 Agent Skills 格式的技能，把流程、问题或现有仓库组织成 ICM
+workspace：用编号文件夹表达顺序，用层级表达上下文，用 Markdown
+保存状态，并让每一步以人、脚本或小模型检查收束。它适合研究没有隐式长记忆时，Agent
+如何靠结构和 walk test
+工作；限制是它更像方法论与可安装技能而非独立编排运行时，而且最近提交停在
+2026-10-24，热度不能替代维护活跃度。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect">Python</a>
+·
+日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,709★</a>
+·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">10,078★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect/blob/main/LICENSE">MIT</a>
+·
+<a target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect/commit/8bc2f56">最近提交
+8bc2f56（2026-10-24 UTC）</a> ·
+<a target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect/releases">暂无公开
+Release</a></p>
+<h3 id="magnitudedevmagnitude"><a target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude#readme">magnitudedev/magnitude</a></h3>
+<p><a target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude#readme">Magnitude</a>
+是 Rust 编写的本地推理引擎，把模型分布在 GPU、RAM 和 NVMe SSD
+上，并为具体芯片编译内核、预取稀疏 MoE experts，还能一键接入 Codex 等
+Agent。它适合想把“模型太大”拆解为显存、内存、磁盘延迟和预取问题的开发者；限制是实际吞吐高度依赖激活
+experts、RAM 容量和 SSD 速度，README 中的 benchmark
+属于项目自有测量，不能外推到所有机器。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude">Rust</a>
+·
+日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,409★</a>
+·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">13,176★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude/blob/main/LICENSE">Apache-2.0</a>
+·
+<a target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.3.21">最近
+Release <span class="citation" data-cites="magnitudedev/cli">@magnitudedev/cli</span><span class="citation" data-cites="0.3.21">@0.3.21</span>（2026-12-09
+UTC）</a> ·
+<a target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude/commit/5685ec5">最近提交
+5685ec5（2026-12-09 UTC）</a></p>
+<h3 id="thesysdevopenui"><a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme">thesysdev/openui</a></h3>
+<p><a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme">OpenUI</a> 用
+OpenUI Lang
+表达流式、结构化的模型生成界面，让组件库先定义可生成的边界，再把输出渐进式渲染到
+React、Vue、Svelte、Angular、SwiftUI 或 Jetpack Compose。它适合构建
+Agent UI、Copilot、动态表单和图表，尤其适合想把“模型生成
+HTML”收束为类型化组件契约的前端团队；限制是 token 效率和 benchmark
+来自项目自有场景，实际收益仍取决于模型、组件定义和流式解析的稳定性。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui">TypeScript</a>
+·
+日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,187★</a>
+·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">21,580★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui/blob/main/LICENSE">MIT</a>
+·
+<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui/releases/tag/%40openuidev/cli%400.6.4">最近
+Release <span class="citation" data-cites="openuidev/cli">@openuidev/cli</span><span class="citation" data-cites="0.6.4">@0.6.4</span>（2026-12-08 UTC）</a> ·
+<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui/commit/3fc8310">最近提交
+3fc8310（2026-12-08 UTC）</a></p>
+<h3 id="bittersecuritydecepticon"><a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon#readme">BitterSecurity/Decepticon</a></h3>
+<p><a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon#readme">Decepticon</a>
+把红队 Agent 的 CLI/TUI、模型网关、知识图谱、LangGraph 和 sandbox 组织到
+Docker Compose 服务栈里，并通过 MCP 接入 Claude Code 或 Codex；README
+还明确区分管理平面与沙箱网络。它适合在获得书面授权的实验环境中研究安全评估如何拆成
+Agent、工具、会话和隔离网络；限制是运行栈较重，项目仍在迁移到
+Rust，任何扫描、利用或凭据操作都必须限定在获授权资产上。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon">Python</a>
+· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+714★</a>
+·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">9,239★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon/blob/main/LICENSE">Apache-2.0</a>
+·
+<a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon/releases/tag/v2.2.2">最近
+Release v2.2.2（2026-10-28 UTC）</a> ·
+<a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon/commit/a3fa57b">最近提交
+a3fa57b（2026-12-08 UTC）</a></p>
+<h3 id="jesdga95basalt"><a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt#readme">jesdga95/basalt</a></h3>
+<p><a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt#readme">Basalt</a> 是面向
+NVIDIA Blackwell 的本地推理引擎，支持把 MoE 模型中放不进显存的 experts
+放到系统内存，并提供 OpenAI 与 Anthropic API。它适合拥有 Blackwell
+设备、想研究新 GPU
+上模型运行时和内存分层的人；限制是硬件门槛非常窄，需要 CUDA 13，预编译
+Linux 包要求 glibc 2.38，因此 Ubuntu 22.04
+用户需要自行编译或使用容器。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt">C++</a> ·
+日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+618★</a> ·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">4,620★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt/blob/main/LICENSE">MIT</a>
+· <a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt/releases/tag/v0.7.1">最近
+Release v0.7.1（2026-12-06 UTC）</a> ·
+<a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt/commit/037047c">最近提交
+037047c（2026-12-08 UTC）</a></p>
+<h3 id="jackweneropencli"><a target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI#readme">jackwener/OpenCLI</a></h3>
+<p><a target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI#readme">OpenCLI</a>
+通过 Chrome 扩展和本地 daemon，把已登录浏览器暴露成可供人和 Agent 使用的
+CLI：既有站点适配器，也支持导航、点击、填写、提取、截图等浏览器原语，并以
+JSON
+返回成功或失败。它适合研究浏览器自动化如何从一次性脚本变成可测试的工具接口；限制是需要
+Chrome/Chromium 登录态、扩展和 Node.js 20.18.1
+以上，浏览器会话本身也是高权限边界，不能把“能操作任意网页”当成默认安全。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI">JavaScript</a>
+· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+575★</a>
+·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">32,794★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI/blob/main/LICENSE">Apache-2.0</a>
+·
+<a target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI/releases/tag/v2.0.3">最近
+Release v2.0.3（2026-11-07 UTC）</a> ·
+<a target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI/commit/5ee6512">最近提交
+5ee6512（2026-12-08 UTC）</a></p>
+<h3 id="unslothaiunsloth"><a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth#readme">unslothai/unsloth</a></h3>
+<p><a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth#readme">Unsloth</a> 把
+Desktop、Studio 和 Core 组合成本地运行与训练入口，覆盖
+LLM、MLX、GGUF、扩散、音频等模型，并提供 Claude
+Code、Codex、MCP、浏览器/电脑操作、沙箱和 OpenAI 兼容 API
+的接入路径。它适合想在自有硬件上运行、微调和部署模型，同时保留 Agent
+工具调用的开发者；限制是模型与后端兼容性仍依赖机器和配置，且核心包为
+Apache-2.0、Studio 等可选部分为 AGPL-3.0，不能只看一个许可证标签。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth">Python</a> ·
+日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+465★</a> ·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">82,562★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth#license">Apache-2.0（Studio
+等部分为 AGPL-3.0）</a> ·
+<a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth/releases/tag/v0.1.931-beta">最近
+Release v0.1.931-beta（2026-12-08 UTC）</a> ·
+<a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth/commit/5a1ee00">最近提交
+5a1ee00（2026-12-09 UTC）</a></p>
+<h3 id="chromedevtoolschrome-devtools-mcp"><a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp#readme">ChromeDevTools/chrome-devtools-mcp</a></h3>
+<p><a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp#readme">Chrome
+DevTools MCP</a> 同时提供 MCP server 和 CLI，让 coding agent 读取性能
+trace、网络请求、截图、控制台与 source-mapped 错误，并借助 Puppeteer
+做浏览器自动化。它适合前端性能分析、可观察的网页调试和需要把真实浏览器反馈接回
+Agent 的工作流；限制是官方只支持 Google Chrome 与 Chrome for
+Testing，浏览器内容会暴露给 MCP 客户端，使用统计默认开启，需要按 README
+配置退出。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp">TypeScript</a>
+· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+398★</a>
+·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">62,281★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE">Apache-2.0</a>
+·
+<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.15.0">最近
+Release chrome-devtools-mcp-v1.15.0（2026-12-02 UTC）</a> ·
+<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp/commit/df9c241">最近提交
+df9c241（2026-12-08 UTC）</a></p>
+<h3 id="andrewyngopenworker"><a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker#readme">andrewyng/openworker</a></h3>
+<p><a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker#readme">OpenWorker</a>
+同时提供本地优先的桌面应用和 Harness SDK，把 Agent
+loop、工具调用、审批、流式输出、持久会话、连接器和可选 OpenShell
+沙箱放进一个可运行的参考实现。它适合想研究“Agent
+如何在真实桌面工作而不获得无限权限”的开发者，也适合拿 SDK 构建桌面或 Web
+Agent；限制是桌面应用仍处于 open beta，Windows
+构建尚未代码签名，连接器的 OAuth 握手仍有一小段云端服务。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker">Python</a>
+· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+247★</a>
+·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">22,208★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker/blob/main/LICENSE">MIT</a>
+·
+<a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker/releases/tag/v0.3.1">最近
+Release v0.3.1（2026-10-05 UTC）</a> ·
+<a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker/commit/83dc779">最近提交
+83dc779（2026-12-04 UTC）</a></p>
+<h3 id="rohitg00ai-engineering-from-scratch"><a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch#readme">rohitg00/ai-engineering-from-scratch</a></h3>
+<p><a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch#readme">AI
+Engineering from Scratch</a> 把模型内部、检索管线和 Agent runtime 拆成
+20 个阶段、542 个
+lesson，并提供从零实现、测试、失败检查和可运行项目实验，覆盖
+Python、TypeScript、Rust、Julia 与
+Go。它适合希望从“调用框架”退回机制层、再逐步理解生产工具的学习者；限制是它是课程与实验仓库而非生产框架，学习成本较高，课程网站和仓库内容的同步也需要自行确认。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch">Python</a>
+· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+219★</a>
+·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">82,429★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/LICENSE">MIT</a>
+·
+<a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch/releases/tag/v2026.12.1">最近
+Release v2026.12.1（2026-12-06 UTC）</a> ·
+<a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch/commit/37de61e">最近提交
+37de61e（2026-12-08 UTC）</a></p>
+<h2 id="快速浏览">快速浏览</h2>
 <div class="briefing-quick-list">
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect#readme"><span class="briefing-quick-item__source">Agent 工作区 · Python · +1,709/日 · 10,078★</span><span class="briefing-quick-item__body"><strong>RinDig/icm-architect</strong><small>用目录、Markdown 和检查把 Agent 上下文变成可读结构。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude#readme"><span class="briefing-quick-item__source">GPU/RAM/SSD · Rust · +1,409/日 · 13,176★</span><span class="briefing-quick-item__body"><strong>magnitudedev/magnitude</strong><small>用硬件分层和预取让更大的开放模型留在本地运行。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme"><span class="briefing-quick-item__source">Generative UI · TypeScript · +1,187/日 · 21,580★</span><span class="briefing-quick-item__body"><strong>thesysdev/openui</strong><small>用流式语言和组件契约生成跨框架的结构化界面。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon#readme"><span class="briefing-quick-item__source">红队 Agent · Python · +714/日 · 9,239★</span><span class="briefing-quick-item__body"><strong>BitterSecurity/Decepticon</strong><small>用隔离网络、沙箱和 MCP 编排获授权的安全评估流程。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt#readme"><span class="briefing-quick-item__source">Blackwell 推理 · C++ · +618/日 · 4,620★</span><span class="briefing-quick-item__body"><strong>jesdga95/basalt</strong><small>面向 NVIDIA Blackwell，把部分 MoE experts 分层到系统内存。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI#readme"><span class="briefing-quick-item__source">浏览器 CLI · JavaScript · +575/日 · 32,794★</span><span class="briefing-quick-item__body"><strong>jackwener/OpenCLI</strong><small>把已登录浏览器和站点适配器暴露成 Agent 可调用的 JSON CLI。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth#readme"><span class="briefing-quick-item__source">本地训练 · Python · +465/日 · 82,562★</span><span class="briefing-quick-item__body"><strong>unslothai/unsloth</strong><small>把本地运行、微调、部署和 Agent 接入放进桌面入口。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp#readme"><span class="briefing-quick-item__source">浏览器 MCP · TypeScript · +398/日 · 62,281★</span><span class="briefing-quick-item__body"><strong>ChromeDevTools/chrome-devtools-mcp</strong><small>把 trace、网络、控制台和 Puppeteer 自动化接到 coding agent。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker#readme"><span class="briefing-quick-item__source">受控桌面 Agent · Python · +247/日 · 22,208★</span><span class="briefing-quick-item__body"><strong>andrewyng/openworker</strong><small>用审批、审计记录和沙箱把 Agent 放进真实工作流。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch#readme"><span class="briefing-quick-item__source">AI 工程学习 · Python · +219/日 · 82,429★</span><span class="briefing-quick-item__body"><strong>rohitg00/ai-engineering-from-scratch</strong><small>从模型内部、检索到 Agent runtime，配套测试和项目实验。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+<p><a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect#readme"><span class="briefing-quick-item__source">Agent 工作区 · Python · +1,709/日 ·
+10,078★</span><span class="briefing-quick-item__body"><strong>RinDig/icm-architect</strong><small>用目录、Markdown
+和检查把 Agent 上下文变成可读结构。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude#readme"><span class="briefing-quick-item__source">GPU/RAM/SSD · Rust · +1,409/日 ·
+13,176★</span><span class="briefing-quick-item__body"><strong>magnitudedev/magnitude</strong><small>用硬件分层和预取让更大的开放模型留在本地运行。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme"><span class="briefing-quick-item__source">Generative UI · TypeScript ·
++1,187/日 · 21,580★</span><span class="briefing-quick-item__body"><strong>thesysdev/openui</strong><small>用流式语言和组件契约生成跨框架的结构化界面。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon#readme"><span class="briefing-quick-item__source">红队 Agent · Python · +714/日 ·
+9,239★</span><span class="briefing-quick-item__body"><strong>BitterSecurity/Decepticon</strong><small>用隔离网络、沙箱和
+MCP 编排获授权的安全评估流程。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt#readme"><span class="briefing-quick-item__source">Blackwell 推理 · C++ · +618/日 ·
+4,620★</span><span class="briefing-quick-item__body"><strong>jesdga95/basalt</strong><small>面向
+NVIDIA Blackwell，把部分 MoE experts
+分层到系统内存。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI#readme"><span class="briefing-quick-item__source">浏览器 CLI · JavaScript · +575/日 ·
+32,794★</span><span class="briefing-quick-item__body"><strong>jackwener/OpenCLI</strong><small>把已登录浏览器和站点适配器暴露成
+Agent 可调用的 JSON CLI。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth#readme"><span class="briefing-quick-item__source">本地训练 · Python · +465/日 ·
+82,562★</span><span class="briefing-quick-item__body"><strong>unslothai/unsloth</strong><small>把本地运行、微调、部署和
+Agent 接入放进桌面入口。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp#readme"><span class="briefing-quick-item__source">浏览器 MCP · TypeScript · +398/日 ·
+62,281★</span><span class="briefing-quick-item__body"><strong>ChromeDevTools/chrome-devtools-mcp</strong><small>把
+trace、网络、控制台和 Puppeteer 自动化接到 coding
+agent。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker#readme"><span class="briefing-quick-item__source">受控桌面 Agent · Python · +247/日 ·
+22,208★</span><span class="briefing-quick-item__body"><strong>andrewyng/openworker</strong><small>用审批、审计记录和沙箱把
+Agent 放进真实工作流。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch#readme"><span class="briefing-quick-item__source">AI 工程学习 · Python · +219/日 ·
+82,429★</span><span class="briefing-quick-item__body"><strong>rohitg00/ai-engineering-from-scratch</strong><small>从模型内部、检索到
+Agent runtime，配套测试和项目实验。</small></span><span class="briefing-quick-item__arrow">↗</span></a></p>
 </div>
 
                 

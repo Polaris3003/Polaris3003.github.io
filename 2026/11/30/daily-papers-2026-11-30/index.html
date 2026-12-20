@@ -347,101 +347,307 @@
             
               <div class="markdown-body">
                 
-                <h2 id="今日论文概览"><a class="markdownIt-Anchor" href="#今日论文概览"></a> 今日论文概览</h2>
-<p>今日从 arXiv 官方 API 与 NBER Working Papers 官方 RSS 收录 30 篇未发布候选：AI 18 篇、金融 12 篇。重点关注覆盖提示注入防御、视觉语言模型数据蒸馏、智能体沙箱资源管理、稳定币使用、风险投资地域扩散和商品预测。以下结果均为作者报告；除重点论文注明全文核读外，其余条目仅依据摘要，不能视为独立验证。</p>
+                <h2 id="今日论文概览">今日论文概览</h2>
+<p>今日从 arXiv 官方 API 与 NBER Working Papers 官方 RSS 收录 30
+篇未发布候选：AI 18 篇、金融 12
+篇。重点关注覆盖提示注入防御、视觉语言模型数据蒸馏、智能体沙箱资源管理、稳定币使用、风险投资地域扩散和商品预测。以下结果均为作者报告；除重点论文注明全文核读外，其余条目仅依据摘要，不能视为独立验证。</p>
 <span id="more"></span>
-<h2 id="重点关注"><a class="markdownIt-Anchor" href="#重点关注"></a> 重点关注</h2>
-<h3 id="1-trident-a-tri-llm-architecture-for-securing-dynamic-agentic-ai-systemsaiarxiv261135150"><a class="markdownIt-Anchor" href="#1-trident-a-tri-llm-architecture-for-securing-dynamic-agentic-ai-systemsaiarxiv261135150"></a> 1. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35150">Trident: A Tri-LLM Architecture for Securing Dynamic Agentic AI Systems</a>（AI，arXiv:2611.35150）</h3>
+<h2 id="重点关注">重点关注</h2>
+<h3 id="trident-a-tri-llm-architecture-for-securing-dynamic-agentic-ai-systemsaiarxiv2611.35150">1.
+<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35150">Trident: A Tri-LLM
+Architecture for Securing Dynamic Agentic AI
+Systems</a>（AI，arXiv:2611.35150）</h3>
 <p><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35150v1">PDF</a> · <a target="_blank" rel="noopener" href="https://github.com/vdasu/trident">作者代码</a></p>
 <ul>
-<li><strong>问题与方法：</strong> 间接提示注入利用智能体“读外部内容后再规划”的能力。Trident 将规划、读取不可信数据和编写策略分给三个 LLM，由确定性参考监视器检查每次输出，并用影响预算与反馈预算限制不可信内容可造成的可观察变化；安全性质在 Lean 中形式化验证。</li>
-<li><strong>实验与基线：</strong> 在 AgentDojo 和新建的 ReplanInject 上用四种模型评估，并与无防护、CaMeL、Progent、FIDES 等系统级防御比较。作者报告，在 ReplanInject 攻击下任务完成率为 54.2%–74.2%，多数模型的攻击下效用高于比较方法；需要人工审批时该基准未测到成功攻击。完整论文同时报告 AgentDojo 有 1/909 次攻击成功，说明结论依赖具体基准和策略边界。</li>
-<li><strong>价值与限制：</strong> 将“允许智能体依赖外部内容”与“限制其影响范围”结合，并提供形式化论证，适合做智能体安全、工具调用和策略执行的读者。代价是每次 ReplanInject 运行约 0.10–0.24 美元，文中约为 Progent 的 3.8 倍（GPT-4.1）；完全依赖内容决定下一步的任务完成率明显更低，作者手写的根策略也可能存在缺口。实验不是对所有真实攻击面的保证。</li>
-<li><strong>建议阅读：</strong> 先读系统设计与安全性质，再读实验和“Discussion and Limitations”；形式化假设及证明见附录。</li>
+<li><strong>问题与方法：</strong>
+间接提示注入利用智能体“读外部内容后再规划”的能力。Trident
+将规划、读取不可信数据和编写策略分给三个
+LLM，由确定性参考监视器检查每次输出，并用影响预算与反馈预算限制不可信内容可造成的可观察变化；安全性质在
+Lean 中形式化验证。</li>
+<li><strong>实验与基线：</strong> 在 AgentDojo 和新建的 ReplanInject
+上用四种模型评估，并与无防护、CaMeL、Progent、FIDES
+等系统级防御比较。作者报告，在 ReplanInject 攻击下任务完成率为
+54.2%–74.2%，多数模型的攻击下效用高于比较方法；需要人工审批时该基准未测到成功攻击。完整论文同时报告
+AgentDojo 有 1/909 次攻击成功，说明结论依赖具体基准和策略边界。</li>
+<li><strong>价值与限制：</strong>
+将“允许智能体依赖外部内容”与“限制其影响范围”结合，并提供形式化论证，适合做智能体安全、工具调用和策略执行的读者。代价是每次
+ReplanInject 运行约 0.10–0.24 美元，文中约为 Progent 的 3.8
+倍（GPT-4.1）；完全依赖内容决定下一步的任务完成率明显更低，作者手写的根策略也可能存在缺口。实验不是对所有真实攻击面的保证。</li>
+<li><strong>建议阅读：</strong>
+先读系统设计与安全性质，再读实验和“Discussion and
+Limitations”；形式化假设及证明见附录。</li>
 </ul>
-<h3 id="2-scaling-dataset-distillation-to-large-vision-language-models-with-language-label-mixingaiarxiv261135415"><a class="markdownIt-Anchor" href="#2-scaling-dataset-distillation-to-large-vision-language-models-with-language-label-mixingaiarxiv261135415"></a> 2. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35415">Scaling Dataset Distillation to Large Vision-Language Models with Language-Label Mixing</a>（AI，arXiv:2611.35415）</h3>
+<h3 id="scaling-dataset-distillation-to-large-vision-language-models-with-language-label-mixingaiarxiv2611.35415">2.
+<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35415">Scaling Dataset Distillation
+to Large Vision-Language Models with Language-Label
+Mixing</a>（AI，arXiv:2611.35415）</h3>
 <p><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35415v1">PDF</a></p>
 <ul>
-<li><strong>问题与方法：</strong> 每类只保留极少合成图像时，如何让冻结的大型视觉语言模型仍学到可用分类器？LLM-DD 池化语言模型入口处的视觉 token，不运行解码器，再把语义类别锚点与正交标签码混合为闭式岭回归适配器的目标。</li>
-<li><strong>实验与基线：</strong> 在 ImageNet-100/1K、Qwen3-VL-4B-Instruct 和 DeepSeek-VL2-Tiny 上比较；每类一张合成图像时，作者报告相对全量数据训练的平均准确率差距在 ImageNet-100 为 2.41 个百分点、ImageNet-1K 为 6.34 个百分点。相同骨干和流程下，ImageNet-100 平均准确率 91.62%，高于梯度匹配基线的 85.00%；Qwen 配置每 100 次更新耗时 409 秒，较梯度匹配快 21.5 倍。实验报告三套独立蒸馏结果，并在未参与蒸馏的四种编码器上测试迁移。</li>
-<li><strong>价值与限制：</strong> 创新点是把类别语义用于极少样本合成，同时将昂贵优化改写为闭式解。比较同骨干的基线较公平；但与既有 ViT-B 方法的部分比较来自原论文而非统一重跑。结果集中在 ImageNet 和特定冻结模型，迁移仍不及真实图像；论文没有给出足以独立核实预训练数据与 ImageNet 重叠情况的污染审计，采集记录也未提供代码链接。上述性能是作者报告，尚需他组复现。</li>
-<li><strong>建议阅读：</strong> 先读方法和实验设置，再看 ImageNet-100/1K 主结果、同骨干基线、跨编码器迁移及消融。</li>
+<li><strong>问题与方法：</strong>
+每类只保留极少合成图像时，如何让冻结的大型视觉语言模型仍学到可用分类器？LLM-DD
+池化语言模型入口处的视觉
+token，不运行解码器，再把语义类别锚点与正交标签码混合为闭式岭回归适配器的目标。</li>
+<li><strong>实验与基线：</strong> 在
+ImageNet-100/1K、Qwen3-VL-4B-Instruct 和 DeepSeek-VL2-Tiny
+上比较；每类一张合成图像时，作者报告相对全量数据训练的平均准确率差距在
+ImageNet-100 为 2.41 个百分点、ImageNet-1K 为 6.34
+个百分点。相同骨干和流程下，ImageNet-100 平均准确率
+91.62%，高于梯度匹配基线的 85.00%；Qwen 配置每 100 次更新耗时 409
+秒，较梯度匹配快 21.5
+倍。实验报告三套独立蒸馏结果，并在未参与蒸馏的四种编码器上测试迁移。</li>
+<li><strong>价值与限制：</strong>
+创新点是把类别语义用于极少样本合成，同时将昂贵优化改写为闭式解。比较同骨干的基线较公平；但与既有
+ViT-B 方法的部分比较来自原论文而非统一重跑。结果集中在 ImageNet
+和特定冻结模型，迁移仍不及真实图像；论文没有给出足以独立核实预训练数据与
+ImageNet
+重叠情况的污染审计，采集记录也未提供代码链接。上述性能是作者报告，尚需他组复现。</li>
+<li><strong>建议阅读：</strong> 先读方法和实验设置，再看 ImageNet-100/1K
+主结果、同骨干基线、跨编码器迁移及消融。</li>
 </ul>
-<h3 id="3-ambar-memory-management-for-agentic-ai-sandboxes-at-scaleaiarxiv261135212"><a class="markdownIt-Anchor" href="#3-ambar-memory-management-for-agentic-ai-sandboxes-at-scaleaiarxiv261135212"></a> 3. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35212">Ambar: Memory Management for Agentic AI Sandboxes at Scale</a>（AI，arXiv:2611.35212）</h3>
+<h3 id="ambar-memory-management-for-agentic-ai-sandboxes-at-scaleaiarxiv2611.35212">3.
+<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35212">Ambar: Memory Management for
+Agentic AI Sandboxes at Scale</a>（AI，arXiv:2611.35212）</h3>
 <p><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35212v1">PDF</a></p>
 <ul>
-<li><strong>问题与方法：</strong> 智能体在等待模型回复或用户输入时，沙箱仍占用内存，限制单机并发。Ambar 联合选择内存分层与压缩，预测沙箱空闲时长，使用快照、热页跟踪、按需恢复和硬件加速来回收内存，并在恢复可能赶不上下一次工具调用时回退。</li>
-<li><strong>实验与基线：</strong> 作者在 96 核 AMD Turin、DRAM/CXL/NVMe 环境和两类工作负载上比较 11 种配置，报告最多容纳 965 个智能体，相对常规管理提升 5.9 倍、CPU 利用率提升 5.0 倍；P50/P99 延迟最多增加 5.6%/6.3%。</li>
-<li><strong>价值与限制：</strong> 研究把智能体等待阶段的资源空置转成系统设计问题，适合做推理平台、沙箱和数据中心系统的读者。评估只覆盖编码与数据分析两类工作负载，运行时重放固定的 LLM 回复和推理延迟；部分压缩加速器性能通过测得参数模拟，并非完整真实负载下的端到端服务验证。不能直接把并发提升外推到其他模型和租户分布。</li>
-<li><strong>建议阅读：</strong> 重点读工作负载画像、Ambar 资源调度设计和 §5 评估，留意固定轨迹重放与硬件配置。</li>
+<li><strong>问题与方法：</strong>
+智能体在等待模型回复或用户输入时，沙箱仍占用内存，限制单机并发。Ambar
+联合选择内存分层与压缩，预测沙箱空闲时长，使用快照、热页跟踪、按需恢复和硬件加速来回收内存，并在恢复可能赶不上下一次工具调用时回退。</li>
+<li><strong>实验与基线：</strong> 作者在 96 核 AMD Turin、DRAM/CXL/NVMe
+环境和两类工作负载上比较 11 种配置，报告最多容纳 965
+个智能体，相对常规管理提升 5.9 倍、CPU 利用率提升 5.0 倍；P50/P99
+延迟最多增加 5.6%/6.3%。</li>
+<li><strong>价值与限制：</strong>
+研究把智能体等待阶段的资源空置转成系统设计问题，适合做推理平台、沙箱和数据中心系统的读者。评估只覆盖编码与数据分析两类工作负载，运行时重放固定的
+LLM
+回复和推理延迟；部分压缩加速器性能通过测得参数模拟，并非完整真实负载下的端到端服务验证。不能直接把并发提升外推到其他模型和租户分布。</li>
+<li><strong>建议阅读：</strong> 重点读工作负载画像、Ambar 资源调度设计和
+§5 评估，留意固定轨迹重放与硬件配置。</li>
 </ul>
-<h3 id="4-five-facts-about-stablecoins金融nber-working-paper-w36038"><a class="markdownIt-Anchor" href="#4-five-facts-about-stablecoins金融nber-working-paper-w36038"></a> 4. <a target="_blank" rel="noopener" href="https://www.nber.org/papers/w36038">Five Facts About Stablecoins</a>（金融，NBER Working Paper w36038）</h3>
-<p><a target="_blank" rel="noopener" href="https://www.nber.org/system/files/working_papers/w36038/w36038.pdf">PDF</a> · <strong>仅依据摘要；尚未经过期刊同行评审。</strong></p>
+<h3 id="five-facts-about-stablecoins金融nber-working-paper-w36038">4. <a target="_blank" rel="noopener" href="https://www.nber.org/papers/w36038">Five Facts About
+Stablecoins</a>（金融，NBER Working Paper w36038）</h3>
+<p><a target="_blank" rel="noopener" href="https://www.nber.org/system/files/working_papers/w36038/w36038.pdf">PDF</a>
+· <strong>仅依据摘要；尚未经过期刊同行评审。</strong></p>
 <ul>
-<li><strong>问题与方法：</strong> 使用 2020–2025 年钱包级区块链数据描述支付型稳定币的使用、地域流向、钱包持有与链上信贷；作者还以交易时间改进交易所归属推断，并估计现金管理模型。</li>
-<li><strong>作者报告：</strong> 链上交易量超过比特币但供应量更小，转账向小额迁移；活动分布于美洲、欧洲和亚洲；自 2023 年起访问钱包的成本下降；稳定币正在成为链上信贷结算货币；以太坊稳定币交易约三分之一涉及智能合约，但占交易金额逾三分之二。</li>
-<li><strong>价值与限制：</strong> 为支付与链上信贷的现实使用提供描述性证据，适合金融科技、支付和加密资产研究者。摘要未提供完整的归属算法、覆盖率、结构模型假设和稳健性检验；交易量及相关性描述本身不证明稳定币造成信贷扩张或取代传统支付。全文本轮无法访问，因此以上只能作为作者摘要所述。</li>
-<li><strong>建议阅读：</strong> 获取全文后先看数据覆盖与地址归属方法，再看现金管理模型和链上信贷分析。</li>
+<li><strong>问题与方法：</strong> 使用 2020–2025
+年钱包级区块链数据描述支付型稳定币的使用、地域流向、钱包持有与链上信贷；作者还以交易时间改进交易所归属推断，并估计现金管理模型。</li>
+<li><strong>作者报告：</strong>
+链上交易量超过比特币但供应量更小，转账向小额迁移；活动分布于美洲、欧洲和亚洲；自
+2023
+年起访问钱包的成本下降；稳定币正在成为链上信贷结算货币；以太坊稳定币交易约三分之一涉及智能合约，但占交易金额逾三分之二。</li>
+<li><strong>价值与限制：</strong>
+为支付与链上信贷的现实使用提供描述性证据，适合金融科技、支付和加密资产研究者。摘要未提供完整的归属算法、覆盖率、结构模型假设和稳健性检验；交易量及相关性描述本身不证明稳定币造成信贷扩张或取代传统支付。全文本轮无法访问，因此以上只能作为作者摘要所述。</li>
+<li><strong>建议阅读：</strong>
+获取全文后先看数据覆盖与地址归属方法，再看现金管理模型和链上信贷分析。</li>
 </ul>
-<h3 id="5-democratizing-venture-capital-tax-incentives-and-the-geographic-expansion-of-startup-investing金融nber-working-paper-w36039"><a class="markdownIt-Anchor" href="#5-democratizing-venture-capital-tax-incentives-and-the-geographic-expansion-of-startup-investing金融nber-working-paper-w36039"></a> 5. <a target="_blank" rel="noopener" href="https://www.nber.org/papers/w36039">Democratizing Venture Capital: Tax Incentives and the Geographic Expansion of Startup Investing</a>（金融，NBER Working Paper w36039）</h3>
-<p><a target="_blank" rel="noopener" href="https://www.nber.org/system/files/working_papers/w36039/w36039.pdf">PDF</a> · <strong>仅依据摘要；尚未经过期刊同行评审。</strong></p>
+<h3 id="democratizing-venture-capital-tax-incentives-and-the-geographic-expansion-of-startup-investing金融nber-working-paper-w36039">5.
+<a target="_blank" rel="noopener" href="https://www.nber.org/papers/w36039">Democratizing Venture
+Capital: Tax Incentives and the Geographic Expansion of Startup
+Investing</a>（金融，NBER Working Paper w36039）</h3>
+<p><a target="_blank" rel="noopener" href="https://www.nber.org/system/files/working_papers/w36039/w36039.pdf">PDF</a>
+· <strong>仅依据摘要；尚未经过期刊同行评审。</strong></p>
 <ul>
-<li><strong>问题与方法：</strong> 研究 2009–2010 年 QSBS 税收优惠扩大后，风险投资是否进入此前缺少 VC 的美国城市。摘要称作者利用符合优惠行业与不符合行业、受影响基金与天使投资人等对照，分析政策前后地域进入变化；完整识别设计与假设需看全文。</li>
-<li><strong>作者报告：</strong> 相对已有 VC 的相似规模城市，优惠使此前未获 VC 城市在符合条件行业获得投资的概率提高 8–10 个百分点；作者未发现排除行业或天使投资人出现同类增幅，并称新获投资地区的创业公司表现接近其他非中心城市企业、创造高薪岗位并吸引技术人才。</li>
-<li><strong>价值与限制：</strong> 直接讨论资本形成的地域分布，适合风险投资和税收政策研究者。这个估计是政策效果的作者解释；仅凭摘要无法核查平行趋势、样本选择和行业溢出。城市获投概率不是基金回报、创业公司估值或可交易收益，不能据此推导投资机会。</li>
-<li><strong>建议阅读：</strong> 优先看政策识别、对照组与异质性结果，再读新获投城市的企业结果。</li>
+<li><strong>问题与方法：</strong> 研究 2009–2010 年 QSBS
+税收优惠扩大后，风险投资是否进入此前缺少 VC
+的美国城市。摘要称作者利用符合优惠行业与不符合行业、受影响基金与天使投资人等对照，分析政策前后地域进入变化；完整识别设计与假设需看全文。</li>
+<li><strong>作者报告：</strong> 相对已有 VC
+的相似规模城市，优惠使此前未获 VC 城市在符合条件行业获得投资的概率提高
+8–10
+个百分点；作者未发现排除行业或天使投资人出现同类增幅，并称新获投资地区的创业公司表现接近其他非中心城市企业、创造高薪岗位并吸引技术人才。</li>
+<li><strong>价值与限制：</strong>
+直接讨论资本形成的地域分布，适合风险投资和税收政策研究者。这个估计是政策效果的作者解释；仅凭摘要无法核查平行趋势、样本选择和行业溢出。城市获投概率不是基金回报、创业公司估值或可交易收益，不能据此推导投资机会。</li>
+<li><strong>建议阅读：</strong>
+优先看政策识别、对照组与异质性结果，再读新获投城市的企业结果。</li>
 </ul>
-<h3 id="6-multifractal-flexibly-detrended-fluctuation-analysis-as-feature-engineering-for-attention-augmented-lstm-commodity-price-forecasting金融arxiv261135157"><a class="markdownIt-Anchor" href="#6-multifractal-flexibly-detrended-fluctuation-analysis-as-feature-engineering-for-attention-augmented-lstm-commodity-price-forecasting金融arxiv261135157"></a> 6. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35157">Multifractal Flexibly Detrended Fluctuation Analysis as Feature Engineering for Attention-Augmented LSTM Commodity Price Forecasting</a>（金融，arXiv:2611.35157）</h3>
-<p><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35157v1">PDF</a> · <a target="_blank" rel="noopener" href="https://mportal.pmex.com.pk/mt5bonew/Home/OHLCReport">文中数据来源：PMEX OHLC 报表</a></p>
+<h3 id="multifractal-flexibly-detrended-fluctuation-analysis-as-feature-engineering-for-attention-augmented-lstm-commodity-price-forecasting金融arxiv2611.35157">6.
+<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35157">Multifractal Flexibly
+Detrended Fluctuation Analysis as Feature Engineering for
+Attention-Augmented LSTM Commodity Price
+Forecasting</a>（金融，arXiv:2611.35157）</h3>
+<p><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35157v1">PDF</a> · <a target="_blank" rel="noopener" href="https://mportal.pmex.com.pk/mt5bonew/Home/OHLCReport">文中数据来源：PMEX
+OHLC 报表</a></p>
 <ul>
-<li><strong>问题与方法：</strong> 研究滚动多重分形特征能否改善大宗商品收益预测。作者在巴基斯坦商品交易所 2016–2026 年黄金、原油和铂金日数据上，将灵活去趋势波动分析的 Hurst 指数和谱宽等特征加入注意力 LSTM；两模型使用相同架构、超参和时间切分，并用三个随机种子比较样本外预测。</li>
-<li><strong>关键结果：</strong> 作者报告黄金样本外方向命中率从 48.75% 到 51.59%，RMSE 从 0.0170 降至 0.0162；原油方向命中率从 46.08% 到 49.35%，RMSE 仅从 0.0313 降至 0.0311；铂金加入特征后反而变差。黄金和原油的样本外 Sharpe 仍仅为 0.024 和 -0.013；表中基准模型和增强模型的 RMSE 均未优于朴素基线。论文声明使用 Diebold–Mariano 检验，但结果表未列出该检验的统计量或 p 值，不能据此确认预测差异的统计显著性。</li>
-<li><strong>价值与限制：</strong> 贡献是把局部去趋势选择与预测特征工程结合；同架构、同日期的基线有助于比较。样本只覆盖一个交易所的三种商品，铂金结果暴露出过拟合条件；文中给出的是历史样本外测试/策略指标，不是扣除交易成本、滑点和容量影响后的真实可交易业绩。仅 3 个随机种子也限制了稳健性判断，不构成投资建议。</li>
-<li><strong>建议阅读：</strong> 先看数据与时间切分，再看替代趋势/置换检验和样本外表格；重点核对基准策略及 DM 检验报告。</li>
+<li><strong>问题与方法：</strong>
+研究滚动多重分形特征能否改善大宗商品收益预测。作者在巴基斯坦商品交易所
+2016–2026 年黄金、原油和铂金日数据上，将灵活去趋势波动分析的 Hurst
+指数和谱宽等特征加入注意力
+LSTM；两模型使用相同架构、超参和时间切分，并用三个随机种子比较样本外预测。</li>
+<li><strong>关键结果：</strong> 作者报告黄金样本外方向命中率从 48.75% 到
+51.59%，RMSE 从 0.0170 降至 0.0162；原油方向命中率从 46.08% 到
+49.35%，RMSE 仅从 0.0313 降至
+0.0311；铂金加入特征后反而变差。黄金和原油的样本外 Sharpe 仍仅为 0.024
+和 -0.013；表中基准模型和增强模型的 RMSE 均未优于朴素基线。论文声明使用
+Diebold–Mariano 检验，但结果表未列出该检验的统计量或 p
+值，不能据此确认预测差异的统计显著性。</li>
+<li><strong>价值与限制：</strong>
+贡献是把局部去趋势选择与预测特征工程结合；同架构、同日期的基线有助于比较。样本只覆盖一个交易所的三种商品，铂金结果暴露出过拟合条件；文中给出的是历史样本外测试/策略指标，不是扣除交易成本、滑点和容量影响后的真实可交易业绩。仅
+3 个随机种子也限制了稳健性判断，不构成投资建议。</li>
+<li><strong>建议阅读：</strong>
+先看数据与时间切分，再看替代趋势/置换检验和样本外表格；重点核对基准策略及
+DM 检验报告。</li>
 </ul>
-<h2 id="ai-论文"><a class="markdownIt-Anchor" href="#ai-论文"></a> AI 论文</h2>
-<h3 id="智能体-安全与评测"><a class="markdownIt-Anchor" href="#智能体-安全与评测"></a> 智能体、安全与评测</h3>
+<h2 id="ai-论文">AI 论文</h2>
+<h3 id="智能体安全与评测">智能体、安全与评测</h3>
 <ul>
-<li><strong>Trident</strong>：重点论文，详见上文第 1 篇；已核读全文。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35201">Evaluating Prior Art Search with Large Language Models: Linguistic Complexity and Benchmark Challenges</a></strong>（arXiv:2611.35201；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35201v1">PDF</a>；仅依据摘要）——研究 LLM 专利先前技术检索的评测是否被基准构造误导；分析 USPTO Explainable AI Kaggle 挑战和 MoZIP 多语种基准，指出查询约束、token 计数、模型生成相关性和缺少强检索基线等问题。价值在于提醒使用真实工作流、透明相关性标注和可复现协议；摘要未给定量复测或专利从业者效用实验，结论限于两个案例审查。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35184">DhakaSense: A Multimodal Driving Dataset and Benchmark for Dense, Heterogeneous Traffic in Dhaka</a></strong>（arXiv:2611.35184；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35184v1">PDF</a>；仅依据摘要）——面向达卡密集、混合且常无车道标记的交通，发布 14 小时 35 分钟、175 个场景的多传感器驾驶数据集，含 8 类参与者的 3D 标注，并评测检测、分割、里程计等任务。作者报告初步检测结果受关键帧交通密度分布影响，里程计在公里级路段维持米级误差。填补特定地区数据缺口；单城、下午至黄昏的采样及半自动标注限制外推，仍需核查标注质量与跨地区基线。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35392">Benchmarking Without Teaching: Unlearnable Robotic Demonstrations for Vision-Language-Action Models</a></strong>（arXiv:2611.35392；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35392v1">PDF</a>；仅依据摘要）——提出 Mute，在机器人演示中加入对训练模型有强作用、对冻结参考策略影响较弱的扰动，试图兼顾防止未授权训练与离线评测。作者报告在三组 LIBERO 任务中，受保护演示训练的 SmolVLA 成功率至多 7%，干净数据为 74%–85%，参考策略动作误差最多变化 2%；也报告向多个仿真/机器人环境迁移。需验证不同模型、扰动者和真实传感器条件下的攻击者适应性；摘要未给出数据许可与防护方部署成本。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35363">Knowledge Graph-Guided Temporal Behavior Interpretation with a Local LLM Agent in Smart Homes</a></strong>（arXiv:2611.35363；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35363v1">PDF</a>；仅依据摘要）——把 Home Assistant 传感器日志整理为行为摘要和滚动窗口特征，再以知识图谱提示微调本地 Qwen2.5-0.5B。作者报告在外部数据集与本地数据上，知识图谱引导提升时间状态解释稳定性，5–7 天窗口优于更短窗口。适合边缘设备和居家照护研究；摘要未列样本量、评价指标或误报率，隐私优势也需结合日志部署与访问控制验证。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35289">BrainSG: Beyond Object to Relation Understanding via Multimodal Vision-Brain Scene Graph Generation</a></strong>（arXiv:2611.35289；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35289v1">PDF</a>；仅依据摘要）——为脑活动解码补上场景中对象关系的结构化评测，构建带人工审校有向场景图和神经科学专家注释的 BrainSG-Bench，并以 fMRI ROI token 可靠度自适应生成场景图。作者报告图检索 Recall@5 为 45.6%，已知对象关系解码 triplet F1 为 57.4%，完整场景图生成 F1 为 31.1%。新任务定义有助于区分“识别对象”与“恢复关系”；摘要未给配对样本规模、受试者独立测试及跨数据集结果，不能据此判断神经机制结论。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34400">EvoLink-Bench: A Benchmark for Evaluating Self-Evolving Agents in Long-Horizon Interdependent Task Streams</a></strong>（arXiv:2611.34400；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34400v1">PDF</a>；仅依据摘要）——构建带持久工作区、跨任务依赖的长程智能体基准，区分语言知识积累与任务执行能力进化；以 5 个框架、3 种骨干配置、3 类持久化条件评测 19,635 个任务位。作者发现没有框架在两类任务都稳定领先，重试和持久状态并不必然提升后续表现。价值是把跨任务迁移与任务内恢复分开量；结果仍取决于任务流和评测构造，不能代表真实长期部署表现。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34328">LUDIUS: A Benchmark for Embodied Social Intelligence in Everyday Human-Robot Interactions</a></strong>（arXiv:2611.34328；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34328v1">PDF</a>；仅依据摘要）——以 15 项社会智能技能构造六套各覆盖一周模拟生活的家庭机器人评测，比较前沿模型与经合成社交数据微调的小模型。作者称模型在回忆住户先前所见所闻、协调多人利益及遵守安全与家庭规范时表现较弱。基准把社会判断落到可观察的语言和动作；模拟家庭、合成互动及本地规范选择限制其外部效度。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33897">EATS: Scaling Tool-Use Experience for Medical Reasoning Agents</a></strong>（arXiv:2611.33897；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33897v1">PDF</a>；<a target="_blank" rel="noopener" href="https://github.com/Limingyuan001/EATS">代码</a>；仅依据摘要）——为医疗推理智能体记忆既往查询、工具选择、参数和自评反馈，再检索相关经历指导新任务；在四个公开数据集、三种多模态模型上评测。作者报告工具选择和下游推理稳定改善，但摘要未给幅度和任务级差异。适合关注工具选择的读者；自评记忆可能累积错误，医疗数据迁移、隐私和不同工具分布下的效果仍待检验。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33706">EVA: Evidence-seeking Visual Agent for Hallucination-Resistant Multimodal Reasoning</a></strong>（arXiv:2611.33706；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33706v1">PDF</a>；仅依据摘要）——组合迭代工具重规划、证据一致性检查和选择性快慢路径，让视觉模型为复杂问题主动取证。作者称其较直接视觉模型推理和多智能体方法更可靠，同时以选择性调用控制开销。摘要没有列出具体基准、数字、视觉工具错误率或成本，因此目前只能视作方法主张；优先核查测试集、工具基线及模型是否真的依据证据修正答案。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35547">Collective Intelligence or Collective Error? Social-Epistemic Dynamics in Diverse Multi-Agent Societies</a></strong>（arXiv:2611.35547；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35547v1">PDF</a>；仅依据摘要）——在异构语言模型、推理基准和 ALFWorld 中分别考察能力、社会地位、交互拓扑与证据更新。作者报告，模型多样性本身没有稳定收益；影响力与能力对齐时表现改善，错误地让低能力代理占据高影响力则会放大群体错误。研究有助于理解多智能体投票和讨论的失效机制；摘要没有提供提升幅度、完整基线或现实组织场景验证。</li>
+<li><strong>Trident</strong>：重点论文，详见上文第 1
+篇；已核读全文。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35201">Evaluating Prior
+Art Search with Large Language Models: Linguistic Complexity and
+Benchmark Challenges</a></strong>（arXiv:2611.35201；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35201v1">PDF</a>；仅依据摘要）——研究
+LLM 专利先前技术检索的评测是否被基准构造误导；分析 USPTO Explainable AI
+Kaggle 挑战和 MoZIP 多语种基准，指出查询约束、token
+计数、模型生成相关性和缺少强检索基线等问题。价值在于提醒使用真实工作流、透明相关性标注和可复现协议；摘要未给定量复测或专利从业者效用实验，结论限于两个案例审查。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35184">DhakaSense: A
+Multimodal Driving Dataset and Benchmark for Dense, Heterogeneous
+Traffic in Dhaka</a></strong>（arXiv:2611.35184；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35184v1">PDF</a>；仅依据摘要）——面向达卡密集、混合且常无车道标记的交通，发布
+14 小时 35 分钟、175 个场景的多传感器驾驶数据集，含 8 类参与者的 3D
+标注，并评测检测、分割、里程计等任务。作者报告初步检测结果受关键帧交通密度分布影响，里程计在公里级路段维持米级误差。填补特定地区数据缺口；单城、下午至黄昏的采样及半自动标注限制外推，仍需核查标注质量与跨地区基线。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35392">Benchmarking
+Without Teaching: Unlearnable Robotic Demonstrations for
+Vision-Language-Action Models</a></strong>（arXiv:2611.35392；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35392v1">PDF</a>；仅依据摘要）——提出
+Mute，在机器人演示中加入对训练模型有强作用、对冻结参考策略影响较弱的扰动，试图兼顾防止未授权训练与离线评测。作者报告在三组
+LIBERO 任务中，受保护演示训练的 SmolVLA 成功率至多 7%，干净数据为
+74%–85%，参考策略动作误差最多变化
+2%；也报告向多个仿真/机器人环境迁移。需验证不同模型、扰动者和真实传感器条件下的攻击者适应性；摘要未给出数据许可与防护方部署成本。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35363">Knowledge
+Graph-Guided Temporal Behavior Interpretation with a Local LLM Agent in
+Smart Homes</a></strong>（arXiv:2611.35363；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35363v1">PDF</a>；仅依据摘要）——把 Home
+Assistant
+传感器日志整理为行为摘要和滚动窗口特征，再以知识图谱提示微调本地
+Qwen2.5-0.5B。作者报告在外部数据集与本地数据上，知识图谱引导提升时间状态解释稳定性，5–7
+天窗口优于更短窗口。适合边缘设备和居家照护研究；摘要未列样本量、评价指标或误报率，隐私优势也需结合日志部署与访问控制验证。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35289">BrainSG: Beyond
+Object to Relation Understanding via Multimodal Vision-Brain Scene Graph
+Generation</a></strong>（arXiv:2611.35289；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35289v1">PDF</a>；仅依据摘要）——为脑活动解码补上场景中对象关系的结构化评测，构建带人工审校有向场景图和神经科学专家注释的
+BrainSG-Bench，并以 fMRI ROI token
+可靠度自适应生成场景图。作者报告图检索 <a href="mailto:Recall@5" class="email">Recall@5</a> 为 45.6%，已知对象关系解码 triplet F1 为
+57.4%，完整场景图生成 F1 为
+31.1%。新任务定义有助于区分“识别对象”与“恢复关系”；摘要未给配对样本规模、受试者独立测试及跨数据集结果，不能据此判断神经机制结论。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34400">EvoLink-Bench: A
+Benchmark for Evaluating Self-Evolving Agents in Long-Horizon
+Interdependent Task Streams</a></strong>（arXiv:2611.34400；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34400v1">PDF</a>；仅依据摘要）——构建带持久工作区、跨任务依赖的长程智能体基准，区分语言知识积累与任务执行能力进化；以
+5 个框架、3 种骨干配置、3 类持久化条件评测 19,635
+个任务位。作者发现没有框架在两类任务都稳定领先，重试和持久状态并不必然提升后续表现。价值是把跨任务迁移与任务内恢复分开量；结果仍取决于任务流和评测构造，不能代表真实长期部署表现。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34328">LUDIUS: A
+Benchmark for Embodied Social Intelligence in Everyday Human-Robot
+Interactions</a></strong>（arXiv:2611.34328；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34328v1">PDF</a>；仅依据摘要）——以 15
+项社会智能技能构造六套各覆盖一周模拟生活的家庭机器人评测，比较前沿模型与经合成社交数据微调的小模型。作者称模型在回忆住户先前所见所闻、协调多人利益及遵守安全与家庭规范时表现较弱。基准把社会判断落到可观察的语言和动作；模拟家庭、合成互动及本地规范选择限制其外部效度。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33897">EATS: Scaling
+Tool-Use Experience for Medical Reasoning
+Agents</a></strong>（arXiv:2611.33897；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33897v1">PDF</a>；<a target="_blank" rel="noopener" href="https://github.com/Limingyuan001/EATS">代码</a>；仅依据摘要）——为医疗推理智能体记忆既往查询、工具选择、参数和自评反馈，再检索相关经历指导新任务；在四个公开数据集、三种多模态模型上评测。作者报告工具选择和下游推理稳定改善，但摘要未给幅度和任务级差异。适合关注工具选择的读者；自评记忆可能累积错误，医疗数据迁移、隐私和不同工具分布下的效果仍待检验。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33706">EVA:
+Evidence-seeking Visual Agent for Hallucination-Resistant Multimodal
+Reasoning</a></strong>（arXiv:2611.33706；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33706v1">PDF</a>；仅依据摘要）——组合迭代工具重规划、证据一致性检查和选择性快慢路径，让视觉模型为复杂问题主动取证。作者称其较直接视觉模型推理和多智能体方法更可靠，同时以选择性调用控制开销。摘要没有列出具体基准、数字、视觉工具错误率或成本，因此目前只能视作方法主张；优先核查测试集、工具基线及模型是否真的依据证据修正答案。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35547">Collective
+Intelligence or Collective Error? Social-Epistemic Dynamics in Diverse
+Multi-Agent Societies</a></strong>（arXiv:2611.35547；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35547v1">PDF</a>；仅依据摘要）——在异构语言模型、推理基准和
+ALFWorld
+中分别考察能力、社会地位、交互拓扑与证据更新。作者报告，模型多样性本身没有稳定收益；影响力与能力对齐时表现改善，错误地让低能力代理占据高影响力则会放大群体错误。研究有助于理解多智能体投票和讨论的失效机制；摘要没有提供提升幅度、完整基线或现实组织场景验证。</li>
 </ul>
-<h3 id="数据-模型与工程"><a class="markdownIt-Anchor" href="#数据-模型与工程"></a> 数据、模型与工程</h3>
+<h3 id="数据模型与工程">数据、模型与工程</h3>
 <ul>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35236">CephMaestro: A Safety-Gated AI Agent for Natural-Language Ceph Storage Management</a></strong>（arXiv:2611.35236；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35236v1">PDF</a>；仅依据摘要）——把自然语言 Ceph 运维请求交给带确定性动作引擎的智能体，提供 112 个类型化工具，并对高风险变更实施确认、dry-run、限速和审计。作者在 122 条提示、5 个本地模型上报告最佳任务完成率 91.3%，快捷路径为 91.9%，平均延迟从 90.3 秒降至 3.8 秒；95 条标注动作风险分类准确率为 100%，37 个高风险案例未观察到未授权执行。安全结论受测试规模、风险标签定义和提示覆盖限制，不能替代生产级故障演练。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35236">CephMaestro: A
+Safety-Gated AI Agent for Natural-Language Ceph Storage
+Management</a></strong>（arXiv:2611.35236；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35236v1">PDF</a>；仅依据摘要）——把自然语言
+Ceph 运维请求交给带确定性动作引擎的智能体，提供 112
+个类型化工具，并对高风险变更实施确认、dry-run、限速和审计。作者在 122
+条提示、5 个本地模型上报告最佳任务完成率 91.3%，快捷路径为
+91.9%，平均延迟从 90.3 秒降至 3.8 秒；95 条标注动作风险分类准确率为
+100%，37
+个高风险案例未观察到未授权执行。安全结论受测试规模、风险标签定义和提示覆盖限制，不能替代生产级故障演练。</li>
 <li><strong>Ambar</strong>：重点论文，详见上文第 3 篇；已核读全文。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34649">Atunda: Building an Afrogenic Dance Movement Dataset for AI-Driven Classification</a></strong>（arXiv:2611.34649；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34649v1">PDF</a>；仅依据摘要）——发布近 400 段、涵盖 13 种非洲及非洲侨民舞蹈动作的视频数据，并用时序卷积网络分类。作者报告准确率超过 95%。其价值是记录代表性不足的文化动作；需核查参与者与拍摄条件覆盖、类别平衡、训练/测试是否按舞者或视频来源隔离，以及高准确率是否来自背景泄漏。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35048">Generative reasoning emulating expert curation moves protein functional annotation beyond pattern matching at scale</a></strong>（arXiv:2611.35048；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35048v1">PDF</a>；仅依据摘要）——SeqStudio 将序列同源、结构相似、结构域和膜拓扑证据交给生成系统整合。作者报告对 Swiss-Prot 标注一致率超过 91%，在 1,057 条 2025 年新记录上保持表现，并扩展到 2,000 多万条 UniProtKB 蛋白；估算人工成本下降 99.6%。规模与时间切分值得关注，但一致率不等同于生物学正确性，成本和速度估计也需按人工复核率、错误代价和基准构造复算。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34036">Few-Shot Adaptation of Vision-Language Models via Agentic Model Editing</a></strong>（arXiv:2611.34036；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34036v1">PDF</a>；仅依据摘要）——让 LLM 智能体根据少量标注图像、模型参数和中间激活，生成并筛选可执行的域适配程序；在 11 个数据集和 CLIP ViT-B/16 上，作者报告平均准确率 81.2%（不反向传播）及 81.9%（反向传播），高于所比较方法。它把适配策略本身作为搜索对象；需审查每个数据集的验证/测试隔离、程序搜索预算、提示及模型调用成本和基线调参公平性。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33966">PatternMiner: Automated Mathematical Discovery Through LLM-Guided Training and Interpretation of Small Models</a></strong>（arXiv:2611.33966；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33966v1">PDF</a>；<a target="_blank" rel="noopener" href="https://github.com/uw-math-ai/PatternMiner">代码</a>；仅依据摘要）——让 LLM 生成数学数据集、训练小模型、从可解释性中提取模式，再通过数学软件搜索反例并修订猜想；作者报告在五个组合数学正性问题案例中得到多项新定理。方法强调反例反馈而非只生成猜想；案例数量有限，仍需独立核验证明、软件形式化范围与人工介入程度。</li>
-<li><strong>LLM-DD</strong>：重点论文，详见上文第 2 篇；已核读全文。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34649">Atunda: Building
+an Afrogenic Dance Movement Dataset for AI-Driven
+Classification</a></strong>（arXiv:2611.34649；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34649v1">PDF</a>；仅依据摘要）——发布近
+400 段、涵盖 13
+种非洲及非洲侨民舞蹈动作的视频数据，并用时序卷积网络分类。作者报告准确率超过
+95%。其价值是记录代表性不足的文化动作；需核查参与者与拍摄条件覆盖、类别平衡、训练/测试是否按舞者或视频来源隔离，以及高准确率是否来自背景泄漏。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35048">Generative
+reasoning emulating expert curation moves protein functional annotation
+beyond pattern matching at scale</a></strong>（arXiv:2611.35048；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35048v1">PDF</a>；仅依据摘要）——SeqStudio
+将序列同源、结构相似、结构域和膜拓扑证据交给生成系统整合。作者报告对
+Swiss-Prot 标注一致率超过 91%，在 1,057 条 2025
+年新记录上保持表现，并扩展到 2,000 多万条 UniProtKB
+蛋白；估算人工成本下降
+99.6%。规模与时间切分值得关注，但一致率不等同于生物学正确性，成本和速度估计也需按人工复核率、错误代价和基准构造复算。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34036">Few-Shot
+Adaptation of Vision-Language Models via Agentic Model
+Editing</a></strong>（arXiv:2611.34036；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34036v1">PDF</a>；仅依据摘要）——让 LLM
+智能体根据少量标注图像、模型参数和中间激活，生成并筛选可执行的域适配程序；在
+11 个数据集和 CLIP ViT-B/16 上，作者报告平均准确率 81.2%（不反向传播）及
+81.9%（反向传播），高于所比较方法。它把适配策略本身作为搜索对象；需审查每个数据集的验证/测试隔离、程序搜索预算、提示及模型调用成本和基线调参公平性。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33966">PatternMiner:
+Automated Mathematical Discovery Through LLM-Guided Training and
+Interpretation of Small Models</a></strong>（arXiv:2611.33966；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.33966v1">PDF</a>；<a target="_blank" rel="noopener" href="https://github.com/uw-math-ai/PatternMiner">代码</a>；仅依据摘要）——让
+LLM
+生成数学数据集、训练小模型、从可解释性中提取模式，再通过数学软件搜索反例并修订猜想；作者报告在五个组合数学正性问题案例中得到多项新定理。方法强调反例反馈而非只生成猜想；案例数量有限，仍需独立核验证明、软件形式化范围与人工介入程度。</li>
+<li><strong>LLM-DD</strong>：重点论文，详见上文第 2
+篇；已核读全文。</li>
 </ul>
-<h2 id="金融论文"><a class="markdownIt-Anchor" href="#金融论文"></a> 金融论文</h2>
-<h3 id="定价-识别与风险"><a class="markdownIt-Anchor" href="#定价-识别与风险"></a> 定价、识别与风险</h3>
+<h2 id="金融论文">金融论文</h2>
+<h3 id="定价识别与风险">定价、识别与风险</h3>
 <ul>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35557">Fourier-Block CTMC Pricing of American Futures Options under Jump-Diffusion Models</a></strong>（arXiv:2611.35557；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35557v1">PDF</a>；仅依据摘要）——用离散傅里叶变换把价格—方差联合网格上的大型矩阵指数拆成多个较小方块，同时保留方差耦合，用于跳跃扩散下美式期货期权定价。作者证明给定条件下的渐近收敛，并报告数值上与同一离散生成矩阵的直接指数传播吻合、对部分算法有较优成本—误差表现，另用上期所黄金期权校准。贡献是数值计算结构；适用性依赖 Feller、网格和跳跃绕回等假设，摘要未给误差和运行时间数字，校准也不是可交易收益验证。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35123">Paying for Progress: Innovation Diffusion Under Regulation</a></strong>（arXiv:2611.35123；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35123v1">PDF</a>；仅依据摘要）——用 Medicare 的 TAVR 支付制度研究价格管制下技术采用的激励；作者提出医院采用部分来自吸引患者的竞争收益，并用采用模型评估支付政策。摘要报告提前两年提高费率仅多带来约 0.9 家医院、成本 9,500 万美元；配合延后费率、补助与交通券的反事实方案可覆盖 671 家而非 619 家医院。属于作者结构模型和政策反事实，不等同于随机试验；细节、参数敏感性与外推范围须看全文。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34081">Gaussian Process Stochastic Frontiers with Two-Way Fixed Effects</a></strong>（arXiv:2611.34081；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34081v1">PDF</a>；仅依据摘要）——建立带高斯过程先验的贝叶斯随机前沿模型，并处理与投入相关的个体、年份双向固定效应；以蒙特卡洛和 1999–2010 年西班牙奶牛场面板示例比较。作者报告在前沿函数误设或遗漏时间效应时，相对基准的效率估计更稳健；平均技术效率接近，但规模报酬估计更低且不确定性更大。适合生产率与效率研究；结论是模型依赖的测量差异，不是投入改变效率的因果效应，应用外推受行业和时期限制。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://www.nber.org/papers/w36046">Valuing the Cost of Incomplete Global Markets</a></strong>（NBER Working Paper w36046；<a target="_blank" rel="noopener" href="https://www.nber.org/system/files/working_papers/w36046/w36046.pdf">PDF</a>；仅依据摘要）——提出以财富—股息比率、跨国消费与汇率数据、资产定价模型估算不完全国际金融市场的福利成本，并讨论金融中介约束应用。属于理论与估值框架，摘要未报告具体样本、数值估计或因果设计；需看全文检验识别和校准。<strong>NBER 工作论文尚未经过期刊同行评审。</strong></li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35350">Identifying the Discount Factor in Dynamic Discrete Choice with Backward Autoregressions</a></strong>（arXiv:2611.35350；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35350v1">PDF</a>；仅依据摘要）——针对有限期动态离散选择数据，利用选择概率对数赔率差分消去流量收益，并以向后自回归处理未知终值；两状态条件下三期即可闭式识别折现因子。作者证明在规则识别条件下，最小距离估计可与求解模型的极大似然估计达到相同渐近方差，并报告简化初值搜索中位数节省 63% 计算时间。价值是降低求解成本；要求已知转移矩阵、稳定收益/转移等条件，仿真结果不能替代真实应用验证。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34192">Time-consistency of cash-subadditive risk measures: The infimal cocycle property</a></strong>（arXiv:2611.34192；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34192v1">PDF</a>；仅依据摘要）——用最小惩罚函数的“下确界循环条件”刻画凸、现金次可加动态风险度量的时间一致性，并证明条件在相应空间假设下等价且可取到；现金可加情形退化为经典循环条件。理论结果也解释了特定 BSDE 风险度量中的动态规划原理；没有经验样本或数值经济效应，应用者需核对连续性与空间条件。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35557">Fourier-Block
+CTMC Pricing of American Futures Options under Jump-Diffusion
+Models</a></strong>（arXiv:2611.35557；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35557v1">PDF</a>；仅依据摘要）——用离散傅里叶变换把价格—方差联合网格上的大型矩阵指数拆成多个较小方块，同时保留方差耦合，用于跳跃扩散下美式期货期权定价。作者证明给定条件下的渐近收敛，并报告数值上与同一离散生成矩阵的直接指数传播吻合、对部分算法有较优成本—误差表现，另用上期所黄金期权校准。贡献是数值计算结构；适用性依赖
+Feller、网格和跳跃绕回等假设，摘要未给误差和运行时间数字，校准也不是可交易收益验证。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35123">Paying for
+Progress: Innovation Diffusion Under
+Regulation</a></strong>（arXiv:2611.35123；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35123v1">PDF</a>；仅依据摘要）——用
+Medicare 的 TAVR
+支付制度研究价格管制下技术采用的激励；作者提出医院采用部分来自吸引患者的竞争收益，并用采用模型评估支付政策。摘要报告提前两年提高费率仅多带来约
+0.9 家医院、成本 9,500
+万美元；配合延后费率、补助与交通券的反事实方案可覆盖 671 家而非 619
+家医院。属于作者结构模型和政策反事实，不等同于随机试验；细节、参数敏感性与外推范围须看全文。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34081">Gaussian Process
+Stochastic Frontiers with Two-Way Fixed
+Effects</a></strong>（arXiv:2611.34081；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34081v1">PDF</a>；仅依据摘要）——建立带高斯过程先验的贝叶斯随机前沿模型，并处理与投入相关的个体、年份双向固定效应；以蒙特卡洛和
+1999–2010
+年西班牙奶牛场面板示例比较。作者报告在前沿函数误设或遗漏时间效应时，相对基准的效率估计更稳健；平均技术效率接近，但规模报酬估计更低且不确定性更大。适合生产率与效率研究；结论是模型依赖的测量差异，不是投入改变效率的因果效应，应用外推受行业和时期限制。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://www.nber.org/papers/w36046">Valuing the
+Cost of Incomplete Global Markets</a></strong>（NBER Working Paper
+w36046；<a target="_blank" rel="noopener" href="https://www.nber.org/system/files/working_papers/w36046/w36046.pdf">PDF</a>；仅依据摘要）——提出以财富—股息比率、跨国消费与汇率数据、资产定价模型估算不完全国际金融市场的福利成本，并讨论金融中介约束应用。属于理论与估值框架，摘要未报告具体样本、数值估计或因果设计；需看全文检验识别和校准。<strong>NBER
+工作论文尚未经过期刊同行评审。</strong></li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.35350">Identifying the
+Discount Factor in Dynamic Discrete Choice with Backward
+Autoregressions</a></strong>（arXiv:2611.35350；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.35350v1">PDF</a>；仅依据摘要）——针对有限期动态离散选择数据，利用选择概率对数赔率差分消去流量收益，并以向后自回归处理未知终值；两状态条件下三期即可闭式识别折现因子。作者证明在规则识别条件下，最小距离估计可与求解模型的极大似然估计达到相同渐近方差，并报告简化初值搜索中位数节省
+63%
+计算时间。价值是降低求解成本；要求已知转移矩阵、稳定收益/转移等条件，仿真结果不能替代真实应用验证。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34192">Time-consistency
+of cash-subadditive risk measures: The infimal cocycle
+property</a></strong>（arXiv:2611.34192；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34192v1">PDF</a>；仅依据摘要）——用最小惩罚函数的“下确界循环条件”刻画凸、现金次可加动态风险度量的时间一致性，并证明条件在相应空间假设下等价且可取到；现金可加情形退化为经典循环条件。理论结果也解释了特定
+BSDE
+风险度量中的动态规划原理；没有经验样本或数值经济效应，应用者需核对连续性与空间条件。</li>
 </ul>
-<h3 id="市场-政策与机构"><a class="markdownIt-Anchor" href="#市场-政策与机构"></a> 市场、政策与机构</h3>
+<h3 id="市场政策与机构">市场、政策与机构</h3>
 <ul>
-<li><strong><a target="_blank" rel="noopener" href="https://www.nber.org/papers/w36056">Chips &amp; Tokens at the Fault Lines: Two Stacks in One Fragmenting World</a></strong>（NBER Working Paper w36056；<a target="_blank" rel="noopener" href="https://www.nber.org/system/files/working_papers/w36056/w36056.pdf">PDF</a>；仅依据摘要）——讨论中美在计算、半导体、稀土与数字金融领域相互依赖如何约束脱钩；作者用 LLM 处理全球企业财报电话会文本，结合政策论述分析美元数字资产和离岸稳定币轨道可能带来的影响。属于机制论证与企业叙事证据，不是因果识别；LLM 文本编码、政策情景和观点判断需全文核对，也没有资产收益或可交易策略结果。<strong>NBER 工作论文尚未经过期刊同行评审。</strong></li>
-<li><strong><a target="_blank" rel="noopener" href="https://www.nber.org/papers/w36041">Does Treating Addiction Rebuild Lives? Evidence from Buprenorphine</a></strong>（NBER Working Paper w36041；<a target="_blank" rel="noopener" href="https://www.nber.org/system/files/working_papers/w36041/w36041.pdf">PDF</a>；仅依据摘要）——结合 14 万余名退伍军人阿片使用障碍患者的二十年医疗记录与信用数据，利用机构采用差异及急诊医生近似随机分配研究丁丙诺啡治疗。作者报告，处方经验医生占比增加 5 个百分点与长期用药率翻倍、两年死亡率下降 3.7 个百分点相关；工具变量估计的信用分数提高 22%。有明确准实验与工具变量主张，但摘要无法核验排除限制、样本流失和估值假设；VHA 患者结果不能直接外推到其他人群。<strong>NBER 工作论文尚未经过期刊同行评审。</strong></li>
-<li><strong>QSBS 与风险投资地域扩散</strong>：重点论文，详见上文第 5 篇；全文无法核读，结论仅依据摘要。</li>
-<li><strong>稳定币使用</strong>：重点论文，详见上文第 4 篇；全文无法核读，结论仅依据摘要。</li>
-<li><strong>商品多重分形预测</strong>：重点论文，详见上文第 6 篇；已核读全文。方向预测、统计证据和交易成本后收益需分别判断，不构成投资建议。</li>
-<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34696">Distance from the Truth: Why Fragmented Merchant Underwriting Misses Risk, and What Source-Attributable Evidence Changes</a></strong>（arXiv:2611.34696；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34696v1">PDF</a>；<a target="_blank" rel="noopener" href="https://chainit.com/white-papers/">作者提及的架构白皮书</a>；仅依据摘要）——讨论商户审核中来源距离、关系关联缺失和过期验证三类风险，并提出按来源、对象、时间、政策和例外组织证据的统一记录及决策凭证。作者明确把控制、示例和 90 天影子试点设计标为提案，不是生产数据结果；价值在于可审计流程设计，效果、误报率和合规收益尚待预注册试点验证。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://www.nber.org/papers/w36056">Chips &amp;
+Tokens at the Fault Lines: Two Stacks in One Fragmenting
+World</a></strong>（NBER Working Paper w36056；<a target="_blank" rel="noopener" href="https://www.nber.org/system/files/working_papers/w36056/w36056.pdf">PDF</a>；仅依据摘要）——讨论中美在计算、半导体、稀土与数字金融领域相互依赖如何约束脱钩；作者用
+LLM
+处理全球企业财报电话会文本，结合政策论述分析美元数字资产和离岸稳定币轨道可能带来的影响。属于机制论证与企业叙事证据，不是因果识别；LLM
+文本编码、政策情景和观点判断需全文核对，也没有资产收益或可交易策略结果。<strong>NBER
+工作论文尚未经过期刊同行评审。</strong></li>
+<li><strong><a target="_blank" rel="noopener" href="https://www.nber.org/papers/w36041">Does Treating
+Addiction Rebuild Lives? Evidence from Buprenorphine</a></strong>（NBER
+Working Paper w36041；<a target="_blank" rel="noopener" href="https://www.nber.org/system/files/working_papers/w36041/w36041.pdf">PDF</a>；仅依据摘要）——结合
+14
+万余名退伍军人阿片使用障碍患者的二十年医疗记录与信用数据，利用机构采用差异及急诊医生近似随机分配研究丁丙诺啡治疗。作者报告，处方经验医生占比增加
+5 个百分点与长期用药率翻倍、两年死亡率下降 3.7
+个百分点相关；工具变量估计的信用分数提高
+22%。有明确准实验与工具变量主张，但摘要无法核验排除限制、样本流失和估值假设；VHA
+患者结果不能直接外推到其他人群。<strong>NBER
+工作论文尚未经过期刊同行评审。</strong></li>
+<li><strong>QSBS 与风险投资地域扩散</strong>：重点论文，详见上文第 5
+篇；全文无法核读，结论仅依据摘要。</li>
+<li><strong>稳定币使用</strong>：重点论文，详见上文第 4
+篇；全文无法核读，结论仅依据摘要。</li>
+<li><strong>商品多重分形预测</strong>：重点论文，详见上文第 6
+篇；已核读全文。方向预测、统计证据和交易成本后收益需分别判断，不构成投资建议。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.34696">Distance from the
+Truth: Why Fragmented Merchant Underwriting Misses Risk, and What
+Source-Attributable Evidence Changes</a></strong>（arXiv:2611.34696；<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2611.34696v1">PDF</a>；<a target="_blank" rel="noopener" href="https://chainit.com/white-papers/">作者提及的架构白皮书</a>；仅依据摘要）——讨论商户审核中来源距离、关系关联缺失和过期验证三类风险，并提出按来源、对象、时间、政策和例外组织证据的统一记录及决策凭证。作者明确把控制、示例和
+90
+天影子试点设计标为提案，不是生产数据结果；价值在于可审计流程设计，效果、误报率和合规收益尚待预注册试点验证。</li>
 </ul>
 
                 

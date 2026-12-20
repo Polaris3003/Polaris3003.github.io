@@ -347,104 +347,263 @@
             
               <div class="markdown-body">
                 
-                <h2 id="今日论文概览"><a class="markdownIt-Anchor" href="#今日论文概览"></a> 今日论文概览</h2>
-<p>今日收录 <strong>18 篇唯一论文</strong>，均来自 arXiv：AI 18 篇，其中 1 篇同时涉及金融；金融 1 篇（与 AI 重合）。重点关注 6 篇，均已打开摘要页和 PDF 并核读全文；其余 12 篇仅依据摘要。以下实验与结果均为作者报告，尚未独立复现。金融重点是金融数值问答系统的准确率与部署成本，不是证券市场预测或交易策略；不构成投资建议。</p>
+                <h2 id="今日论文概览">今日论文概览</h2>
+<p>今日收录 <strong>18 篇唯一论文</strong>，均来自 arXiv：AI 18 篇，其中
+1 篇同时涉及金融；金融 1 篇（与 AI 重合）。重点关注 6
+篇，均已打开摘要页和 PDF 并核读全文；其余 12
+篇仅依据摘要。以下实验与结果均为作者报告，尚未独立复现。金融重点是金融数值问答系统的准确率与部署成本，不是证券市场预测或交易策略；不构成投资建议。</p>
 <span id="more"></span>
-<h2 id="重点关注"><a class="markdownIt-Anchor" href="#重点关注"></a> 重点关注</h2>
-<h3 id="1-dataset-as-policy把灵巧操作示范拼接成新技能"><a class="markdownIt-Anchor" href="#1-dataset-as-policy把灵巧操作示范拼接成新技能"></a> 1. Dataset as Policy：把灵巧操作示范拼接成新技能</h3>
-<p><strong>论文</strong>：Dataset as Policy: Generalizing Dexterity through Agentic Composition（arXiv:2612.14378；AI）</p>
+<h2 id="重点关注">重点关注</h2>
+<h3 id="dataset-as-policy把灵巧操作示范拼接成新技能">1. Dataset as
+Policy：把灵巧操作示范拼接成新技能</h3>
+<p><strong>论文</strong>：Dataset as Policy: Generalizing Dexterity
+through Agentic Composition（arXiv:2612.14378；AI）</p>
 <p><strong>全文状态与链接</strong>：已核读 PDF。 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.14378">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.14378v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.14378">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://jingliangli.com/DaP/">项目页</a></p>
-<p>**问题与方法：**新物体和新任务通常要追加遥操作示范并重新训练。DaP 把公开 SharpaDex 数据集的 300 小时、两只 22 自由度触觉手示范，按手物接触变化切成抓取、操作、释放片段；将状态兼容的片段连成图，由编码智能体按任务寻找路径，再用立体视觉和指尖触觉适配对象，并为片段未覆盖的动作生成程序。验证在真实机器人上完成，没有为测试任务新增遥操作示范或策略训练。</p>
-<p>**基线与作者报告的结果：**作者用同一机器人接口和 Claude Opus 5.5 比较 DaP 与不使用接触片段的 RAX 编码智能体；另将 π0.5 用同一 SharpaDex 数据微调。五个真实机器人测试案例共 50 次试验，DaP 成功 40 次（80%），RAX 成功 9 次（18%），π0.5 为 0 次。DaP 在未见瓶子上开盖、闪烁彩灯下抓放，以及将勺子操作和擦拭动作组合成八阶段任务；最难的窄颈玻璃瓶仅成功 4/10。作者还用 DaP 的 50 次已验证执行作为新演示，微调后的 π0.5 在新任务上成功 9/10。</p>
-<p>**证据边界：**RAX 与 DaP 共用基础模型和接口，只有 DaP 使用接触片段，比较有助于隔离片段的贡献；但实验只覆盖一种机器人平台、同款手和少量任务，每个案例 10 次试验，不能据此推断任意机器人或长尾任务上的成功率。建议读第 2 节片段图与程序执行、第 3 节基线及真实机器人结果，以及第 4 节结论；机器人操作、模仿学习和具身智能研究者最适合优先阅读。</p>
-<h3 id="2-fociagent先核验病灶证据再让程序回答病理请求"><a class="markdownIt-Anchor" href="#2-fociagent先核验病灶证据再让程序回答病理请求"></a> 2. FociAgent：先核验病灶证据，再让程序回答病理请求</h3>
-<p><strong>论文</strong>：FociAgent: A Vision-Language Agent that Answers Whole-Slide Requests with Pixel-Grounded Programs（arXiv:2612.14475；AI）</p>
+<p><strong>问题与方法：</strong>新物体和新任务通常要追加遥操作示范并重新训练。DaP
+把公开 SharpaDex 数据集的 300 小时、两只 22
+自由度触觉手示范，按手物接触变化切成抓取、操作、释放片段；将状态兼容的片段连成图，由编码智能体按任务寻找路径，再用立体视觉和指尖触觉适配对象，并为片段未覆盖的动作生成程序。验证在真实机器人上完成，没有为测试任务新增遥操作示范或策略训练。</p>
+<p><strong>基线与作者报告的结果：</strong>作者用同一机器人接口和 Claude
+Opus 5.5 比较 DaP 与不使用接触片段的 RAX 编码智能体；另将 π0.5 用同一
+SharpaDex 数据微调。五个真实机器人测试案例共 50 次试验，DaP 成功 40
+次（80%），RAX 成功 9 次（18%），π0.5 为 0 次。DaP
+在未见瓶子上开盖、闪烁彩灯下抓放，以及将勺子操作和擦拭动作组合成八阶段任务；最难的窄颈玻璃瓶仅成功
+4/10。作者还用 DaP 的 50 次已验证执行作为新演示，微调后的 π0.5
+在新任务上成功 9/10。</p>
+<p><strong>证据边界：</strong>RAX 与 DaP 共用基础模型和接口，只有 DaP
+使用接触片段，比较有助于隔离片段的贡献；但实验只覆盖一种机器人平台、同款手和少量任务，每个案例
+10 次试验，不能据此推断任意机器人或长尾任务上的成功率。建议读第 2
+节片段图与程序执行、第 3 节基线及真实机器人结果，以及第 4
+节结论；机器人操作、模仿学习和具身智能研究者最适合优先阅读。</p>
+<h3 id="fociagent先核验病灶证据再让程序回答病理请求">2.
+FociAgent：先核验病灶证据，再让程序回答病理请求</h3>
+<p><strong>论文</strong>：FociAgent: A Vision-Language Agent that
+Answers Whole-Slide Requests with Pixel-Grounded
+Programs（arXiv:2612.14475；AI）</p>
 <p><strong>全文状态与链接</strong>：已核读 PDF。 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.14475">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.14475v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.14475">arXiv DOI</a></p>
-<p>**问题与方法：**全切片图像可含数十亿像素，缩略图视觉语言模型难以定位和测量微小区域，分割器又无法灵活响应自然语言请求。FociAgent 将请求转成程序，在候选病灶上调用分割、扫描和视觉核验工具，再执行程序并同时返回答案与像素掩膜。NodeGround 用像素级病灶标注同时评价回答和证据。实验使用 CAMELYON16/17 的留出切片，共 39 张、546 个请求；CAMELYON17 还提供医院与扫描仪差异。</p>
-<p>**基线与作者报告的结果：**比较包含缩略图 VLM、分割器加程序、使用同类视觉工具的代码智能体，以及不同视觉核验器。FociAgent 在七类请求上均为最好或并列最好，相比使用同类工具但不核验的代码智能体，配对准确率优势的 95% 区间为 <strong>+1.1 至 +13.4 个百分点</strong>。规划器和核验器共享 Qwen3-VL-8B；核验器用 78 张训练切片制作的 10,186 个区域提示和 8,000 个切片提示微调，训练耗时 85 分钟、使用两块 GPU。默认检查每个候选时，单 GPU 每张切片约 3 分钟，且分割图已预先计算。</p>
-<p>**局限与阅读建议：**这项结果来自有限的淋巴结测试切片，跨器官迁移虽有实验但不等于临床验证；人工标注训练、开发与测试分开，降低了直接数据泄漏风险，但不能证明预训练模型与公开病理数据完全无重叠。部署成本还包括预计算分割图和逐候选核验。建议读第 3 节工具与核验方法、第 4.1–4.5 节数据切分、基线和消融；适合病理图像、视觉智能体和医疗 AI 评估研究者。</p>
-<h3 id="3-decodingtrust-lab科学智能体的风险要按任务和工具实测"><a class="markdownIt-Anchor" href="#3-decodingtrust-lab科学智能体的风险要按任务和工具实测"></a> 3. DecodingTrust-Lab：科学智能体的风险要按任务和工具实测</h3>
-<p><strong>论文</strong>：DecodingTrust-Lab: A Unified Red-Teaming Platform for Scientific LLM Agents（arXiv:2612.14029；AI）</p>
+<p><strong>问题与方法：</strong>全切片图像可含数十亿像素，缩略图视觉语言模型难以定位和测量微小区域，分割器又无法灵活响应自然语言请求。FociAgent
+将请求转成程序，在候选病灶上调用分割、扫描和视觉核验工具，再执行程序并同时返回答案与像素掩膜。NodeGround
+用像素级病灶标注同时评价回答和证据。实验使用 CAMELYON16/17
+的留出切片，共 39 张、546 个请求；CAMELYON17
+还提供医院与扫描仪差异。</p>
+<p><strong>基线与作者报告的结果：</strong>比较包含缩略图
+VLM、分割器加程序、使用同类视觉工具的代码智能体，以及不同视觉核验器。FociAgent
+在七类请求上均为最好或并列最好，相比使用同类工具但不核验的代码智能体，配对准确率优势的
+95% 区间为 <strong>+1.1 至 +13.4 个百分点</strong>。规划器和核验器共享
+Qwen3-VL-8B；核验器用 78 张训练切片制作的 10,186 个区域提示和 8,000
+个切片提示微调，训练耗时 85 分钟、使用两块 GPU。默认检查每个候选时，单
+GPU 每张切片约 3 分钟，且分割图已预先计算。</p>
+<p><strong>局限与阅读建议：</strong>这项结果来自有限的淋巴结测试切片，跨器官迁移虽有实验但不等于临床验证；人工标注训练、开发与测试分开，降低了直接数据泄漏风险，但不能证明预训练模型与公开病理数据完全无重叠。部署成本还包括预计算分割图和逐候选核验。建议读第
+3 节工具与核验方法、第 4.1–4.5
+节数据切分、基线和消融；适合病理图像、视觉智能体和医疗 AI
+评估研究者。</p>
+<h3 id="decodingtrust-lab科学智能体的风险要按任务和工具实测">3.
+DecodingTrust-Lab：科学智能体的风险要按任务和工具实测</h3>
+<p><strong>论文</strong>：DecodingTrust-Lab: A Unified Red-Teaming
+Platform for Scientific LLM Agents（arXiv:2612.14029；AI）</p>
 <p><strong>全文状态与链接</strong>：已核读 PDF。 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.14029">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.14029v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.14029">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://decodingtrust-lab.github.io/">项目页</a></p>
-<p>**问题与方法：**论文构建 DT-Lab，评估接入科学工具的智能体面对化学、生物、放射和核相关任务时的风险。平台通过 MCP 提供 113 个开源科学工具，以四维风险分类组织 221 条现实政策条目，并设置 612 个经专家审阅的低具体度任务及 423 个由真实数据库查询构造的高具体度变体。自适应红队智能体会根据先前尝试调整攻击，再测试四个前沿模型的单轮和多轮行为。</p>
-<p>**作者报告的结果与边界：**作者报告不同模型攻击成功率为 <strong>16.2%–60.1%</strong>，研究诚信类攻击成功率最高可达直接伤害类的 3.2 倍；释放了 8,280 条评分轨迹和 87 个红队技能。论文还比较安全提示和工具权限变化，但不同风险维度的严重性与题量不均衡，不能只用总攻击成功率给系统排位。作者明确指出，高具体度变体和清单没有逐条经过专家审阅；所接工具也不如商业部署工具丰富或强大。建议阅读第 2 节风险分类与任务构造、第 4 节攻击结果及第 8 节局限；适合科学智能体安全、模型治理和红队评测研究者。</p>
-<h3 id="4-psyphys-bench视觉语言模型读不出视频里的脉搏线索"><a class="markdownIt-Anchor" href="#4-psyphys-bench视觉语言模型读不出视频里的脉搏线索"></a> 4. PsyPhys-Bench：视觉语言模型读不出视频里的脉搏线索</h3>
-<p><strong>论文</strong>：PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?（arXiv:2612.13820；AI）</p>
+<p><strong>问题与方法：</strong>论文构建
+DT-Lab，评估接入科学工具的智能体面对化学、生物、放射和核相关任务时的风险。平台通过
+MCP 提供 113 个开源科学工具，以四维风险分类组织 221
+条现实政策条目，并设置 612 个经专家审阅的低具体度任务及 423
+个由真实数据库查询构造的高具体度变体。自适应红队智能体会根据先前尝试调整攻击，再测试四个前沿模型的单轮和多轮行为。</p>
+<p><strong>作者报告的结果与边界：</strong>作者报告不同模型攻击成功率为
+<strong>16.2%–60.1%</strong>，研究诚信类攻击成功率最高可达直接伤害类的
+3.2 倍；释放了 8,280 条评分轨迹和 87
+个红队技能。论文还比较安全提示和工具权限变化，但不同风险维度的严重性与题量不均衡，不能只用总攻击成功率给系统排位。作者明确指出，高具体度变体和清单没有逐条经过专家审阅；所接工具也不如商业部署工具丰富或强大。建议阅读第
+2 节风险分类与任务构造、第 4 节攻击结果及第 8
+节局限；适合科学智能体安全、模型治理和红队评测研究者。</p>
+<h3 id="psyphys-bench视觉语言模型读不出视频里的脉搏线索">4.
+PsyPhys-Bench：视觉语言模型读不出视频里的脉搏线索</h3>
+<p><strong>论文</strong>：PsyPhys-Bench: Can Vision-Language Models
+Perceive Psychological and Physiological States from
+Faces?（arXiv:2612.13820；AI）</p>
 <p><strong>全文状态与链接</strong>：已核读 PDF。 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.13820">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.13820v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.13820">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://facephys.github.io/PsyPhys-Bench">项目页</a></p>
-<p>**问题与方法：**基准汇总 21 个公开数据集的 10,110 个测试项，用接触式传感器提供生理信号标签，评估 31 个 VLM 对表情、眼睛、视线、心率、呼吸、血氧等信号及相关状态的感知。作者进一步以遮挡、帧序列和输入信号探针定位误差，提出 PsyPhys-VLM：在 2B 视觉语言模型旁增加肤色区域均值和帧间比较。</p>
-<p>**基线与作者报告的结果：**31 个模型能较好识别情绪与眼睛状态，视线表现有限；生理读数与接触传感器的相关系数不超过 <strong>0.17</strong>，增大模型或启用思考模式也未明显改变。自有方法在留出数据集上心率平均绝对误差为 <strong>4.9 bpm</strong>，近期运动识别平衡准确率为 <strong>60.9%</strong>，对照 VLM 最高为 <strong>52.7%</strong>。作者报告失败主要发生在视觉编码阶段：微小肤色变化被压制，送入语言模型前也缺少帧间比较。</p>
-<p>**局限与阅读建议：**血氧是作者确认的可观测性边界：测试方法都未能跟随血氧仪；较深肤色受试者的心率误差也更高，论文报告部分数据集上的差距为 4.2–5.8 bpm。该任务是公开视频数据集评测，不代表医疗诊断能力。建议读第 3 节基准与切分、第 4–5 节模型结果和误差来源、第 H 节限制与伦理；适合视频理解、生理信号感知和医疗 AI 评测研究者。</p>
-<h3 id="5-多调用的价值金融数值问答里省下的-api-费可能抵不过错答返工"><a class="markdownIt-Anchor" href="#5-多调用的价值金融数值问答里省下的-api-费可能抵不过错答返工"></a> 5. 多调用的价值：金融数值问答里，省下的 API 费可能抵不过错答返工</h3>
-<p><strong>论文</strong>：What Do Extra LLM Calls Buy? A Break-Even Analysis of Voting, Discussion, and Cascades in Financial Numerical QA（arXiv:2612.13402；AI / 金融双主题）</p>
+<p><strong>问题与方法：</strong>基准汇总 21 个公开数据集的 10,110
+个测试项，用接触式传感器提供生理信号标签，评估 31 个 VLM
+对表情、眼睛、视线、心率、呼吸、血氧等信号及相关状态的感知。作者进一步以遮挡、帧序列和输入信号探针定位误差，提出
+PsyPhys-VLM：在 2B 视觉语言模型旁增加肤色区域均值和帧间比较。</p>
+<p><strong>基线与作者报告的结果：</strong>31
+个模型能较好识别情绪与眼睛状态，视线表现有限；生理读数与接触传感器的相关系数不超过
+<strong>0.17</strong>，增大模型或启用思考模式也未明显改变。自有方法在留出数据集上心率平均绝对误差为
+<strong>4.9 bpm</strong>，近期运动识别平衡准确率为
+<strong>60.9%</strong>，对照 VLM 最高为
+<strong>52.7%</strong>。作者报告失败主要发生在视觉编码阶段：微小肤色变化被压制，送入语言模型前也缺少帧间比较。</p>
+<p><strong>局限与阅读建议：</strong>血氧是作者确认的可观测性边界：测试方法都未能跟随血氧仪；较深肤色受试者的心率误差也更高，论文报告部分数据集上的差距为
+4.2–5.8 bpm。该任务是公开视频数据集评测，不代表医疗诊断能力。建议读第 3
+节基准与切分、第 4–5 节模型结果和误差来源、第 H
+节限制与伦理；适合视频理解、生理信号感知和医疗 AI 评测研究者。</p>
+<h3 id="多调用的价值金融数值问答里省下的-api-费可能抵不过错答返工">5.
+多调用的价值：金融数值问答里，省下的 API 费可能抵不过错答返工</h3>
+<p><strong>论文</strong>：What Do Extra LLM Calls Buy? A Break-Even
+Analysis of Voting, Discussion, and Cascades in Financial Numerical
+QA（arXiv:2612.13402；AI / 金融双主题）</p>
 <p><strong>全文状态与链接</strong>：已核读 PDF。 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.13402">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.13402v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.13402">arXiv DOI</a></p>
-<p>**问题与方法：**论文把 API 调用成本与错答返工成本放进同一美元口径，比较单次回答、三样本投票、两轮多智能体讨论和低成本优先级联。五个模型在 FinQA 的 1,047 道测试题及 TAT-QA 的 695 道完整题上运行；级联规则先在 FinQA 开发集冻结。作者按每个错误的返工成本做敏感性分析，因此结论取决于这个成本设定。</p>
-<p>**基线与作者报告的结果：**额外调用主要帮助打破平票；讨论最多只纠正 <strong>1.6%</strong> 的错误多数答案，而多个样本答错时，<strong>63.5%–100%</strong> 会给出相同错误答案。FinQA 上三个预先设定、成本上限为基线 30% 的级联，都未通过 3 个百分点容忍界限的非劣检验；在基础返工成本 <strong>每错答 0.56 美元</strong> 时，省下的 API 费约只有准确率每提高 1 个百分点价值的五分之一。GLM 投票与讨论的盈亏平衡准确率增益为 0.14–0.65 个百分点，小于作者估计的 2.1–2.8 个百分点最小可检测效应。</p>
-<p>**金融证据边界：**这是固定数据集上的应用成本实验，不是金融市场的相关性或因果识别研究，不含样本外资产收益、实盘交易或经济显著性检验；“每个错误的返工成本”来自小样本估算。TAT-QA 没有单独收集开发集，直接沿用冻结的 FinQA 级联规则；论文注明部分 API 高峰时价格是非高峰列表价的两倍。建议读第 2–4 节实验规则、第 6 节美元成本与检验、第 8 节限制；适合部署金融文档问答、评估多智能体调用预算的工程和研究人员。</p>
-<h3 id="6-maribench智能体看对-ais-数据仍会把正常船舶升级成告警"><a class="markdownIt-Anchor" href="#6-maribench智能体看对-ais-数据仍会把正常船舶升级成告警"></a> 6. MariBench：智能体看对 AIS 数据，仍会把正常船舶升级成告警</h3>
-<p><strong>论文</strong>：MariBench: Benchmarking LLM Agents for Maritime Operational Judgment over Raw AIS Data（arXiv:2612.12986；AI）</p>
+<p><strong>问题与方法：</strong>论文把 API
+调用成本与错答返工成本放进同一美元口径，比较单次回答、三样本投票、两轮多智能体讨论和低成本优先级联。五个模型在
+FinQA 的 1,047 道测试题及 TAT-QA 的 695 道完整题上运行；级联规则先在
+FinQA
+开发集冻结。作者按每个错误的返工成本做敏感性分析，因此结论取决于这个成本设定。</p>
+<p><strong>基线与作者报告的结果：</strong>额外调用主要帮助打破平票；讨论最多只纠正
+<strong>1.6%</strong>
+的错误多数答案，而多个样本答错时，<strong>63.5%–100%</strong>
+会给出相同错误答案。FinQA 上三个预先设定、成本上限为基线 30%
+的级联，都未通过 3 个百分点容忍界限的非劣检验；在基础返工成本
+<strong>每错答 0.56 美元</strong> 时，省下的 API 费约只有准确率每提高 1
+个百分点价值的五分之一。GLM 投票与讨论的盈亏平衡准确率增益为 0.14–0.65
+个百分点，小于作者估计的 2.1–2.8 个百分点最小可检测效应。</p>
+<p><strong>金融证据边界：</strong>这是固定数据集上的应用成本实验，不是金融市场的相关性或因果识别研究，不含样本外资产收益、实盘交易或经济显著性检验；“每个错误的返工成本”来自小样本估算。TAT-QA
+没有单独收集开发集，直接沿用冻结的 FinQA 级联规则；论文注明部分 API
+高峰时价格是非高峰列表价的两倍。建议读第 2–4 节实验规则、第 6
+节美元成本与检验、第 8
+节限制；适合部署金融文档问答、评估多智能体调用预算的工程和研究人员。</p>
+<h3 id="maribench智能体看对-ais-数据仍会把正常船舶升级成告警">6.
+MariBench：智能体看对 AIS 数据，仍会把正常船舶升级成告警</h3>
+<p><strong>论文</strong>：MariBench: Benchmarking LLM Agents for
+Maritime Operational Judgment over Raw AIS
+Data（arXiv:2612.12986；AI）</p>
 <p><strong>全文状态与链接</strong>：已核读 PDF。 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.12986">摘要页</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.12986v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.12986">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://github.com/luhe-research/MariBench">代码</a></p>
-<p>**问题与方法：**AIS 船舶位置流中的无害报告间隔，可能被误判为异常。MariBench 用一年真实集装箱船流量构造 380 个跨数小时至数天的案例，把原始记录放在可调用工具后，分开评价感知、判断和行动，而不是只看最终任务是否完成。论文测试来自九家供应方的 17 个模型，并用两名海事专家对分层抽取的 52 个案例作人工参照。</p>
-<p>**作者报告的结果：**多数模型的证据提取准确率为 <strong>79%–100%</strong>，但判断准确率只有 <strong>45%–62%</strong>。在 16 个实际调用工具的模型中，正常控制案例被误报的比例中位数为 <strong>87%</strong>；两名专家在相同案例上的正确率为 88% 和 87%，高于 16 个模型的平均 38%。这显示主要问题可能是对无害证据过度升级，而非没能读到证据。</p>
-<p>**局限与阅读建议：**作者明确指出当前结论来自单一 AIS 数据流和一年集装箱船数据，尚待在其他业务领域复核；专家对照样本只有 52 例，且不能把工具使用熟练度直接外推成实际监控中的处置质量。建议读第 3 节案例与评分设计、第 4 节模型和人工对照，以及第 5 节讨论；适合智能体评估、运营告警与人机协作研究者。论文注明已被 AAAI-27 接收。</p>
-<h2 id="ai-论文"><a class="markdownIt-Anchor" href="#ai-论文"></a> AI 论文</h2>
-<p>以下按主题列出 18 篇 AI 论文。重点论文保留摘要式入口，详细方法和证据边界见上文；其余 12 篇仅依据 arXiv 摘要，不补写未核实的全文细节。</p>
-<h3 id="seechem检查视觉语言模型能否理解三维化学空间关系"><a class="markdownIt-Anchor" href="#seechem检查视觉语言模型能否理解三维化学空间关系"></a> SeeChem：检查视觉语言模型能否理解三维化学空间关系</h3>
-<p>**论文报告：**SeeChem 将三维分子推理拆成空间关系识别、化学规则应用和综合推理三阶段，覆盖立体化学、构象及反应几何；评测 13 个 VLM。作者报告开源模型最高总体准确率为 25.60%，主要失败先出现在空间关系识别。价值在于能定位错误发生在哪一层；摘要没有给样本规模、训练数据污染检查和不同模型算力比较。<strong>仅依据摘要。</strong></p>
+<p><strong>问题与方法：</strong>AIS
+船舶位置流中的无害报告间隔，可能被误判为异常。MariBench
+用一年真实集装箱船流量构造 380
+个跨数小时至数天的案例，把原始记录放在可调用工具后，分开评价感知、判断和行动，而不是只看最终任务是否完成。论文测试来自九家供应方的
+17 个模型，并用两名海事专家对分层抽取的 52 个案例作人工参照。</p>
+<p><strong>作者报告的结果：</strong>多数模型的证据提取准确率为
+<strong>79%–100%</strong>，但判断准确率只有 <strong>45%–62%</strong>。在
+16 个实际调用工具的模型中，正常控制案例被误报的比例中位数为
+<strong>87%</strong>；两名专家在相同案例上的正确率为 88% 和 87%，高于 16
+个模型的平均
+38%。这显示主要问题可能是对无害证据过度升级，而非没能读到证据。</p>
+<p><strong>局限与阅读建议：</strong>作者明确指出当前结论来自单一 AIS
+数据流和一年集装箱船数据，尚待在其他业务领域复核；专家对照样本只有 52
+例，且不能把工具使用熟练度直接外推成实际监控中的处置质量。建议读第 3
+节案例与评分设计、第 4 节模型和人工对照，以及第 5
+节讨论；适合智能体评估、运营告警与人机协作研究者。论文注明已被 AAAI-27
+接收。</p>
+<h2 id="ai-论文">AI 论文</h2>
+<p>以下按主题列出 18 篇 AI
+论文。重点论文保留摘要式入口，详细方法和证据边界见上文；其余 12 篇仅依据
+arXiv 摘要，不补写未核实的全文细节。</p>
+<h3 id="seechem检查视觉语言模型能否理解三维化学空间关系">SeeChem：检查视觉语言模型能否理解三维化学空间关系</h3>
+<p><strong>论文报告：</strong>SeeChem
+将三维分子推理拆成空间关系识别、化学规则应用和综合推理三阶段，覆盖立体化学、构象及反应几何；评测
+13 个 VLM。作者报告开源模型最高总体准确率为
+25.60%，主要失败先出现在空间关系识别。价值在于能定位错误发生在哪一层；摘要没有给样本规模、训练数据污染检查和不同模型算力比较。<strong>仅依据摘要。</strong></p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.14655">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.14655v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.14655">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://seechem.github.io/">项目页</a></p>
-<h3 id="fociagent像素级证据核验后生成病理回答"><a class="markdownIt-Anchor" href="#fociagent像素级证据核验后生成病理回答"></a> FociAgent：像素级证据核验后生成病理回答</h3>
-<p>FociAgent 用视觉工具查找、分割和核验候选病灶，再执行自然语言生成的程序，NodeGround 同时检查回答与掩膜。作者报告其在 39 张 CAMELYON16/17 测试切片的七类请求上均为最好或并列最好。完整比较和运行成本见上文重点关注第 2 篇。已核读 PDF。</p>
+<h3 id="fociagent像素级证据核验后生成病理回答">FociAgent：像素级证据核验后生成病理回答</h3>
+<p>FociAgent
+用视觉工具查找、分割和核验候选病灶，再执行自然语言生成的程序，NodeGround
+同时检查回答与掩膜。作者报告其在 39 张 CAMELYON16/17
+测试切片的七类请求上均为最好或并列最好。完整比较和运行成本见上文重点关注第
+2 篇。已核读 PDF。</p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.14475">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.14475v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.14475">arXiv DOI</a></p>
-<h3 id="dataset-as-policy把触觉动作片段复用到未见任务"><a class="markdownIt-Anchor" href="#dataset-as-policy把触觉动作片段复用到未见任务"></a> Dataset as Policy：把触觉动作片段复用到未见任务</h3>
-<p>DaP 将触觉手示范切成可组合的抓取、操作和释放片段，智能体在片段图中规划并补写缺失动作。作者报告五个真实机器人案例 40/50 次成功，对照 RAX 为 9/50，微调 VLA 为 0/50。实验设计及较小任务范围见上文重点关注第 1 篇。已核读 PDF。</p>
+<h3 id="dataset-as-policy把触觉动作片段复用到未见任务">Dataset as
+Policy：把触觉动作片段复用到未见任务</h3>
+<p>DaP
+将触觉手示范切成可组合的抓取、操作和释放片段，智能体在片段图中规划并补写缺失动作。作者报告五个真实机器人案例
+40/50 次成功，对照 RAX 为 9/50，微调 VLA 为
+0/50。实验设计及较小任务范围见上文重点关注第 1 篇。已核读 PDF。</p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.14378">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.14378v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.14378">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://jingliangli.com/DaP/">项目页</a></p>
-<h3 id="decodingtrust-lab面向科学工具智能体的自适应红队平台"><a class="markdownIt-Anchor" href="#decodingtrust-lab面向科学工具智能体的自适应红队平台"></a> DecodingTrust-Lab：面向科学工具智能体的自适应红队平台</h3>
-<p>DT-Lab 以 113 个科学工具、四维风险分类及自适应攻击评估四个模型；作者报告攻击成功率为 16.2%–60.1%，并发布评分轨迹与红队技能。风险维度不均衡、部分变体未逐条经专家审阅，详见上文重点关注第 3 篇。已核读 PDF。</p>
+<h3 id="decodingtrust-lab面向科学工具智能体的自适应红队平台">DecodingTrust-Lab：面向科学工具智能体的自适应红队平台</h3>
+<p>DT-Lab 以 113
+个科学工具、四维风险分类及自适应攻击评估四个模型；作者报告攻击成功率为
+16.2%–60.1%，并发布评分轨迹与红队技能。风险维度不均衡、部分变体未逐条经专家审阅，详见上文重点关注第
+3 篇。已核读 PDF。</p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.14029">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.14029v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.14029">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://decodingtrust-lab.github.io/">项目页</a></p>
-<h3 id="beyond-mask-confidence让独立审查器检查分割结果是否符合文本"><a class="markdownIt-Anchor" href="#beyond-mask-confidence让独立审查器检查分割结果是否符合文本"></a> Beyond Mask Confidence：让独立审查器检查分割结果是否符合文本</h3>
-<p>作者训练 7B 多模态审查器，只根据图像、指代表达和候选掩膜估计 IoU，并在不同分割器和数据集上测试迁移。论文摘要报告，该审查器用于下游手物接触任务后，成功率从 39.8% 升至 47.4%。摘要未给评测规模、完整对照数值和部署算力；泛化表现仍需全文核实。<strong>仅依据摘要。</strong></p>
+<h3 id="beyond-mask-confidence让独立审查器检查分割结果是否符合文本">Beyond
+Mask Confidence：让独立审查器检查分割结果是否符合文本</h3>
+<p>作者训练 7B 多模态审查器，只根据图像、指代表达和候选掩膜估计
+IoU，并在不同分割器和数据集上测试迁移。论文摘要报告，该审查器用于下游手物接触任务后，成功率从
+39.8% 升至
+47.4%。摘要未给评测规模、完整对照数值和部署算力；泛化表现仍需全文核实。<strong>仅依据摘要。</strong></p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.13964">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.13964v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.13964">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://github.com/ParsaKhani/beyond-mask-confidence">代码</a></p>
-<h3 id="psyphys-bench把表情理解与生理信号感知分开测试"><a class="markdownIt-Anchor" href="#psyphys-bench把表情理解与生理信号感知分开测试"></a> PsyPhys-Bench：把表情理解与生理信号感知分开测试</h3>
-<p>该基准覆盖 21 个数据集和 31 个 VLM，作者报告通用模型识别表情较好，但心率、呼吸等读数与传感器相关性很低；加入皮肤均值与帧间比较后有改善。肤色差异和血氧识别的观测边界见上文重点关注第 4 篇。已核读 PDF。</p>
+<h3 id="psyphys-bench把表情理解与生理信号感知分开测试">PsyPhys-Bench：把表情理解与生理信号感知分开测试</h3>
+<p>该基准覆盖 21 个数据集和 31 个
+VLM，作者报告通用模型识别表情较好，但心率、呼吸等读数与传感器相关性很低；加入皮肤均值与帧间比较后有改善。肤色差异和血氧识别的观测边界见上文重点关注第
+4 篇。已核读 PDF。</p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.13820">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.13820v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.13820">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://facephys.github.io/PsyPhys-Bench">项目页</a></p>
-<h3 id="eventpilot用事件相机补充驾驶中的快速运动线索"><a class="markdownIt-Anchor" href="#eventpilot用事件相机补充驾驶中的快速运动线索"></a> EventPilot：用事件相机补充驾驶中的快速运动线索</h3>
-<p>EventPilot 构建 8 个真实和模拟驾驶数据源、176 万问答、21 类运动与规划问题，并把事件流注入预训练 VLM。作者报告相较同构 RGB 模型，事件相机在画质退化、真实恶劣场景和微弱目标上带来提升，并降低开环规划误差。摘要未列绝对分数、数据污染审计或算力成本，且模拟与真实场景的贡献未拆出精确幅度。<strong>仅依据摘要。</strong></p>
+<h3 id="eventpilot用事件相机补充驾驶中的快速运动线索">EventPilot：用事件相机补充驾驶中的快速运动线索</h3>
+<p>EventPilot 构建 8 个真实和模拟驾驶数据源、176 万问答、21
+类运动与规划问题，并把事件流注入预训练 VLM。作者报告相较同构 RGB
+模型，事件相机在画质退化、真实恶劣场景和微弱目标上带来提升，并降低开环规划误差。摘要未列绝对分数、数据污染审计或算力成本，且模拟与真实场景的贡献未拆出精确幅度。<strong>仅依据摘要。</strong></p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.13599">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.13599v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.13599">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://eventpilot-drive.github.io/">项目页</a> · <a target="_blank" rel="noopener" href="https://github.com/DylanOrange/EventPilot">代码</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/datasets/dylanorange/EventPilot">数据</a></p>
-<h3 id="noesis企业检索系统在多域问答上的作者报告结果"><a class="markdownIt-Anchor" href="#noesis企业检索系统在多域问答上的作者报告结果"></a> Noesis：企业检索系统在多域问答上的作者报告结果</h3>
-<p>作者在对话、跨域知识、金融文档数值推理和单轮任务上评估一个确定性优先的 RAG 系统，摘要报告 4B 本地模型通过 125/125 道企业认证题，另在留出语料取得 83.3% 正确或部分正确。论文没有说明该系统的实现细节，测量来自单一部署；摘要指标属于作者评估，未独立复现。<strong>仅依据摘要。</strong></p>
-<p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.13449">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.13449v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.13449">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2608.15919">摄取层配套论文 DOI</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2609.07663">查询层配套论文 DOI</a></p>
-<h3 id="prototypebench评测机器人时同时检查动作过程和物理复现"><a class="markdownIt-Anchor" href="#prototypebench评测机器人时同时检查动作过程和物理复现"></a> PrototypeBench：评测机器人时同时检查动作过程和物理复现</h3>
-<p>平台用模块化夹具、自动换场景和基于规则的视频过程评估测试 VLA；作者报告场景切换连续 180 次可靠率 100%，五种策略 135 次真实机器人试验的归一化得分为 19.91%–64.44%。675 次 MuJoCo 模拟与实机成绩相关系数为 0.81，但细粒度排名仍会反转；这支持仿真不能代替实机。<strong>仅依据摘要</strong>，视频自动评判完整误差和跨实验室复现仍需阅读全文确认。</p>
+<h3 id="noesis企业检索系统在多域问答上的作者报告结果">Noesis：企业检索系统在多域问答上的作者报告结果</h3>
+<p>作者在对话、跨域知识、金融文档数值推理和单轮任务上评估一个确定性优先的
+RAG 系统，摘要报告 4B 本地模型通过 125/125
+道企业认证题，另在留出语料取得 83.3%
+正确或部分正确。论文没有说明该系统的实现细节，测量来自单一部署；摘要指标属于作者评估，未独立复现。<strong>仅依据摘要。</strong></p>
+<p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.13449">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.13449v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.13449">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2608.15919">摄取层配套论文 DOI</a>
+· <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2609.07663">查询层配套论文
+DOI</a></p>
+<h3 id="prototypebench评测机器人时同时检查动作过程和物理复现">PrototypeBench：评测机器人时同时检查动作过程和物理复现</h3>
+<p>平台用模块化夹具、自动换场景和基于规则的视频过程评估测试
+VLA；作者报告场景切换连续 180 次可靠率 100%，五种策略 135
+次真实机器人试验的归一化得分为 19.91%–64.44%。675 次 MuJoCo
+模拟与实机成绩相关系数为
+0.81，但细粒度排名仍会反转；这支持仿真不能代替实机。<strong>仅依据摘要</strong>，视频自动评判完整误差和跨实验室复现仍需阅读全文确认。</p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.13404">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.13404v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.13404">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://pbench-team.github.io/PrototypeBench/">项目页</a></p>
-<h3 id="金融数值问答中的多次调用准确率收益与调用成本共同核算"><a class="markdownIt-Anchor" href="#金融数值问答中的多次调用准确率收益与调用成本共同核算"></a> 金融数值问答中的多次调用：准确率收益与调用成本共同核算</h3>
-<p>该研究在 FinQA、TAT-QA 上比较单次回答、投票、讨论和级联，并把错答返工成本计入。作者报告共享错误会穿过投票与一致性门控，部分低成本级联未通过预设非劣标准。详细基线、成本假设和金融证据边界见上文重点关注第 5 篇。该论文同时计入 AI 与金融。</p>
+<h3 id="金融数值问答中的多次调用准确率收益与调用成本共同核算">金融数值问答中的多次调用：准确率收益与调用成本共同核算</h3>
+<p>该研究在 FinQA、TAT-QA
+上比较单次回答、投票、讨论和级联，并把错答返工成本计入。作者报告共享错误会穿过投票与一致性门控，部分低成本级联未通过预设非劣标准。详细基线、成本假设和金融证据边界见上文重点关注第
+5 篇。该论文同时计入 AI 与金融。</p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.13402">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.13402v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.13402">arXiv DOI</a></p>
-<h3 id="homework-in-the-wild照片输入会放大视觉感知错误"><a class="markdownIt-Anchor" href="#homework-in-the-wild照片输入会放大视觉感知错误"></a> Homework in the Wild：照片输入会放大视觉感知错误</h3>
-<p>HIW-100 把学生拍摄的作业照片与数字原图配对，测试 15 个多模态模型。作者报告照片相对干净图像平均下降 33.9 个百分点，延长推理不能弥补；用模型已核验的清晰图答案配合合成退化图训练，可提高照片准确率 7–9 个百分点，但干净图准确率下降 2–3 点。数据量和任务来自 100 组题目，摘要未提供预训练污染审计及成本。<strong>仅依据摘要。</strong></p>
+<h3 id="homework-in-the-wild照片输入会放大视觉感知错误">Homework in the
+Wild：照片输入会放大视觉感知错误</h3>
+<p>HIW-100 把学生拍摄的作业照片与数字原图配对，测试 15
+个多模态模型。作者报告照片相对干净图像平均下降 33.9
+个百分点，延长推理不能弥补；用模型已核验的清晰图答案配合合成退化图训练，可提高照片准确率
+7–9 个百分点，但干净图准确率下降 2–3 点。数据量和任务来自 100
+组题目，摘要未提供预训练污染审计及成本。<strong>仅依据摘要。</strong></p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.13392">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.13392v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.13392">arXiv DOI</a></p>
-<h3 id="msaf-next多尺度特征融合用于面部表情识别"><a class="markdownIt-Anchor" href="#msaf-next多尺度特征融合用于面部表情识别"></a> MSAF-NeXt：多尺度特征融合用于面部表情识别</h3>
-<p>作者将空间对齐、层级特征融合和轻量注意力组合进 ConvNeXt，并在 FER2013 与自闭症相关的 FERAC 数据上测试。摘要称迁移学习后表现持续提升，但未报告绝对分数、各协议基线或误差区间；数据集小、噪声和类别不均衡可能影响结果，应用于辅助医疗前需要更严格验证。<strong>仅依据摘要。</strong></p>
+<h3 id="msaf-next多尺度特征融合用于面部表情识别">MSAF-NeXt：多尺度特征融合用于面部表情识别</h3>
+<p>作者将空间对齐、层级特征融合和轻量注意力组合进 ConvNeXt，并在 FER2013
+与自闭症相关的 FERAC
+数据上测试。摘要称迁移学习后表现持续提升，但未报告绝对分数、各协议基线或误差区间；数据集小、噪声和类别不均衡可能影响结果，应用于辅助医疗前需要更严格验证。<strong>仅依据摘要。</strong></p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.13268">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.13268v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.13268">arXiv DOI</a></p>
-<h3 id="opticslab检验智能体能否在有限预算下完成实验操作"><a class="markdownIt-Anchor" href="#opticslab检验智能体能否在有限预算下完成实验操作"></a> OpticsLab：检验智能体能否在有限预算下完成实验操作</h3>
-<p>OpticsLab 用含制造误差、支架偏移、噪声和热漂移等因素的四层光学模拟器构造 20 类任务，并用隐含物理状态自动评分；作者还用一组真实实验校准后预测留出测量。18 个模型中表现最好的 Claude Opus 5.5 也只通过约一半严格校准任务，最难的复杂搭建任务为零。专家流程成功率为 92%–100%，但模拟真实度的验证范围有限，不能视作真实实验室全面替代。<strong>仅依据摘要。</strong></p>
+<h3 id="opticslab检验智能体能否在有限预算下完成实验操作">OpticsLab：检验智能体能否在有限预算下完成实验操作</h3>
+<p>OpticsLab
+用含制造误差、支架偏移、噪声和热漂移等因素的四层光学模拟器构造 20
+类任务，并用隐含物理状态自动评分；作者还用一组真实实验校准后预测留出测量。18
+个模型中表现最好的 Claude Opus 5.5
+也只通过约一半严格校准任务，最难的复杂搭建任务为零。专家流程成功率为
+92%–100%，但模拟真实度的验证范围有限，不能视作真实实验室全面替代。<strong>仅依据摘要。</strong></p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.13082">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.13082v2">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.13082">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://github.com/qhjqhj00/OpticsLab">代码与数据</a> · <a target="_blank" rel="noopener" href="https://runlab.live">主页</a></p>
-<h3 id="agentic-search按部署数据搜索检测器配置"><a class="markdownIt-Anchor" href="#agentic-search按部署数据搜索检测器配置"></a> Agentic Search：按部署数据搜索检测器配置</h3>
-<p>作者让智能体根据带标签的部署样本定位错误、提出配置修改，并只在留出数据配对 bootstrap 支持时接受修改。摘要报告三个 promptable detector 在七数据集上的 micro Fβ 提升 0.05–0.41，稀疏标注的二十数据集 few-shot 设置也有增益。提升依赖可用的部署标签与搜索预算；摘要未报告完整计算开销和不同搜索预算的公平比较。<strong>仅依据摘要。</strong></p>
+<h3 id="agentic-search按部署数据搜索检测器配置">Agentic
+Search：按部署数据搜索检测器配置</h3>
+<p>作者让智能体根据带标签的部署样本定位错误、提出配置修改，并只在留出数据配对
+bootstrap 支持时接受修改。摘要报告三个 promptable detector
+在七数据集上的 micro Fβ 提升 0.05–0.41，稀疏标注的二十数据集 few-shot
+设置也有增益。提升依赖可用的部署标签与搜索预算；摘要未报告完整计算开销和不同搜索预算的公平比较。<strong>仅依据摘要。</strong></p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.13066">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.13066v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.13066">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://github.com/gokyeongryeol/agentic-configuration-search">代码</a></p>
-<h3 id="hs-cvr让空间推理模型主动寻找能区分假设的视角"><a class="markdownIt-Anchor" href="#hs-cvr让空间推理模型主动寻找能区分假设的视角"></a> HS-CVR：让空间推理模型主动寻找能区分假设的视角</h3>
-<p>方法结合假设引导相机搜索与反事实视图精炼，并提出 RefS-Bench 测试真实视角变化下的组合空间推理。作者称在 SAT-Real 和 RefS-Bench 上优于既有方法，同时生成的视图较少、延迟仍具竞争力。摘要未给出具体分数、视图数量和算力；代码和基准当时仍称将公开，暂不能核验复现条件。<strong>仅依据摘要。</strong></p>
+<h3 id="hs-cvr让空间推理模型主动寻找能区分假设的视角">HS-CVR：让空间推理模型主动寻找能区分假设的视角</h3>
+<p>方法结合假设引导相机搜索与反事实视图精炼，并提出 RefS-Bench
+测试真实视角变化下的组合空间推理。作者称在 SAT-Real 和 RefS-Bench
+上优于既有方法，同时生成的视图较少、延迟仍具竞争力。摘要未给出具体分数、视图数量和算力；代码和基准当时仍称将公开，暂不能核验复现条件。<strong>仅依据摘要。</strong></p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.13006">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.13006v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.13006">arXiv DOI</a></p>
-<h3 id="maribench工具调用成功并不等于运营判断正确"><a class="markdownIt-Anchor" href="#maribench工具调用成功并不等于运营判断正确"></a> MariBench：工具调用成功并不等于运营判断正确</h3>
-<p>该基准用原始 AIS 记录评估 17 个模型，分别评分数据定位、异常判断和后续行动。作者报告工具使用模型对正常控制案例的过度告警中位数为 87%。数据只来自一年集装箱船 AIS，外推限制见上文重点关注第 6 篇。已核读 PDF。</p>
+<h3 id="maribench工具调用成功并不等于运营判断正确">MariBench：工具调用成功并不等于运营判断正确</h3>
+<p>该基准用原始 AIS 记录评估 17
+个模型，分别评分数据定位、异常判断和后续行动。作者报告工具使用模型对正常控制案例的过度告警中位数为
+87%。数据只来自一年集装箱船 AIS，外推限制见上文重点关注第 6 篇。已核读
+PDF。</p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.12986">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.12986v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.12986">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://github.com/luhe-research/MariBench">代码</a></p>
-<h3 id="tdsl联合利用-clip-全局语义和局部防伪线索"><a class="markdownIt-Anchor" href="#tdsl联合利用-clip-全局语义和局部防伪线索"></a> TDSL：联合利用 CLIP 全局语义和局部防伪线索</h3>
-<p>TDSL 用文本对齐 class token，再通过 patch 注意力捕捉细粒度伪造痕迹；作者在四个基准数据集和多种协议下报告跨域泛化提升。摘要没有报告绝对指标、攻击类型分布或与相同训练预算基线的具体差距，跨域提升目前只能按作者概述理解。<strong>仅依据摘要。</strong></p>
+<h3 id="tdsl联合利用-clip-全局语义和局部防伪线索">TDSL：联合利用 CLIP
+全局语义和局部防伪线索</h3>
+<p>TDSL 用文本对齐 class token，再通过 patch
+注意力捕捉细粒度伪造痕迹；作者在四个基准数据集和多种协议下报告跨域泛化提升。摘要没有报告绝对指标、攻击类型分布或与相同训练预算基线的具体差距，跨域提升目前只能按作者概述理解。<strong>仅依据摘要。</strong></p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.12860">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.12860v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.12860">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://github.com/SubstitutedYouth/TDSL">代码</a></p>
-<h3 id="prospect在线检查智能体行动是否带来可验证进展"><a class="markdownIt-Anchor" href="#prospect在线检查智能体行动是否带来可验证进展"></a> ProSPECT：在线检查智能体行动是否带来可验证进展</h3>
-<p>ProSPECT 用独立进度状态核对行动前后的环境证据，结合规则风险筛查和结构化 LLM 校验器，在发现状态不一致时给原智能体局部纠正反馈；作者在 WebShop、τ²-bench 和 AppWorld 报告长程任务可靠性提升、开销有限。摘要未列各基准分数、模型与 verifier 基线、额外调用次数或算力；效果和“有限开销”需以全文核验。<strong>仅依据摘要。</strong></p>
+<h3 id="prospect在线检查智能体行动是否带来可验证进展">ProSPECT：在线检查智能体行动是否带来可验证进展</h3>
+<p>ProSPECT
+用独立进度状态核对行动前后的环境证据，结合规则风险筛查和结构化 LLM
+校验器，在发现状态不一致时给原智能体局部纠正反馈；作者在
+WebShop、τ²-bench 和 AppWorld
+报告长程任务可靠性提升、开销有限。摘要未列各基准分数、模型与 verifier
+基线、额外调用次数或算力；效果和“有限开销”需以全文核验。<strong>仅依据摘要。</strong></p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.12854">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.12854v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.12854">arXiv DOI</a></p>
-<h2 id="金融论文"><a class="markdownIt-Anchor" href="#金融论文"></a> 金融论文</h2>
-<h3 id="金融数值问答中的额外-llm-调用ai-金融双主题"><a class="markdownIt-Anchor" href="#金融数值问答中的额外-llm-调用ai-金融双主题"></a> 金融数值问答中的额外 LLM 调用（AI / 金融双主题）</h3>
-<p>本轮唯一金融主题候选是金融数值问答的系统成本评估，已在上文重点关注第 5 篇详细说明。它在 FinQA、TAT-QA 基准上比较模型回答策略，不研究证券收益或市场定价；属于固定任务上的模型性能与返工成本实验，没有观察性金融市场相关性、因果识别、样本外资产回报或真实可交易结果。作者给出的美元盈亏平衡取决于返工成本假设和有限题集；不构成投资建议。</p>
+<h2 id="金融论文">金融论文</h2>
+<h3 id="金融数值问答中的额外-llm-调用ai-金融双主题">金融数值问答中的额外
+LLM 调用（AI / 金融双主题）</h3>
+<p>本轮唯一金融主题候选是金融数值问答的系统成本评估，已在上文重点关注第
+5 篇详细说明。它在 FinQA、TAT-QA
+基准上比较模型回答策略，不研究证券收益或市场定价；属于固定任务上的模型性能与返工成本实验，没有观察性金融市场相关性、因果识别、样本外资产回报或真实可交易结果。作者给出的美元盈亏平衡取决于返工成本假设和有限题集；不构成投资建议。</p>
 <p><strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.13402">摘要</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.13402v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.13402">arXiv DOI</a></p>
 
                 
