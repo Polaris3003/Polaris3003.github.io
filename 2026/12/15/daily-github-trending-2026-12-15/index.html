@@ -18,12 +18,12 @@
   <meta name="author" content="Polaris">
   <meta name="keywords" content="">
   
-    <meta name="description" content="GITHUB TRENDING · 2026.12.15   本文采用 GitHub all-languages 日榜 的 2026-12-15 页面快照：13 个候选中保留 9 个。今天的主线是“可执行的生成系统”正在变厚：HyperFrames 把 HTML&#x2F;CSS&#x2F;JavaScript 变成可编辑视频，Context Mode 和 Hermes Agent 处理上下文与长期运行，llmf">
+    <meta name="description" content="GITHUB TRENDING · 2026.12.15   本文采用 GitHub all-languages 日榜 的 2026-12-15 页面快照：13 个候选中保留 9 个。今天的主线是“可执行的生成系统”正在变厚：HyperFrames 把 HTML&#x2F;CSS&#x2F;JavaScript 变成可编辑视频，Context Mode 和 Hermes Agent 处理上下文与长期运行，llm">
 <meta property="og:type" content="article">
 <meta property="og:title" content="2026-12-15 GitHub 热榜简报：视频渲染、Agent 控制面与本地模型适配汇合">
 <meta property="og:url" content="https://www.polarisac.top/2026/12/15/daily-github-trending-2026-12-15/index.html">
 <meta property="og:site_name" content="Polarisのblog">
-<meta property="og:description" content="GITHUB TRENDING · 2026.12.15   本文采用 GitHub all-languages 日榜 的 2026-12-15 页面快照：13 个候选中保留 9 个。今天的主线是“可执行的生成系统”正在变厚：HyperFrames 把 HTML&#x2F;CSS&#x2F;JavaScript 变成可编辑视频，Context Mode 和 Hermes Agent 处理上下文与长期运行，llmf">
+<meta property="og:description" content="GITHUB TRENDING · 2026.12.15   本文采用 GitHub all-languages 日榜 的 2026-12-15 页面快照：13 个候选中保留 9 个。今天的主线是“可执行的生成系统”正在变厚：HyperFrames 把 HTML&#x2F;CSS&#x2F;JavaScript 变成可编辑视频，Context Mode 和 Hermes Agent 处理上下文与长期运行，llm">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.polarisac.top/img/covers/pixiv-weekly/2026-11-22/pixiv-rank-005-152177140.jpg">
 <meta property="article:published_time" content="2026-12-15T01:00:00.000Z">
@@ -353,224 +353,54 @@
               <div class="markdown-body">
                 
                 <div class="briefing-masthead">
-<p class="briefing-masthead__eyebrow">
-GITHUB TRENDING · 2026.12.15
-</p>
-<p>
-本文采用 <a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">GitHub
-all-languages 日榜</a> 的 2026-12-15 页面快照：13 个候选中保留 9
-个。今天的主线是“可执行的生成系统”正在变厚：HyperFrames 把
-HTML/CSS/JavaScript 变成可编辑视频，Context Mode 和 Hermes Agent
-处理上下文与长期运行，llmfit
-和多模型路由解决本地硬件与供应商边界，Shannon
-则把安全判断推进到可复现证据。星标只描述当日注意力，是否值得研究仍以
-README、许可证、最近活动和明确限制为准。
-</p>
-<div class="briefing-masthead__topics">
-<span>程序化视频</span><span>上下文治理</span><span>Agent
-运行时</span><span>模型路由</span><span>本地推理</span><span>安全验证</span><span>自托管系统</span>
-</div>
+  <p class="briefing-masthead__eyebrow">GITHUB TRENDING · 2026.12.15</p>
+  <p>本文采用 <a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">GitHub all-languages 日榜</a> 的 2026-12-15 页面快照：13 个候选中保留 9 个。今天的主线是“可执行的生成系统”正在变厚：HyperFrames 把 HTML/CSS/JavaScript 变成可编辑视频，Context Mode 和 Hermes Agent 处理上下文与长期运行，llmfit 和多模型路由解决本地硬件与供应商边界，Shannon 则把安全判断推进到可复现证据。星标只描述当日注意力，是否值得研究仍以 README、许可证、最近活动和明确限制为准。</p>
+  <div class="briefing-masthead__topics"><span>程序化视频</span><span>上下文治理</span><span>Agent 运行时</span><span>模型路由</span><span>本地推理</span><span>安全验证</span><span>自托管系统</span></div>
 </div>
 <span id="more"></span>
-<h2 id="今日要点">今日要点</h2>
-<p>今天值得关注的不是某个更大的聊天界面，而是 Agent
-周边的“控制面”开始独立成层：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">Context
-Mode</a> 把完整工具输出留在本机 SQLite FTS5
-索引，只把检索结果送回模型；<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">Hermes
-Agent</a> 把记忆、技能、定时任务、子 Agent
-和消息网关组合成可持续运行时；<a target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code#readme">Free
-Claude Code</a> 则把多个 coding harness、模型供应商和 API
-形态放进同一条路由层。它们共同暴露了一个工程问题：模型能力之外，状态、权限、成本和故障转移才决定
-Agent 能否长期工作。</p>
-<p>输入输出两端也在被重新工程化：<a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes#readme">HyperFrames</a>
-将 HTML、CSS、JavaScript、媒体和可 seek 动画渲染为确定性的
-MP4，<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme">llmfit</a>
-根据 CPU、内存、GPU
-和量化格式判断模型是否真的适合当前机器。前者把视频当作可编程产物，后者把模型选择从“凭感觉”变成硬件约束下的部署问题，二者都比单纯堆叠功能更适合学习系统边界。</p>
-<p>安全与业务系统出现了同样的“证据化”倾向：<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon#readme">Shannon</a>
-只有在真实环境中复现利用链后才把漏洞写入报告，<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk#readme">LibreDesk</a>
-则用单二进制、自托管方式把多渠道客服、知识库和 AI
-助手放在一个可运维边界内。<a target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon#readme">Horizon</a>
-代表另一种学习价值：用 Rust
-从头重写成熟游戏客户端，把渲染、网络、模组和服务器问题集中到一个大型真实系统中；<a target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook#readme">OpenAI
-Cookbook</a> 则提供更短的 API
-实验入口，但它是教程与示例集合，不是可直接部署的运行时。</p>
-<h2 id="值得尝试">值得尝试</h2>
-<h3 id="heygen-comhyperframes"><a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes#readme">heygen-com/hyperframes</a></h3>
-<p>HyperFrames 是一个开源 AI 视频编辑框架：可以把
-HTML、CSS、JavaScript、媒体和可 seek 动画渲染成确定性的 MP4，也能通过
-CLI 或 coding-agent skill
-生成可逐帧修改的项目（<a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes#readme">README</a>）。它适合研究“代码即视频”的渲染管线、动画可复现性和
-Agent 驱动的媒体编辑；限制是本地开发依赖 Node.js
-22.19+，实际项目仍要处理素材、渲染环境和视频编码成本，许可证为
-<a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes/blob/main/LICENSE">Apache-2.0</a>。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes">TypeScript</a>
-·
-日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,514★</a>
-· API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes">104,388★</a>
-·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes/blob/main/LICENSE">Apache-2.0</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes/commit/87fa1cb5518dad5f6ddab35e943402455e7c5de7">最近提交
-87fa1cb（2026-12-15 UTC）</a></p>
-<h3 id="mksglucontext-mode"><a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">mksglu/context-mode</a></h3>
-<p>Context Mode 是面向多个 coding agent
-的本地插件：它在沙箱中执行文件、命令和抓取任务，把完整输出写入本机
-SQLite FTS5 索引，只将 Agent
-请求的部分送回上下文（<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">README</a>）。它适合研究上下文预算、离线检索和长会话恢复；限制是源可用但采用
-<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/blob/main/LICENSE">Elastic
-License 2.0</a>，README 还明确区分了本地插件和另行提供的托管
-Gateway，不能把两者的部署与合规边界混为一谈。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode">JavaScript</a>
-·
-日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,527★</a>
-· API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode">40,364★</a> ·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/blob/main/LICENSE">Elastic
-License 2.0</a> ·
-<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/commit/610cb0cc6b76fb51f4ef68fb482e75a6d93a1580">最近提交
-610cb0c（2026-12-14 UTC）</a></p>
-<h3 id="abhinavxdlibredesk"><a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk#readme">abhinavxd/libredesk</a></h3>
-<p>LibreDesk
-是单二进制、自托管客服系统，把邮件、实时聊天、WhatsApp、知识库、AI
-助手、自动分派和 SLA
-放进同一个工作台（<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk#readme">README</a>）。它适合研究轻量业务系统如何组合多渠道、权限与自动化；限制是
-Docker Compose 路径仍需要 Postgres 和 Redis，WhatsApp 需要 Meta Cloud
-API，商业改造还要核对
-<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/blob/main/LICENSE">AGPL-3.0</a>
-的源码义务（<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/blob/main/docker-compose.yml">部署配置</a>）。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk">Go</a> ·
-日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+768★</a> ·
-API 总星标：<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk">4,991★</a>
-·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/blob/main/LICENSE">AGPL-3.0</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/commit/554b77bd6125e83a8262c7ad49a5ab506b0b7b3a">最近提交
-554b77b（2026-12-13 UTC）</a></p>
-<h3 id="horizon-rusthorizon"><a target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon#readme">horizon-rust/horizon</a></h3>
-<p>Horizon 用 Rust 从头重写 Minecraft
-26.3，支持既有世界与服务器，并同时提供跨平台客户端、模组系统和专用服务器（<a target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon#readme">README</a>）。它适合学习体量较大的渲染、网络、资源加载和游戏服务器工程；限制是必须拥有自己的
-Minecraft Java Edition，项目不是 Mojang/Microsoft 官方产品，原创部分采用
-<a target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon/blob/main/LICENSE">LGPL-3.0-or-later</a>，历史代码和依赖还要分别查看许可证说明。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon">Rust</a>
-· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+85★</a> ·
-API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon">12,962★</a> ·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon/blob/main/LICENSE">LGPL-3.0-or-later（部分历史代码为
-MIT）</a> ·
-<a target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon/commit/240fcdd8c2c4b631374d15c565b01b6153008965">最近提交
-240fcdd（2026-12-15 UTC）</a></p>
-<h3 id="alishahryar1free-claude-code"><a target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code#readme">Alishahryar1/free-claude-code</a></h3>
-<p>Free Claude Code 把 12 个 coding harness、多个模型供应商和 Anthropic
-Messages、OpenAI Chat Completions、OpenAI Responses、Gemini 四类 API
-接口放进统一路由层，并提供重试、限流、并发控制和供应商回退（<a target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code#readme">README</a>）。它适合研究
-provider
-adapter、协议兼容与故障转移；限制是免费额度和供应商条款会变化，项目明确声明不代表
-Anthropic，部署和再分发还要遵守
-<a target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code/blob/main/LICENSE">AGPL-3.0-only</a>。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code">Python</a>
-· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+496★</a>
-· API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code">80,050★</a>
-·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code/blob/main/LICENSE">AGPL-3.0-only</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code/commit/9f0697dd3c6c4177448266f1f0e7c8980a66c2c3">最近提交
-9f0697d（2026-12-14 UTC）</a></p>
-<h3 id="alexsjonesllmfit"><a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme">AlexsJones/llmfit</a></h3>
-<p>llmfit 读取 CPU、系统 RAM、GPU、VRAM
-和加速器配置，再结合参数量、上下文长度与 GGUF、AWQ、GPTQ、EXL2
-等量化格式，推荐本机能运行的模型；当前 README 还加入了 Kubernetes、Ray
-和多节点 GPU
-集群规划（<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme">README</a>）。它适合做本地推理硬件选型、部署前筛选和模型服务接入；限制是
-fit 表首先是硬件估算，真实吞吐必须在自己的机器上 benchmark，项目采用
-<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit/blob/main/LICENSE">MIT</a>。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit">Rust</a> ·
-日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+547★</a> ·
-API 总星标：<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit">40,781★</a> ·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit/blob/main/LICENSE">MIT</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit/commit/3144e86c36c59e24c4c74284c240490912baab09">最近提交
-3144e86（2026-12-14 UTC）</a></p>
-<h3 id="keygraphhqshannon"><a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon#readme">KeygraphHQ/shannon</a></h3>
-<p>Shannon 是可本地运行的 AI 渗透测试 Agent：它分析 Web 应用和 API
-的源代码与攻击路径，再用浏览器和命令行执行真实利用，只有能复现的漏洞才进入报告（<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon#readme">README</a>）。它适合在明确授权的
-staging
-或开发环境做持续验证；限制是实际利用可能创建用户、提交表单或改变目标状态，不能替代人工渗透测试，运行环境和商业再分发还要遵守
-<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon/blob/main/LICENSE">AGPL-3.0</a>。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon">TypeScript</a>
-· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+673★</a>
-· API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon">54,101★</a> ·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon/blob/main/LICENSE">AGPL-3.0</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon/commit/ccd96a286f635c6d1d7ccab1e353f7146ed81fc0">最近提交
-ccd96a2（2026-12-02 UTC）</a></p>
-<h3 id="nousresearchhermes-agent"><a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">NousResearch/hermes-agent</a></h3>
-<p>Hermes Agent 把持久记忆、FTS5
-会话检索、技能自我改进、定时任务、并行子 Agent，以及
-Telegram、Discord、Slack、WhatsApp、Signal 和 CLI
-网关组合成一个可迁移运行时（<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">README</a>）。它适合研究个人
-Agent
-如何跨会话、跨平台和跨执行后端工作；限制是命令审批、私聊配对、容器隔离、凭据和模型供应商仍需自行配置，项目许可证为
-<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE">MIT</a>。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent">Python</a>
-· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+671★</a>
-· API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent">272,332★</a>
-·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE">MIT</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/commit/542e1592341880dcc9049e461dd9f2fd421ddedc">最近提交
-542e159（2026-12-15 UTC）</a></p>
-<h3 id="openaiopenai-cookbook"><a target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook#readme">openai/openai-cookbook</a></h3>
-<p>OpenAI Cookbook 是面向 OpenAI API 的示例和指南集合，主要用 Python
-notebook 演示常见任务，适合把 API
-调用、检索、结构化输出和多模态实验拆成可运行的小样本（<a target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook#readme">README</a>）。它适合学习和快速验证，但不是独立服务或框架，运行示例需要
-OpenAI 账号与 API key，内容和接口应以当前文档为准，许可证为
-<a target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook/blob/main/LICENSE">MIT</a>。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook">Jupyter
-Notebook</a> ·
-日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+61★</a> ·
-API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook">78,149★</a>
-·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook/blob/main/LICENSE">MIT</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook/commit/70ddb44b10ae224e8ae03e4c8a046c41957a7462">最近提交
-70ddb44（2026-12-11 UTC）</a></p>
-<h2 id="快速浏览">快速浏览</h2>
+<h2 id="今日要点"><a class="markdownIt-Anchor" href="#今日要点"></a> 今日要点</h2>
+<p>今天值得关注的不是某个更大的聊天界面，而是 Agent 周边的“控制面”开始独立成层：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">Context Mode</a> 把完整工具输出留在本机 SQLite FTS5 索引，只把检索结果送回模型；<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">Hermes Agent</a> 把记忆、技能、定时任务、子 Agent 和消息网关组合成可持续运行时；<a target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code#readme">Free Claude Code</a> 则把多个 coding harness、模型供应商和 API 形态放进同一条路由层。它们共同暴露了一个工程问题：模型能力之外，状态、权限、成本和故障转移才决定 Agent 能否长期工作。</p>
+<p>输入输出两端也在被重新工程化：<a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes#readme">HyperFrames</a> 将 HTML、CSS、JavaScript、媒体和可 seek 动画渲染为确定性的 MP4，<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme">llmfit</a> 根据 CPU、内存、GPU 和量化格式判断模型是否真的适合当前机器。前者把视频当作可编程产物，后者把模型选择从“凭感觉”变成硬件约束下的部署问题，二者都比单纯堆叠功能更适合学习系统边界。</p>
+<p>安全与业务系统出现了同样的“证据化”倾向：<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon#readme">Shannon</a> 只有在真实环境中复现利用链后才把漏洞写入报告，<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk#readme">LibreDesk</a> 则用单二进制、自托管方式把多渠道客服、知识库和 AI 助手放在一个可运维边界内。<a target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon#readme">Horizon</a> 代表另一种学习价值：用 Rust 从头重写成熟游戏客户端，把渲染、网络、模组和服务器问题集中到一个大型真实系统中；<a target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook#readme">OpenAI Cookbook</a> 则提供更短的 API 实验入口，但它是教程与示例集合，不是可直接部署的运行时。</p>
+<h2 id="值得尝试"><a class="markdownIt-Anchor" href="#值得尝试"></a> 值得尝试</h2>
+<h3 id="a-hrefhttpsgithubcomheygen-comhyperframesreadmeheygen-comhyperframesa"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomheygen-comhyperframesreadmeheygen-comhyperframesa"></a> <a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes#readme">heygen-com/hyperframes</a></h3>
+<p>HyperFrames 是一个开源 AI 视频编辑框架：可以把 HTML、CSS、JavaScript、媒体和可 seek 动画渲染成确定性的 MP4，也能通过 CLI 或 coding-agent skill 生成可逐帧修改的项目（<a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes#readme">README</a>）。它适合研究“代码即视频”的渲染管线、动画可复现性和 Agent 驱动的媒体编辑；限制是本地开发依赖 Node.js 22.19+，实际项目仍要处理素材、渲染环境和视频编码成本，许可证为 <a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes/blob/main/LICENSE">Apache-2.0</a>。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes">TypeScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,514★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes">104,388★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes/blob/main/LICENSE">Apache-2.0</a> · <a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes/commit/87fa1cb5518dad5f6ddab35e943402455e7c5de7">最近提交 87fa1cb（2026-12-15 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcommksglucontext-modereadmemksglucontext-modea"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcommksglucontext-modereadmemksglucontext-modea"></a> <a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">mksglu/context-mode</a></h3>
+<p>Context Mode 是面向多个 coding agent 的本地插件：它在沙箱中执行文件、命令和抓取任务，把完整输出写入本机 SQLite FTS5 索引，只将 Agent 请求的部分送回上下文（<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">README</a>）。它适合研究上下文预算、离线检索和长会话恢复；限制是源可用但采用 <a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/blob/main/LICENSE">Elastic License 2.0</a>，README 还明确区分了本地插件和另行提供的托管 Gateway，不能把两者的部署与合规边界混为一谈。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode">JavaScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,527★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode">40,364★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/blob/main/LICENSE">Elastic License 2.0</a> · <a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/commit/610cb0cc6b76fb51f4ef68fb482e75a6d93a1580">最近提交 610cb0c（2026-12-14 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomabhinavxdlibredeskreadmeabhinavxdlibredeska"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomabhinavxdlibredeskreadmeabhinavxdlibredeska"></a> <a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk#readme">abhinavxd/libredesk</a></h3>
+<p>LibreDesk 是单二进制、自托管客服系统，把邮件、实时聊天、WhatsApp、知识库、AI 助手、自动分派和 SLA 放进同一个工作台（<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk#readme">README</a>）。它适合研究轻量业务系统如何组合多渠道、权限与自动化；限制是 Docker Compose 路径仍需要 Postgres 和 Redis，WhatsApp 需要 Meta Cloud API，商业改造还要核对 <a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/blob/main/LICENSE">AGPL-3.0</a> 的源码义务（<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/blob/main/docker-compose.yml">部署配置</a>）。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk">Go</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+768★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk">4,991★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/blob/main/LICENSE">AGPL-3.0</a> · <a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/commit/554b77bd6125e83a8262c7ad49a5ab506b0b7b3a">最近提交 554b77b（2026-12-13 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomhorizon-rusthorizonreadmehorizon-rusthorizona"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomhorizon-rusthorizonreadmehorizon-rusthorizona"></a> <a target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon#readme">horizon-rust/horizon</a></h3>
+<p>Horizon 用 Rust 从头重写 Minecraft 26.3，支持既有世界与服务器，并同时提供跨平台客户端、模组系统和专用服务器（<a target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon#readme">README</a>）。它适合学习体量较大的渲染、网络、资源加载和游戏服务器工程；限制是必须拥有自己的 Minecraft Java Edition，项目不是 Mojang/Microsoft 官方产品，原创部分采用 <a target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon/blob/main/LICENSE">LGPL-3.0-or-later</a>，历史代码和依赖还要分别查看许可证说明。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon">Rust</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+85★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon">12,962★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon/blob/main/LICENSE">LGPL-3.0-or-later（部分历史代码为 MIT）</a> · <a target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon/commit/240fcdd8c2c4b631374d15c565b01b6153008965">最近提交 240fcdd（2026-12-15 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomalishahryar1free-claude-codereadmealishahryar1free-claude-codea"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomalishahryar1free-claude-codereadmealishahryar1free-claude-codea"></a> <a target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code#readme">Alishahryar1/free-claude-code</a></h3>
+<p>Free Claude Code 把 12 个 coding harness、多个模型供应商和 Anthropic Messages、OpenAI Chat Completions、OpenAI Responses、Gemini 四类 API 接口放进统一路由层，并提供重试、限流、并发控制和供应商回退（<a target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code#readme">README</a>）。它适合研究 provider adapter、协议兼容与故障转移；限制是免费额度和供应商条款会变化，项目明确声明不代表 Anthropic，部署和再分发还要遵守 <a target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code/blob/main/LICENSE">AGPL-3.0-only</a>。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code">Python</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+496★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code">80,050★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code/blob/main/LICENSE">AGPL-3.0-only</a> · <a target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code/commit/9f0697dd3c6c4177448266f1f0e7c8980a66c2c3">最近提交 9f0697d（2026-12-14 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomalexsjonesllmfitreadmealexsjonesllmfita"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomalexsjonesllmfitreadmealexsjonesllmfita"></a> <a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme">AlexsJones/llmfit</a></h3>
+<p>llmfit 读取 CPU、系统 RAM、GPU、VRAM 和加速器配置，再结合参数量、上下文长度与 GGUF、AWQ、GPTQ、EXL2 等量化格式，推荐本机能运行的模型；当前 README 还加入了 Kubernetes、Ray 和多节点 GPU 集群规划（<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme">README</a>）。它适合做本地推理硬件选型、部署前筛选和模型服务接入；限制是 fit 表首先是硬件估算，真实吞吐必须在自己的机器上 benchmark，项目采用 <a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit/blob/main/LICENSE">MIT</a>。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit">Rust</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+547★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit">40,781★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit/blob/main/LICENSE">MIT</a> · <a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit/commit/3144e86c36c59e24c4c74284c240490912baab09">最近提交 3144e86（2026-12-14 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomkeygraphhqshannonreadmekeygraphhqshannona"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomkeygraphhqshannonreadmekeygraphhqshannona"></a> <a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon#readme">KeygraphHQ/shannon</a></h3>
+<p>Shannon 是可本地运行的 AI 渗透测试 Agent：它分析 Web 应用和 API 的源代码与攻击路径，再用浏览器和命令行执行真实利用，只有能复现的漏洞才进入报告（<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon#readme">README</a>）。它适合在明确授权的 staging 或开发环境做持续验证；限制是实际利用可能创建用户、提交表单或改变目标状态，不能替代人工渗透测试，运行环境和商业再分发还要遵守 <a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon/blob/main/LICENSE">AGPL-3.0</a>。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon">TypeScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+673★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon">54,101★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon/blob/main/LICENSE">AGPL-3.0</a> · <a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon/commit/ccd96a286f635c6d1d7ccab1e353f7146ed81fc0">最近提交 ccd96a2（2026-12-02 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomnousresearchhermes-agentreadmenousresearchhermes-agenta"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomnousresearchhermes-agentreadmenousresearchhermes-agenta"></a> <a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">NousResearch/hermes-agent</a></h3>
+<p>Hermes Agent 把持久记忆、FTS5 会话检索、技能自我改进、定时任务、并行子 Agent，以及 Telegram、Discord、Slack、WhatsApp、Signal 和 CLI 网关组合成一个可迁移运行时（<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">README</a>）。它适合研究个人 Agent 如何跨会话、跨平台和跨执行后端工作；限制是命令审批、私聊配对、容器隔离、凭据和模型供应商仍需自行配置，项目许可证为 <a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE">MIT</a>。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent">Python</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+671★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent">272,332★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE">MIT</a> · <a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/commit/542e1592341880dcc9049e461dd9f2fd421ddedc">最近提交 542e159（2026-12-15 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomopenaiopenai-cookbookreadmeopenaiopenai-cookbooka"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomopenaiopenai-cookbookreadmeopenaiopenai-cookbooka"></a> <a target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook#readme">openai/openai-cookbook</a></h3>
+<p>OpenAI Cookbook 是面向 OpenAI API 的示例和指南集合，主要用 Python notebook 演示常见任务，适合把 API 调用、检索、结构化输出和多模态实验拆成可运行的小样本（<a target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook#readme">README</a>）。它适合学习和快速验证，但不是独立服务或框架，运行示例需要 OpenAI 账号与 API key，内容和接口应以当前文档为准，许可证为 <a target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook/blob/main/LICENSE">MIT</a>。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook">Jupyter Notebook</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+61★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook">78,149★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook/blob/main/LICENSE">MIT</a> · <a target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook/commit/70ddb44b10ae224e8ae03e4c8a046c41957a7462">最近提交 70ddb44（2026-12-11 UTC）</a></p>
+<h2 id="快速浏览"><a class="markdownIt-Anchor" href="#快速浏览"></a> 快速浏览</h2>
 <div class="briefing-quick-list">
-<p><a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes#readme"><span class="briefing-quick-item__source">程序化视频 · TypeScript · +1,514/日
-· 104,388★</span><span class="briefing-quick-item__body"><strong>heygen-com/hyperframes</strong><small>把
-HTML、CSS、JavaScript 和媒体渲染成可编辑、可复现的
-MP4。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme"><span class="briefing-quick-item__source">上下文治理 · JavaScript · +1,527/日
-· 40,364★</span><span class="briefing-quick-item__body"><strong>mksglu/context-mode</strong><small>把大段工具输出留在本地索引，只将
-Agent 需要的部分送回上下文。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk#readme"><span class="briefing-quick-item__source">自托管客服 · Go · +768/日 ·
-4,991★</span><span class="briefing-quick-item__body"><strong>abhinavxd/libredesk</strong><small>用单二进制整合邮件、实时聊天、WhatsApp
-和 AI 客服流程。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon#readme"><span class="briefing-quick-item__source">Rust 重写 · Rust · +85/日 ·
-12,962★</span><span class="briefing-quick-item__body"><strong>horizon-rust/horizon</strong><small>用
-Rust 从头重写 Minecraft
-26.3，覆盖客户端、模组和专用服务器。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code#readme"><span class="briefing-quick-item__source">模型路由 · Python · +496/日 ·
-80,050★</span><span class="briefing-quick-item__body"><strong>Alishahryar1/free-claude-code</strong><small>为多个
-coding harness 提供统一模型接口、回退与限流。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme"><span class="briefing-quick-item__source">本地推理 · Rust · +547/日 ·
-40,781★</span><span class="briefing-quick-item__body"><strong>AlexsJones/llmfit</strong><small>根据
-CPU、内存和 GPU 选择真正适合本机的模型与量化格式。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon#readme"><span class="briefing-quick-item__source">安全验证 · TypeScript · +673/日 ·
-54,101★</span><span class="briefing-quick-item__body"><strong>KeygraphHQ/shannon</strong><small>用可复现的真实利用证据筛选
-Web 应用与 API 漏洞。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme"><span class="briefing-quick-item__source">个人 Agent · Python · +671/日 ·
-272,332★</span><span class="briefing-quick-item__body"><strong>NousResearch/hermes-agent</strong><small>把记忆、技能、消息网关、定时任务和子
-Agent 组成运行时。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook#readme"><span class="briefing-quick-item__source">API 学习 · Jupyter Notebook · +61/日
-· 78,149★</span><span class="briefing-quick-item__body"><strong>openai/openai-cookbook</strong><small>用可运行示例拆解
-OpenAI API 的常见开发任务。</small></span><span class="briefing-quick-item__arrow">↗</span></a></p>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes#readme"><span class="briefing-quick-item__source">程序化视频 · TypeScript · +1,514/日 · 104,388★</span><span class="briefing-quick-item__body"><strong>heygen-com/hyperframes</strong><small>把 HTML、CSS、JavaScript 和媒体渲染成可编辑、可复现的 MP4。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme"><span class="briefing-quick-item__source">上下文治理 · JavaScript · +1,527/日 · 40,364★</span><span class="briefing-quick-item__body"><strong>mksglu/context-mode</strong><small>把大段工具输出留在本地索引，只将 Agent 需要的部分送回上下文。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk#readme"><span class="briefing-quick-item__source">自托管客服 · Go · +768/日 · 4,991★</span><span class="briefing-quick-item__body"><strong>abhinavxd/libredesk</strong><small>用单二进制整合邮件、实时聊天、WhatsApp 和 AI 客服流程。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/horizon-rust/horizon#readme"><span class="briefing-quick-item__source">Rust 重写 · Rust · +85/日 · 12,962★</span><span class="briefing-quick-item__body"><strong>horizon-rust/horizon</strong><small>用 Rust 从头重写 Minecraft 26.3，覆盖客户端、模组和专用服务器。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/Alishahryar1/free-claude-code#readme"><span class="briefing-quick-item__source">模型路由 · Python · +496/日 · 80,050★</span><span class="briefing-quick-item__body"><strong>Alishahryar1/free-claude-code</strong><small>为多个 coding harness 提供统一模型接口、回退与限流。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme"><span class="briefing-quick-item__source">本地推理 · Rust · +547/日 · 40,781★</span><span class="briefing-quick-item__body"><strong>AlexsJones/llmfit</strong><small>根据 CPU、内存和 GPU 选择真正适合本机的模型与量化格式。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon#readme"><span class="briefing-quick-item__source">安全验证 · TypeScript · +673/日 · 54,101★</span><span class="briefing-quick-item__body"><strong>KeygraphHQ/shannon</strong><small>用可复现的真实利用证据筛选 Web 应用与 API 漏洞。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme"><span class="briefing-quick-item__source">个人 Agent · Python · +671/日 · 272,332★</span><span class="briefing-quick-item__body"><strong>NousResearch/hermes-agent</strong><small>把记忆、技能、消息网关、定时任务和子 Agent 组成运行时。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/openai/openai-cookbook#readme"><span class="briefing-quick-item__source">API 学习 · Jupyter Notebook · +61/日 · 78,149★</span><span class="briefing-quick-item__body"><strong>openai/openai-cookbook</strong><small>用可运行示例拆解 OpenAI API 的常见开发任务。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
 </div>
 
                 

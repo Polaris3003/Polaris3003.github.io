@@ -18,12 +18,12 @@
   <meta name="author" content="Polaris">
   <meta name="keywords" content="">
   
-    <meta name="description" content="GITHUB TRENDING · 2026.12.13   本文采用 GitHub all-languages 日榜 的 2026-12-13 页面快照：12 个候选中保留 9 个。今天的主线不是又一个聊天机器人，而是 Agent 周围的执行层：上下文被压缩和索引，安全审计被拆成可重复工作流，模型路由、聊天入口、实时信息面与本地 UI 逐步成为独立基础设施。星标只用于描述当日注意力；项目是否">
+    <meta name="description" content="GITHUB TRENDING · 2026.12.13   本文采用 GitHub all-languages 日榜 的 2026-12-13 页面快照：12 个候选中保留 9 个。今天的主线不是又一个聊天机器人，而是 Agent 周围的执行层：上下文被压缩和索引，安全审计被拆成可重复工作流，模型路由、聊天入口、实时信息面与本地 UI 逐步成为独立基础设施。星标只用于描述当日注意力；项目是">
 <meta property="og:type" content="article">
 <meta property="og:title" content="2026-12-13 GitHub 热榜简报：Agent 基础设施继续加厚，执行、路由与跨平台入口成为主线">
 <meta property="og:url" content="https://www.polarisac.top/2026/12/13/daily-github-trending-2026-12-13/index.html">
 <meta property="og:site_name" content="Polarisのblog">
-<meta property="og:description" content="GITHUB TRENDING · 2026.12.13   本文采用 GitHub all-languages 日榜 的 2026-12-13 页面快照：12 个候选中保留 9 个。今天的主线不是又一个聊天机器人，而是 Agent 周围的执行层：上下文被压缩和索引，安全审计被拆成可重复工作流，模型路由、聊天入口、实时信息面与本地 UI 逐步成为独立基础设施。星标只用于描述当日注意力；项目是否">
+<meta property="og:description" content="GITHUB TRENDING · 2026.12.13   本文采用 GitHub all-languages 日榜 的 2026-12-13 页面快照：12 个候选中保留 9 个。今天的主线不是又一个聊天机器人，而是 Agent 周围的执行层：上下文被压缩和索引，安全审计被拆成可重复工作流，模型路由、聊天入口、实时信息面与本地 UI 逐步成为独立基础设施。星标只用于描述当日注意力；项目是">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.polarisac.top/img/covers/pixiv-weekly/2026-06-20/pixiv-rank-004-146021215.jpg">
 <meta property="article:published_time" content="2026-12-13T01:00:00.000Z">
@@ -353,213 +353,54 @@
               <div class="markdown-body">
                 
                 <div class="briefing-masthead">
-<p class="briefing-masthead__eyebrow">
-GITHUB TRENDING · 2026.12.13
-</p>
-<p>
-本文采用 <a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">GitHub
-all-languages 日榜</a> 的 2026-12-13 页面快照：12 个候选中保留 9
-个。今天的主线不是又一个聊天机器人，而是 Agent
-周围的执行层：上下文被压缩和索引，安全审计被拆成可重复工作流，模型路由、聊天入口、实时信息面与本地
-UI
-逐步成为独立基础设施。星标只用于描述当日注意力；项目是否值得研究，仍以可运行路径、许可证、最近活动和可验证限制为准。
-</p>
-<div class="briefing-masthead__topics">
-<span>上下文治理</span><span>安全审计</span><span>自托管
-Agent</span><span>跨平台入口</span><span>实时信息面</span><span>模型路由</span><span>Rust
-UI</span>
-</div>
+  <p class="briefing-masthead__eyebrow">GITHUB TRENDING · 2026.12.13</p>
+  <p>本文采用 <a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">GitHub all-languages 日榜</a> 的 2026-12-13 页面快照：12 个候选中保留 9 个。今天的主线不是又一个聊天机器人，而是 Agent 周围的执行层：上下文被压缩和索引，安全审计被拆成可重复工作流，模型路由、聊天入口、实时信息面与本地 UI 逐步成为独立基础设施。星标只用于描述当日注意力；项目是否值得研究，仍以可运行路径、许可证、最近活动和可验证限制为准。</p>
+  <div class="briefing-masthead__topics"><span>上下文治理</span><span>安全审计</span><span>自托管 Agent</span><span>跨平台入口</span><span>实时信息面</span><span>模型路由</span><span>Rust UI</span></div>
 </div>
 <span id="more"></span>
-<h2 id="今日要点">今日要点</h2>
-<p>今天最强的信号，是 coding agent
-正在补齐“执行之后的控制面”：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">Context
-Mode</a>
-把工具输出留在本地索引，只将需要的部分送回上下文；<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme">Cloudflare
-security-audit</a> 把全仓库审计、变更复核和隔离验证组织成可重复的
-skill；<a target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX#readme">ARTEX</a>
-则把渗透测试的资产、探索过程、请求响应证据和审批边界串成闭环。它们共同指向同一个工程问题：Agent
-的价值不只在于生成答案，还在于能说明读了什么、做了什么、如何验证，以及哪里仍然需要人来确认。</p>
-<p>入口形态继续外扩，但真正值得看的不是“支持多少平台”：<a target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot#readme">LangBot</a>
-把聊天平台、知识库、工作流、插件和 MCP
-放进一个控制面，<a target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot#readme">OpenBot</a>
-用 AG-UI、MCP 和权限/审批/审计连接内外部
-Agent，<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">Hermes
-Agent</a>
-则把记忆、技能、消息网关、定时任务和隔离后端放进一个可迁移的运行时。下一步的分水岭会是凭据、权限、故障回退和数据边界，而不是界面上多一个聊天窗口。</p>
-<p>数据与底层运行时也在变成可组合部件：<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor#readme">World
-Monitor</a> 将实时信息铺到 Web、桌面、终端、SDK 和
-MCP，<a target="_blank" rel="noopener" href="https://github.com/weave-os/router#readme">Weave
-Router</a>
-在请求入口按策略选择模型，<a target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui#readme">GPUI</a>
-则从 Rust 原生渲染和跨平台 UI 补上 Agent
-产品的本地交互层。这里最值得学习的不是榜单排名，而是这些项目如何把数据源、模型、执行环境和
-UI 拆成可以替换的边界。</p>
-<h2 id="值得尝试">值得尝试</h2>
-<h3 id="mksglucontext-mode"><a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">mksglu/context-mode</a></h3>
-<p>Context Mode 是一个本地插件，把文件、命令和工具输出放进沙箱与 SQLite
-FTS5 索引，只将 Agent 请求的部分送回上下文，并覆盖多个 coding
-agent（<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">README</a>）。它适合想研究上下文压缩、离线检索和“数据留在机器上”的开发者；限制是项目采用
-Elastic License 2.0，安装要求 Node.js 24.15+，README
-中的压缩比例属于项目自己的
-benchmark，不能直接外推到所有工作流（<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/blob/main/LICENSE">许可证</a>）。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode">JavaScript</a>
-·
-日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,274★</a>
-· API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode">37,942★</a> ·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/blob/main/LICENSE">Elastic
-License 2.0</a> ·
-<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/commit/32e8e36b2e3e3384262e65ee8710a162f15da0bf">最近提交
-32e8e36（2026-12-12 UTC）</a></p>
-<h3 id="zed-industriesgpui"><a target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui#readme">zed-industries/gpui</a></h3>
-<p>GPUI 是 Zed 团队用 Rust 编写的 GPU 加速 UI 框架，支持
-macOS、Windows、Linux 和 WebAssembly，并提供 Flexbox
-布局、声明式视图和显式状态（<a target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui#readme">README</a>）。它适合想研究
-Rust 原生渲染、跨平台桌面和 Web UI 的开发者；限制是项目仍处于 1.0
-之前，版本可能产生破坏性 API 变化，而且不承诺最低 Rust
-版本（<a target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui/blob/main/LICENSE-APACHE">许可证</a>）。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui">Rust</a> ·
-日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+649★</a> ·
-API 总星标：<a target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui">6,028★</a>
-·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui/blob/main/LICENSE-APACHE">Apache-2.0</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui/commit/5a8fc7705245321f2b099136710c4085c74b39ba">最近提交
-5a8fc77（2026-12-12 UTC）</a></p>
-<h3 id="langbot-applangbot"><a target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot#readme">langbot-app/LangBot</a></h3>
-<p>LangBot 把 Agent 接入
-Discord、Telegram、Slack、微信、QQ、飞书和钉钉等聊天入口，并提供知识库、工作流、插件、MCP
-与 Web
-管理面板（<a target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot#readme">README</a>）。它适合想把模型能力放进社区、团队协作或客服流程的开发者；限制是社区维护的适配器不在官方测试覆盖内，平台权限、第三方模型和自托管升级会带来持续运维成本（<a target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot#readme">支持平台说明</a>）。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot">Python</a>
-· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+927★</a>
-· API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot">23,943★</a> ·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot/blob/master/LICENSE">Apache-2.0</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot/commit/73c8ccc">最近提交
-73c8ccc（2026-12-13 UTC）</a></p>
-<h3 id="baaraiartex"><a target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX#readme">BaaRai/ARTEX</a></h3>
-<p>ARTEX 是一个自托管、模型无关的 LLM
-驱动渗透测试平台：规划器拆分目标，Worker
-调用真实安全工具，并把资产图、探索图以及捕获的请求/响应证据关联起来（<a target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX#readme">README</a>）。它适合安全工程师研究“Agent
-如何在高风险任务中留下证据并受审批、范围和预算约束”；限制是运行会触及真实测试工具和目标，部署还涉及
-Docker、PostgreSQL、代理隔离与模型服务，只能在明确授权的环境中试用（<a target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX/blob/main/LICENSE">许可证</a>）。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX">Go</a> ·
-日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,090★</a>
-· API 总星标：<a target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX">39,289★</a> ·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX/blob/main/LICENSE">AGPL-3.0</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX/commit/ad8d12f8b18c9621a5ba92374dc6d07366f5af85">最近提交
-ad8d12f（2026-12-12 UTC）</a></p>
-<h3 id="cloudflaresecurity-audit-skill"><a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme">cloudflare/security-audit-skill</a></h3>
-<p>security-audit 把全仓库安全审计、分支变更审查和六阶段隔离复现组织成
-coding-agent
-skill，输出攻击路径、影响、修复建议和第二个独立检查的结果（<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme">README</a>）。它适合需要把安全检查接入日常开发或
-CI 的团队；限制是默认审计不执行代码，README
-明确将发现定义为需要确认的强线索，并且一次中型仓库审计可能需要 1–2.5
-小时和额外模型费用（<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme">工作流说明</a>）。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill">JavaScript</a>
-·
-日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,416★</a>
-· API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill">86,321★</a>
-·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill/blob/main/LICENSE">MIT</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill/commit/b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6">最近提交
-b76cf16（2026-12-09 UTC）</a></p>
-<h3 id="koala73worldmonitor"><a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor#readme">koala73/worldmonitor</a></h3>
-<p>World Monitor
-是一个实时全球信息仪表盘，把新闻聚合、地缘政治与基础设施跟踪铺到
-Web、Tauri 桌面端、终端面板、REST API、SDK 和 MCP
-server（<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor#readme">README</a>）。它适合研究实时数据产品如何同时服务人和
-Agent；限制是数据质量取决于上游来源与第三方服务，部分功能需要凭据，AGPL-3.0
-也要求商业集成先核对合规边界（<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor/blob/main/LICENSE">许可证</a>）。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor">TypeScript</a>
-· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+607★</a>
-· API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor">93,553★</a> ·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor/blob/main/LICENSE">AGPL-3.0-only</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor/commit/0e38c9cb3ec2f474f8ee4c46b390b5c2f45b5ead">最近提交
-0e38c9c（2026-12-12 UTC）</a></p>
-<h3 id="copilotkitopenbot"><a target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot#readme">CopilotKit/OpenBot</a></h3>
-<p>OpenBot 是一个可自托管的 AI coworker 工作区：可以选择模型、接入内外部
-Agent，通过 AG-UI 连接执行平台、通过 MCP
-接入工具，并把身份、权限、审批和审计放在同一工作区（<a target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot#readme">README</a>）。它适合研究
-Agent workspace 如何从单个对话扩展到 Web、桌面、移动端、聊天和
-Kubernetes 部署；限制是企业功能和部分入口仍处于 early
-access，完整团队部署还要承担
-PostgreSQL、持久化存储和多组件运维成本（<a target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot/blob/main/LICENSE">许可证</a>）。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot">TypeScript</a>
-· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+229★</a>
-· API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot">15,541★</a> ·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot/blob/main/LICENSE">MIT</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot/commit/5c438b34816de6693ab3ce36ea83eb471ca670df">最近提交
-5c438b3（2026-12-13 UTC）</a></p>
-<h3 id="nousresearchhermes-agent"><a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">NousResearch/hermes-agent</a></h3>
-<p>Hermes Agent 把技能自我改进、持久记忆、历史会话检索、定时任务、并行子
-Agent、消息网关和多种终端后端组合成一个可迁移的 Agent
-运行时，并允许切换模型提供商（<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">README</a>）。它适合研究
-Agent 如何从一次性 CLI
-变成能跨会话、跨平台工作的个人自动化系统；限制是权限、凭据、命令执行和容器隔离必须自行审查，技能与记忆的“会学习”也不能替代对真实任务可靠性的验证（<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE">许可证</a>）。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent">Python</a>
-· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+342★</a>
-· API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent">271,149★</a>
-·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE">MIT</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/commit/759a620fb99002fd5254ee631734b229e0608e0f">最近提交
-759a620（2026-12-13 UTC）</a></p>
-<h3 id="weave-osrouter"><a target="_blank" rel="noopener" href="https://github.com/weave-os/router#readme">weave-os/router</a></h3>
-<p>Weave Router 是一个模型代理，为每个 API 请求选择模型，兼容
-Anthropic、OpenAI 和 Gemini，并支持流式传输、工具调用、视觉和 HMM
-classifier
-policy（<a target="_blank" rel="noopener" href="https://github.com/weave-os/router#readme">README</a>）。它适合做模型路由、成本控制和本地可观测性的实验；限制是
-README 明确优先推荐托管服务，自托管 HMM 不包含托管服务的训练、在线学习和
-registry，本地 compose 默认还是只用于开发的 stub
-classifier（<a target="_blank" rel="noopener" href="https://github.com/weave-os/router/blob/main/LICENSE">许可证</a>）。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/weave-os/router">Go</a> ·
-日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+293★</a> ·
-API 总星标：<a target="_blank" rel="noopener" href="https://github.com/weave-os/router">6,309★</a> ·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/weave-os/router/blob/main/LICENSE">Apache-2.0</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/weave-os/router/commit/579b5a4a79dd210f3651d457b0a0625c3185f0aa">最近提交
-579b5a4（2026-12-13 UTC）</a></p>
-<h2 id="快速浏览">快速浏览</h2>
+<h2 id="今日要点"><a class="markdownIt-Anchor" href="#今日要点"></a> 今日要点</h2>
+<p>今天最强的信号，是 coding agent 正在补齐“执行之后的控制面”：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">Context Mode</a> 把工具输出留在本地索引，只将需要的部分送回上下文；<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme">Cloudflare security-audit</a> 把全仓库审计、变更复核和隔离验证组织成可重复的 skill；<a target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX#readme">ARTEX</a> 则把渗透测试的资产、探索过程、请求响应证据和审批边界串成闭环。它们共同指向同一个工程问题：Agent 的价值不只在于生成答案，还在于能说明读了什么、做了什么、如何验证，以及哪里仍然需要人来确认。</p>
+<p>入口形态继续外扩，但真正值得看的不是“支持多少平台”：<a target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot#readme">LangBot</a> 把聊天平台、知识库、工作流、插件和 MCP 放进一个控制面，<a target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot#readme">OpenBot</a> 用 AG-UI、MCP 和权限/审批/审计连接内外部 Agent，<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">Hermes Agent</a> 则把记忆、技能、消息网关、定时任务和隔离后端放进一个可迁移的运行时。下一步的分水岭会是凭据、权限、故障回退和数据边界，而不是界面上多一个聊天窗口。</p>
+<p>数据与底层运行时也在变成可组合部件：<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor#readme">World Monitor</a> 将实时信息铺到 Web、桌面、终端、SDK 和 MCP，<a target="_blank" rel="noopener" href="https://github.com/weave-os/router#readme">Weave Router</a> 在请求入口按策略选择模型，<a target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui#readme">GPUI</a> 则从 Rust 原生渲染和跨平台 UI 补上 Agent 产品的本地交互层。这里最值得学习的不是榜单排名，而是这些项目如何把数据源、模型、执行环境和 UI 拆成可以替换的边界。</p>
+<h2 id="值得尝试"><a class="markdownIt-Anchor" href="#值得尝试"></a> 值得尝试</h2>
+<h3 id="a-hrefhttpsgithubcommksglucontext-modereadmemksglucontext-modea"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcommksglucontext-modereadmemksglucontext-modea"></a> <a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">mksglu/context-mode</a></h3>
+<p>Context Mode 是一个本地插件，把文件、命令和工具输出放进沙箱与 SQLite FTS5 索引，只将 Agent 请求的部分送回上下文，并覆盖多个 coding agent（<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">README</a>）。它适合想研究上下文压缩、离线检索和“数据留在机器上”的开发者；限制是项目采用 Elastic License 2.0，安装要求 Node.js 24.15+，README 中的压缩比例属于项目自己的 benchmark，不能直接外推到所有工作流（<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/blob/main/LICENSE">许可证</a>）。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode">JavaScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,274★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode">37,942★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/blob/main/LICENSE">Elastic License 2.0</a> · <a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/commit/32e8e36b2e3e3384262e65ee8710a162f15da0bf">最近提交 32e8e36（2026-12-12 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomzed-industriesgpuireadmezed-industriesgpuia"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomzed-industriesgpuireadmezed-industriesgpuia"></a> <a target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui#readme">zed-industries/gpui</a></h3>
+<p>GPUI 是 Zed 团队用 Rust 编写的 GPU 加速 UI 框架，支持 macOS、Windows、Linux 和 WebAssembly，并提供 Flexbox 布局、声明式视图和显式状态（<a target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui#readme">README</a>）。它适合想研究 Rust 原生渲染、跨平台桌面和 Web UI 的开发者；限制是项目仍处于 1.0 之前，版本可能产生破坏性 API 变化，而且不承诺最低 Rust 版本（<a target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui/blob/main/LICENSE-APACHE">许可证</a>）。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui">Rust</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+649★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui">6,028★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui/blob/main/LICENSE-APACHE">Apache-2.0</a> · <a target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui/commit/5a8fc7705245321f2b099136710c4085c74b39ba">最近提交 5a8fc77（2026-12-12 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomlangbot-applangbotreadmelangbot-applangbota"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomlangbot-applangbotreadmelangbot-applangbota"></a> <a target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot#readme">langbot-app/LangBot</a></h3>
+<p>LangBot 把 Agent 接入 Discord、Telegram、Slack、微信、QQ、飞书和钉钉等聊天入口，并提供知识库、工作流、插件、MCP 与 Web 管理面板（<a target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot#readme">README</a>）。它适合想把模型能力放进社区、团队协作或客服流程的开发者；限制是社区维护的适配器不在官方测试覆盖内，平台权限、第三方模型和自托管升级会带来持续运维成本（<a target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot#readme">支持平台说明</a>）。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot">Python</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+927★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot">23,943★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot/blob/master/LICENSE">Apache-2.0</a> · <a target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot/commit/73c8ccc">最近提交 73c8ccc（2026-12-13 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcombaaraiartexreadmebaaraiartexa"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcombaaraiartexreadmebaaraiartexa"></a> <a target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX#readme">BaaRai/ARTEX</a></h3>
+<p>ARTEX 是一个自托管、模型无关的 LLM 驱动渗透测试平台：规划器拆分目标，Worker 调用真实安全工具，并把资产图、探索图以及捕获的请求/响应证据关联起来（<a target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX#readme">README</a>）。它适合安全工程师研究“Agent 如何在高风险任务中留下证据并受审批、范围和预算约束”；限制是运行会触及真实测试工具和目标，部署还涉及 Docker、PostgreSQL、代理隔离与模型服务，只能在明确授权的环境中试用（<a target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX/blob/main/LICENSE">许可证</a>）。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX">Go</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,090★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX">39,289★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX/blob/main/LICENSE">AGPL-3.0</a> · <a target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX/commit/ad8d12f8b18c9621a5ba92374dc6d07366f5af85">最近提交 ad8d12f（2026-12-12 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomcloudflaresecurity-audit-skillreadmecloudflaresecurity-audit-skilla"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomcloudflaresecurity-audit-skillreadmecloudflaresecurity-audit-skilla"></a> <a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme">cloudflare/security-audit-skill</a></h3>
+<p>security-audit 把全仓库安全审计、分支变更审查和六阶段隔离复现组织成 coding-agent skill，输出攻击路径、影响、修复建议和第二个独立检查的结果（<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme">README</a>）。它适合需要把安全检查接入日常开发或 CI 的团队；限制是默认审计不执行代码，README 明确将发现定义为需要确认的强线索，并且一次中型仓库审计可能需要 1–2.5 小时和额外模型费用（<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme">工作流说明</a>）。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill">JavaScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,416★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill">86,321★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill/blob/main/LICENSE">MIT</a> · <a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill/commit/b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6">最近提交 b76cf16（2026-12-09 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomkoala73worldmonitorreadmekoala73worldmonitora"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomkoala73worldmonitorreadmekoala73worldmonitora"></a> <a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor#readme">koala73/worldmonitor</a></h3>
+<p>World Monitor 是一个实时全球信息仪表盘，把新闻聚合、地缘政治与基础设施跟踪铺到 Web、Tauri 桌面端、终端面板、REST API、SDK 和 MCP server（<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor#readme">README</a>）。它适合研究实时数据产品如何同时服务人和 Agent；限制是数据质量取决于上游来源与第三方服务，部分功能需要凭据，AGPL-3.0 也要求商业集成先核对合规边界（<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor/blob/main/LICENSE">许可证</a>）。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor">TypeScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+607★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor">93,553★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor/blob/main/LICENSE">AGPL-3.0-only</a> · <a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor/commit/0e38c9cb3ec2f474f8ee4c46b390b5c2f45b5ead">最近提交 0e38c9c（2026-12-12 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomcopilotkitopenbotreadmecopilotkitopenbota"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomcopilotkitopenbotreadmecopilotkitopenbota"></a> <a target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot#readme">CopilotKit/OpenBot</a></h3>
+<p>OpenBot 是一个可自托管的 AI coworker 工作区：可以选择模型、接入内外部 Agent，通过 AG-UI 连接执行平台、通过 MCP 接入工具，并把身份、权限、审批和审计放在同一工作区（<a target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot#readme">README</a>）。它适合研究 Agent workspace 如何从单个对话扩展到 Web、桌面、移动端、聊天和 Kubernetes 部署；限制是企业功能和部分入口仍处于 early access，完整团队部署还要承担 PostgreSQL、持久化存储和多组件运维成本（<a target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot/blob/main/LICENSE">许可证</a>）。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot">TypeScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+229★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot">15,541★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot/blob/main/LICENSE">MIT</a> · <a target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot/commit/5c438b34816de6693ab3ce36ea83eb471ca670df">最近提交 5c438b3（2026-12-13 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomnousresearchhermes-agentreadmenousresearchhermes-agenta"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomnousresearchhermes-agentreadmenousresearchhermes-agenta"></a> <a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">NousResearch/hermes-agent</a></h3>
+<p>Hermes Agent 把技能自我改进、持久记忆、历史会话检索、定时任务、并行子 Agent、消息网关和多种终端后端组合成一个可迁移的 Agent 运行时，并允许切换模型提供商（<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">README</a>）。它适合研究 Agent 如何从一次性 CLI 变成能跨会话、跨平台工作的个人自动化系统；限制是权限、凭据、命令执行和容器隔离必须自行审查，技能与记忆的“会学习”也不能替代对真实任务可靠性的验证（<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE">许可证</a>）。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent">Python</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+342★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent">271,149★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE">MIT</a> · <a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/commit/759a620fb99002fd5254ee631734b229e0608e0f">最近提交 759a620（2026-12-13 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomweave-osrouterreadmeweave-osroutera"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomweave-osrouterreadmeweave-osroutera"></a> <a target="_blank" rel="noopener" href="https://github.com/weave-os/router#readme">weave-os/router</a></h3>
+<p>Weave Router 是一个模型代理，为每个 API 请求选择模型，兼容 Anthropic、OpenAI 和 Gemini，并支持流式传输、工具调用、视觉和 HMM classifier policy（<a target="_blank" rel="noopener" href="https://github.com/weave-os/router#readme">README</a>）。它适合做模型路由、成本控制和本地可观测性的实验；限制是 README 明确优先推荐托管服务，自托管 HMM 不包含托管服务的训练、在线学习和 registry，本地 compose 默认还是只用于开发的 stub classifier（<a target="_blank" rel="noopener" href="https://github.com/weave-os/router/blob/main/LICENSE">许可证</a>）。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/weave-os/router">Go</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+293★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/weave-os/router">6,309★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/weave-os/router/blob/main/LICENSE">Apache-2.0</a> · <a target="_blank" rel="noopener" href="https://github.com/weave-os/router/commit/579b5a4a79dd210f3651d457b0a0625c3185f0aa">最近提交 579b5a4（2026-12-13 UTC）</a></p>
+<h2 id="快速浏览"><a class="markdownIt-Anchor" href="#快速浏览"></a> 快速浏览</h2>
 <div class="briefing-quick-list">
-<p><a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme"><span class="briefing-quick-item__source">上下文治理 · JavaScript · +1,274/日
-· 37,942★</span><span class="briefing-quick-item__body"><strong>mksglu/context-mode</strong><small>把工具输出留在本地索引，只将
-Agent 需要的部分送回上下文。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui#readme"><span class="briefing-quick-item__source">Rust UI · Rust · +649/日 ·
-6,028★</span><span class="briefing-quick-item__body"><strong>zed-industries/gpui</strong><small>为跨平台原生应用提供
-GPU 加速的 Rust UI 基础设施。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot#readme"><span class="briefing-quick-item__source">聊天 Agent · Python · +927/日 ·
-23,943★</span><span class="briefing-quick-item__body"><strong>langbot-app/LangBot</strong><small>把多平台聊天、知识库和工作流接到同一个
-Agent 控制面。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX#readme"><span class="briefing-quick-item__source">安全执行 · Go · +1,090/日 ·
-39,289★</span><span class="briefing-quick-item__body"><strong>BaaRai/ARTEX</strong><small>让渗透测试
-Agent 在审批、范围和证据约束下执行真实工具。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme"><span class="briefing-quick-item__source">安全审计 · JavaScript · +1,416/日 ·
-86,321★</span><span class="briefing-quick-item__body"><strong>cloudflare/security-audit-skill</strong><small>把全仓库审计、分支复核和隔离复现做成
-coding-agent skill。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor#readme"><span class="briefing-quick-item__source">实时信息面 · TypeScript · +607/日 ·
-93,553★</span><span class="briefing-quick-item__body"><strong>koala73/worldmonitor</strong><small>把实时全球信息铺到
-Web、桌面、终端、SDK 和 MCP。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot#readme"><span class="briefing-quick-item__source">Agent 工作区 · TypeScript · +229/日
-· 15,541★</span><span class="briefing-quick-item__body"><strong>CopilotKit/OpenBot</strong><small>用
-AG-UI、MCP、权限和审批把多个 Agent
-接进同一个工作区。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme"><span class="briefing-quick-item__source">个人 Agent · Python · +342/日 ·
-271,149★</span><span class="briefing-quick-item__body"><strong>NousResearch/hermes-agent</strong><small>把记忆、技能、消息网关、定时任务和子
-Agent 组合成运行时。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/weave-os/router#readme"><span class="briefing-quick-item__source">模型路由 · Go · +293/日 ·
-6,309★</span><span class="briefing-quick-item__body"><strong>weave-os/router</strong><small>按策略为每个请求选择模型，并保留自托管入口。</small></span><span class="briefing-quick-item__arrow">↗</span></a></p>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme"><span class="briefing-quick-item__source">上下文治理 · JavaScript · +1,274/日 · 37,942★</span><span class="briefing-quick-item__body"><strong>mksglu/context-mode</strong><small>把工具输出留在本地索引，只将 Agent 需要的部分送回上下文。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/zed-industries/gpui#readme"><span class="briefing-quick-item__source">Rust UI · Rust · +649/日 · 6,028★</span><span class="briefing-quick-item__body"><strong>zed-industries/gpui</strong><small>为跨平台原生应用提供 GPU 加速的 Rust UI 基础设施。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/langbot-app/LangBot#readme"><span class="briefing-quick-item__source">聊天 Agent · Python · +927/日 · 23,943★</span><span class="briefing-quick-item__body"><strong>langbot-app/LangBot</strong><small>把多平台聊天、知识库和工作流接到同一个 Agent 控制面。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/BaaRai/ARTEX#readme"><span class="briefing-quick-item__source">安全执行 · Go · +1,090/日 · 39,289★</span><span class="briefing-quick-item__body"><strong>BaaRai/ARTEX</strong><small>让渗透测试 Agent 在审批、范围和证据约束下执行真实工具。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme"><span class="briefing-quick-item__source">安全审计 · JavaScript · +1,416/日 · 86,321★</span><span class="briefing-quick-item__body"><strong>cloudflare/security-audit-skill</strong><small>把全仓库审计、分支复核和隔离复现做成 coding-agent skill。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor#readme"><span class="briefing-quick-item__source">实时信息面 · TypeScript · +607/日 · 93,553★</span><span class="briefing-quick-item__body"><strong>koala73/worldmonitor</strong><small>把实时全球信息铺到 Web、桌面、终端、SDK 和 MCP。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/CopilotKit/OpenBot#readme"><span class="briefing-quick-item__source">Agent 工作区 · TypeScript · +229/日 · 15,541★</span><span class="briefing-quick-item__body"><strong>CopilotKit/OpenBot</strong><small>用 AG-UI、MCP、权限和审批把多个 Agent 接进同一个工作区。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme"><span class="briefing-quick-item__source">个人 Agent · Python · +342/日 · 271,149★</span><span class="briefing-quick-item__body"><strong>NousResearch/hermes-agent</strong><small>把记忆、技能、消息网关、定时任务和子 Agent 组合成运行时。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/weave-os/router#readme"><span class="briefing-quick-item__source">模型路由 · Go · +293/日 · 6,309★</span><span class="briefing-quick-item__body"><strong>weave-os/router</strong><small>按策略为每个请求选择模型，并保留自托管入口。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
 </div>
 
                 
