@@ -18,12 +18,12 @@
   <meta name="author" content="Polaris">
   <meta name="keywords" content="">
   
-    <meta name="description" content="GITHUB TRENDING · 2026.12.05   本文采用 GitHub all-languages 日榜的 2026-12-05 快照：11 个候选中保留 8 个，重点观察 Agent 如何从技能包、界面和浏览器工具，走向带审批、审计、沙箱与凭据边界的真实执行环境。日榜 stars 只是注意力信号；许可证、权限模型、数据暴露和人工复核，才决定项目是否值得长期采用。   Agen">
+    <meta name="description" content="GITHUB TRENDING · 2026.12.05   本文采用 GitHub all-languages 日榜的 2026-12-05 快照：11 个候选中保留 8 个，重点观察 Agent 如何从技能包、界面和浏览器工具，走向带审批、审计、沙箱与凭据边界的真实执行环境。日榜 stars 只是注意力信号；许可证、权限模型、数据暴露和人工复核，才决定项目是否值得长期采用。   Agent">
 <meta property="og:type" content="article">
 <meta property="og:title" content="2026-12-05 GitHub 热榜简报：Agent 从技能走向受控执行">
 <meta property="og:url" content="https://www.polarisac.top/2026/12/05/daily-github-trending-2026-12-05/index.html">
 <meta property="og:site_name" content="Polarisのblog">
-<meta property="og:description" content="GITHUB TRENDING · 2026.12.05   本文采用 GitHub all-languages 日榜的 2026-12-05 快照：11 个候选中保留 8 个，重点观察 Agent 如何从技能包、界面和浏览器工具，走向带审批、审计、沙箱与凭据边界的真实执行环境。日榜 stars 只是注意力信号；许可证、权限模型、数据暴露和人工复核，才决定项目是否值得长期采用。   Agen">
+<meta property="og:description" content="GITHUB TRENDING · 2026.12.05   本文采用 GitHub all-languages 日榜的 2026-12-05 快照：11 个候选中保留 8 个，重点观察 Agent 如何从技能包、界面和浏览器工具，走向带审批、审计、沙箱与凭据边界的真实执行环境。日榜 stars 只是注意力信号；许可证、权限模型、数据暴露和人工复核，才决定项目是否值得长期采用。   Agent">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.polarisac.top/img/covers/pixiv-weekly/2026-08-23/pixiv-rank-005-148521465.jpg">
 <meta property="article:published_time" content="2026-12-05T01:00:00.000Z">
@@ -355,39 +355,189 @@
               <div class="markdown-body">
                 
                 <div class="briefing-masthead">
-  <p class="briefing-masthead__eyebrow">GITHUB TRENDING · 2026.12.05</p>
-  <p>本文采用 <a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">GitHub all-languages 日榜</a>的 2026-12-05 快照：11 个候选中保留 8 个，重点观察 Agent 如何从技能包、界面和浏览器工具，走向带审批、审计、沙箱与凭据边界的真实执行环境。日榜 stars 只是注意力信号；许可证、权限模型、数据暴露和人工复核，才决定项目是否值得长期采用。</p>
-  <div class="briefing-masthead__topics"><span>Agent Skills</span><span>Generative UI</span><span>本地 Agent</span><span>浏览器 MCP</span><span>密钥边界</span><span>容器运行时</span><span>安全研究</span><span>金融研究</span></div>
+<p class="briefing-masthead__eyebrow">
+GITHUB TRENDING · 2026.12.05
+</p>
+<p>
+本文采用 <a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">GitHub
+all-languages 日榜</a>的 2026-12-05 快照：11 个候选中保留 8 个，重点观察
+Agent
+如何从技能包、界面和浏览器工具，走向带审批、审计、沙箱与凭据边界的真实执行环境。日榜
+stars
+只是注意力信号；许可证、权限模型、数据暴露和人工复核，才决定项目是否值得长期采用。
+</p>
+<div class="briefing-masthead__topics">
+<span>Agent Skills</span><span>Generative UI</span><span>本地
+Agent</span><span>浏览器
+MCP</span><span>密钥边界</span><span>容器运行时</span><span>安全研究</span><span>金融研究</span>
 </div>
-
+</div>
 <span id="more"></span>
-<h2 id="今日要点"><a href="#今日要点" class="headerlink" title="今日要点"></a>今日要点</h2><p>这份日榜的主线不是“再来一个模型”，而是 Agent 的工作面正在被拆成可组合层：<a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills#readme">mattpocock/skills</a>把需求澄清、TDD、调试和架构改进写成可安装技能，<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme">OpenUI</a>把模型输出限制在组件契约并流式渲染，<a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker#readme">OpenWorker</a>则把权限、审批、审计和沙箱放进 Agent 应用的架构层。</p>
-<p>另一条线是执行与信任边界：<a target="_blank" rel="noopener" href="https://github.com/Infisical/infisical#readme">Infisical</a>用代理和短时会话隔离 Agent 凭据，<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp#readme">Chrome DevTools MCP</a>把浏览器调试和性能分析接入 MCP，<a target="_blank" rel="noopener" href="https://github.com/ravindu644/Droidspaces-OSS#readme">Droidspaces</a>提供 Android/Linux 上的特权容器实验，<a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon#readme">Decepticon</a>把授权红队放进隔离沙箱，<a target="_blank" rel="noopener" href="https://github.com/TauricResearch/TradingAgents#readme">TradingAgents</a>则把研究结果与来源绑定。真正值得学习的不是“Agent 能做什么”，而是“谁批准、凭据在哪、结果能否复核”。</p>
-<h2 id="值得尝试"><a href="#值得尝试" class="headerlink" title="值得尝试"></a>值得尝试</h2><h3 id="mattpocock-skills"><a href="#mattpocock-skills" class="headerlink" title="mattpocock/skills"></a><a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills#readme">mattpocock/skills</a></h3><p>它把需求澄清、TDD、调试和架构改进等工程实践写成可安装的 Agent Skills，并为 Claude、Codex、Cursor 等宿主提供安装路径。适合希望把 coding agent 从“直接写代码”改造成可审阅流程的开发者；限制是它属于方法与技能集合而非独立测试框架，宿主自动触发、权限模型和滚动更新都会影响复现。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills">Shell</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+694★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">339,577★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills/blob/main/LICENSE">MIT</a> · 最近提交：<a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills/commits/main">2026-12-04 UTC</a></p>
-<h3 id="thesysdev-openui"><a href="#thesysdev-openui" class="headerlink" title="thesysdev/openui"></a><a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme">thesysdev/openui</a></h3><p>OpenUI 用 OpenUI Lang 让模型输出结构化、可流式渲染的界面，并提供 React、Vue、Svelte、Angular 运行时、组件库和 CLI。它适合构建 Agent UI、Copilot 或动态表单/图表的前端开发者；README 的七个场景基准报告了相对 JSON 格式的 token 优势，但这仍是项目自有测试。限制是输出受组件契约、模型质量和运行时支持约束，不能把单次 benchmark 外推为所有业务的成本收益。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui">TypeScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+231★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">17,232★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui/blob/main/LICENSE">MIT</a> · 最近 Release：<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui/releases/tag/%40openuidev/devtools%400.3.2">@openuidev/devtools@0.3.2（2026-12-04 UTC）</a></p>
-<h3 id="andrewyng-openworker"><a href="#andrewyng-openworker" class="headerlink" title="andrewyng/openworker"></a><a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker#readme">andrewyng/openworker</a></h3><p>OpenWorker 既是本地桌面 coworker，也提供 Harness SDK，把 Agent loop、工具调用、审批、流式输出和持久会话封装给桌面或网页应用；README 还把危险操作的硬性门槛、审批阶梯、审计轨迹和 sandbox 写成架构的一部分。它适合需要让 Agent 进入真实工作目录，同时保留人工审批和可追责记录的个人开发者或团队。限制是桌面端仍处于 open beta，Windows 构建尚未签名，SDK、模型和沙箱能力也会随具体平台配置变化。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker">Python</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+297★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">20,430★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker/blob/main/LICENSE">MIT</a> · 最近提交：<a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker/commits/main">2026-12-04 UTC</a></p>
-<h3 id="ravindu644-Droidspaces-OSS"><a href="#ravindu644-Droidspaces-OSS" class="headerlink" title="ravindu644/Droidspaces-OSS"></a><a target="_blank" rel="noopener" href="https://github.com/ravindu644/Droidspaces-OSS#readme">ravindu644/Droidspaces-OSS</a></h3><p>Droidspaces 在已 root 的 Android 手机或 Linux 电脑上运行带独立 init、网络和服务的完整 Linux 发行版容器，而不是 chroot、PRoot 或虚拟机，并覆盖桌面、GPU、声音和容器内 Docker/Podman 等场景。它适合想研究移动端 Linux runtime、手机家庭服务器和容器边界的工程师。限制是它属于特权容器运行时，README 明确警告容器内的恶意 root 进程可能触达宿主机，不应把不可信代码放进去；Android 设备还必须满足 root 和硬件条件。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/ravindu644/Droidspaces-OSS">Kotlin</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+135★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">3,090★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/ravindu644/Droidspaces-OSS/blob/main/LICENSE">GPL-3.0</a> · 最近 Release：<a target="_blank" rel="noopener" href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.2.0">v7.2.0（2026-11-07 UTC）</a></p>
-<h3 id="BitterSecurity-Decepticon"><a href="#BitterSecurity-Decepticon" class="headerlink" title="BitterSecurity/Decepticon"></a><a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon#readme">BitterSecurity/Decepticon</a></h3><p>Decepticon 把授权红队过程组织成自主 Agent，支持按目标和规则执行的多阶段安全评估，并用 Kali sandbox、双网络和多个专用 Agent 隔离运行上下文。它适合安全工程师在明确授权的实验环境中研究 Agent 如何处理复杂、需要持续状态的防守验证；限制是明显的双重用途，项目自身要求取得系统所有者的书面授权，沙箱也不能替代网络隔离、凭据隔离和人工复核。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon">Python</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+28★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">7,211★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon/blob/main/LICENSE">Apache-2.0</a> · 最近 Release：<a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon/releases/tag/v2.2.2">v2.2.2（2026-10-28 UTC）</a></p>
-<h3 id="Infisical-infisical"><a href="#Infisical-infisical" class="headerlink" title="Infisical/infisical"></a><a target="_blank" rel="noopener" href="https://github.com/Infisical/infisical#readme">Infisical/infisical</a></h3><p>Infisical 把 secrets、证书、特权访问和 AI Agent 访问放进同一套安全基础设施；其中 Agent Vault 通过代理在网络边界附加真实凭据，并提供按访问包签发的限时会话和请求日志。它适合平台工程师研究如何让 Agent 调用外部 API 而不直接持有长期密钥。限制是仓库的 <code>ee</code> 目录包含需要 Infisical 许可的企业功能，自托管还要承担 Docker、升级和安全运营成本。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/Infisical/infisical">TypeScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+66★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">31,386★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/Infisical/infisical/blob/main/LICENSE">MIT（<code>ee</code> 目录另有许可边界）</a> · 最近 Release：<a target="_blank" rel="noopener" href="https://github.com/Infisical/infisical/releases/tag/v0.167.23">v0.167.23（2026-12-04 UTC）</a></p>
-<h3 id="ChromeDevTools-chrome-devtools-mcp"><a href="#ChromeDevTools-chrome-devtools-mcp" class="headerlink" title="ChromeDevTools/chrome-devtools-mcp"></a><a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp#readme">ChromeDevTools/chrome-devtools-mcp</a></h3><p>这个 MCP server 和 CLI 把实时 Chrome 的性能 trace、网络请求、截图、控制台和可靠自动化能力交给 coding agent，底层使用 Chrome DevTools 与 Puppeteer。它适合前端性能分析、浏览器调试和需要可观察反馈的网页自动化；限制是官方只支持 Google Chrome 与 Chrome for Testing，浏览器内容会暴露给 MCP 客户端，而且使用统计默认开启，需要按 README 选择退出。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp">TypeScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+158★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">60,619★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE">Apache-2.0</a> · 最近 Release：<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.15.0">v1.15.0（2026-12-02 UTC）</a></p>
-<h3 id="TauricResearch-TradingAgents"><a href="#TauricResearch-TradingAgents" class="headerlink" title="TauricResearch/TradingAgents"></a><a target="_blank" rel="noopener" href="https://github.com/TauricResearch/TradingAgents#readme">TauricResearch/TradingAgents</a></h3><p>TradingAgents 是一个 Agentic Finance Research CLI：主 Agent 先规划问题，再调用数据与计算工具，并把任务分给股票、宏观、量化和风险等专用 Agent；README 还说明回答中的数字会标注来源，并可导出 PDF 或 Markdown。它适合研究人员和量化开发者学习“带证据的多 Agent 研究工作流”，但项目明确只做研究与回答、不执行交易。限制是需要模型与数据提供商的 API/登录配置，研究质量仍取决于数据源、模型和人工复核，不能把来源标注误读成投资结论。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/TauricResearch/TradingAgents">TypeScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+215★</a> · 日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">125,137★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/TauricResearch/TradingAgents/blob/main/LICENSE">Apache-2.0</a> · 最近 Release：<a target="_blank" rel="noopener" href="https://github.com/TauricResearch/TradingAgents/releases/tag/v1.0.2">v1.0.2（2026-12-04 UTC）</a></p>
-<h2 id="快速浏览"><a href="#快速浏览" class="headerlink" title="快速浏览"></a>快速浏览</h2><div class="briefing-quick-list">
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/mattpocock/skills#readme"><span class="briefing-quick-item__source">Agent Skills · Shell · +694/日 · 339,577★</span><span class="briefing-quick-item__body"><strong>mattpocock/skills</strong><small>把需求澄清、TDD、调试和架构改进变成可安装的 Agent 技能。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme"><span class="briefing-quick-item__source">Generative UI · TypeScript · +231/日 · 17,232★</span><span class="briefing-quick-item__body"><strong>thesysdev/openui</strong><small>用流式语言和组件契约生成跨框架的结构化界面。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker#readme"><span class="briefing-quick-item__source">本地 Agent · Python · +297/日 · 20,430★</span><span class="briefing-quick-item__body"><strong>andrewyng/openworker</strong><small>把本地 coworker、Harness SDK、审批和沙箱组合成可控执行面。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/ravindu644/Droidspaces-OSS#readme"><span class="briefing-quick-item__source">移动容器 · Kotlin · +135/日 · 3,090★</span><span class="briefing-quick-item__body"><strong>ravindu644/Droidspaces-OSS</strong><small>在 rooted Android 或 Linux 上运行带独立 init 的完整发行版容器。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon#readme"><span class="briefing-quick-item__source">授权红队 · Python · +28/日 · 7,211★</span><span class="briefing-quick-item__body"><strong>BitterSecurity/Decepticon</strong><small>把授权安全评估放进隔离网络和沙箱中的多 Agent 流程。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/Infisical/infisical#readme"><span class="briefing-quick-item__source">密钥边界 · TypeScript · +66/日 · 31,386★</span><span class="briefing-quick-item__body"><strong>Infisical/infisical</strong><small>用代理、限时会话和日志让 Agent 访问 API 而不持有长期密钥。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp#readme"><span class="briefing-quick-item__source">浏览器 MCP · TypeScript · +158/日 · 60,619★</span><span class="briefing-quick-item__body"><strong>ChromeDevTools/chrome-devtools-mcp</strong><small>把 trace、网络、控制台和 Puppeteer 自动化接到 coding agent。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
-  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/TauricResearch/TradingAgents#readme"><span class="briefing-quick-item__source">金融研究 · TypeScript · +215/日 · 125,137★</span><span class="briefing-quick-item__body"><strong>TauricResearch/TradingAgents</strong><small>用多 Agent、数据工具和来源标注生成可复核的研究回答。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+<h2 id="今日要点">今日要点</h2>
+<p>这份日榜的主线不是“再来一个模型”，而是 Agent
+的工作面正在被拆成可组合层：<a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills#readme">mattpocock/skills</a>把需求澄清、TDD、调试和架构改进写成可安装技能，<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme">OpenUI</a>把模型输出限制在组件契约并流式渲染，<a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker#readme">OpenWorker</a>则把权限、审批、审计和沙箱放进
+Agent 应用的架构层。</p>
+<p>另一条线是执行与信任边界：<a target="_blank" rel="noopener" href="https://github.com/Infisical/infisical#readme">Infisical</a>用代理和短时会话隔离
+Agent
+凭据，<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp#readme">Chrome
+DevTools MCP</a>把浏览器调试和性能分析接入
+MCP，<a target="_blank" rel="noopener" href="https://github.com/ravindu644/Droidspaces-OSS#readme">Droidspaces</a>提供
+Android/Linux
+上的特权容器实验，<a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon#readme">Decepticon</a>把授权红队放进隔离沙箱，<a target="_blank" rel="noopener" href="https://github.com/TauricResearch/TradingAgents#readme">TradingAgents</a>则把研究结果与来源绑定。真正值得学习的不是“Agent
+能做什么”，而是“谁批准、凭据在哪、结果能否复核”。</p>
+<h2 id="值得尝试">值得尝试</h2>
+<h3 id="mattpocockskills"><a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills#readme">mattpocock/skills</a></h3>
+<p>它把需求澄清、TDD、调试和架构改进等工程实践写成可安装的 Agent
+Skills，并为 Claude、Codex、Cursor 等宿主提供安装路径。适合希望把 coding
+agent
+从“直接写代码”改造成可审阅流程的开发者；限制是它属于方法与技能集合而非独立测试框架，宿主自动触发、权限模型和滚动更新都会影响复现。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills">Shell</a> ·
+日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+694★</a> ·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">339,577★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills/blob/main/LICENSE">MIT</a>
+·
+最近提交：<a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills/commits/main">2026-12-04
+UTC</a></p>
+<h3 id="thesysdevopenui"><a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme">thesysdev/openui</a></h3>
+<p>OpenUI 用 OpenUI Lang 让模型输出结构化、可流式渲染的界面，并提供
+React、Vue、Svelte、Angular 运行时、组件库和 CLI。它适合构建 Agent
+UI、Copilot 或动态表单/图表的前端开发者；README 的七个场景基准报告了相对
+JSON 格式的 token
+优势，但这仍是项目自有测试。限制是输出受组件契约、模型质量和运行时支持约束，不能把单次
+benchmark 外推为所有业务的成本收益。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui">TypeScript</a>
+· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+231★</a>
+·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">17,232★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui/blob/main/LICENSE">MIT</a>
+· 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui/releases/tag/%40openuidev/devtools%400.3.2"><span class="citation" data-cites="openuidev/devtools">@openuidev/devtools</span><span class="citation" data-cites="0.3.2">@0.3.2</span>（2026-12-04
+UTC）</a></p>
+<h3 id="andrewyngopenworker"><a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker#readme">andrewyng/openworker</a></h3>
+<p>OpenWorker 既是本地桌面 coworker，也提供 Harness SDK，把 Agent
+loop、工具调用、审批、流式输出和持久会话封装给桌面或网页应用；README
+还把危险操作的硬性门槛、审批阶梯、审计轨迹和 sandbox
+写成架构的一部分。它适合需要让 Agent
+进入真实工作目录，同时保留人工审批和可追责记录的个人开发者或团队。限制是桌面端仍处于
+open beta，Windows
+构建尚未签名，SDK、模型和沙箱能力也会随具体平台配置变化。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker">Python</a>
+· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+297★</a>
+·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">20,430★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker/blob/main/LICENSE">MIT</a>
+·
+最近提交：<a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker/commits/main">2026-12-04
+UTC</a></p>
+<h3 id="ravindu644droidspaces-oss"><a target="_blank" rel="noopener" href="https://github.com/ravindu644/Droidspaces-OSS#readme">ravindu644/Droidspaces-OSS</a></h3>
+<p>Droidspaces 在已 root 的 Android 手机或 Linux 电脑上运行带独立
+init、网络和服务的完整 Linux 发行版容器，而不是 chroot、PRoot
+或虚拟机，并覆盖桌面、GPU、声音和容器内 Docker/Podman
+等场景。它适合想研究移动端 Linux
+runtime、手机家庭服务器和容器边界的工程师。限制是它属于特权容器运行时，README
+明确警告容器内的恶意 root
+进程可能触达宿主机，不应把不可信代码放进去；Android 设备还必须满足 root
+和硬件条件。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/ravindu644/Droidspaces-OSS">Kotlin</a>
+· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+135★</a>
+·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">3,090★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/ravindu644/Droidspaces-OSS/blob/main/LICENSE">GPL-3.0</a>
+· 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/ravindu644/Droidspaces-OSS/releases/tag/v7.2.0">v7.2.0（2026-11-07
+UTC）</a></p>
+<h3 id="bittersecuritydecepticon"><a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon#readme">BitterSecurity/Decepticon</a></h3>
+<p>Decepticon 把授权红队过程组织成自主
+Agent，支持按目标和规则执行的多阶段安全评估，并用 Kali
+sandbox、双网络和多个专用 Agent
+隔离运行上下文。它适合安全工程师在明确授权的实验环境中研究 Agent
+如何处理复杂、需要持续状态的防守验证；限制是明显的双重用途，项目自身要求取得系统所有者的书面授权，沙箱也不能替代网络隔离、凭据隔离和人工复核。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon">Python</a>
+· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+28★</a> ·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">7,211★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon/blob/main/LICENSE">Apache-2.0</a>
+· 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon/releases/tag/v2.2.2">v2.2.2（2026-10-28
+UTC）</a></p>
+<h3 id="infisicalinfisical"><a target="_blank" rel="noopener" href="https://github.com/Infisical/infisical#readme">Infisical/infisical</a></h3>
+<p>Infisical 把 secrets、证书、特权访问和 AI Agent
+访问放进同一套安全基础设施；其中 Agent Vault
+通过代理在网络边界附加真实凭据，并提供按访问包签发的限时会话和请求日志。它适合平台工程师研究如何让
+Agent 调用外部 API 而不直接持有长期密钥。限制是仓库的 <code>ee</code>
+目录包含需要 Infisical 许可的企业功能，自托管还要承担
+Docker、升级和安全运营成本。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/Infisical/infisical">TypeScript</a>
+· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+66★</a> ·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">31,386★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/Infisical/infisical/blob/main/LICENSE">MIT（<code>ee</code>
+目录另有许可边界）</a> · 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/Infisical/infisical/releases/tag/v0.167.23">v0.167.23（2026-12-04
+UTC）</a></p>
+<h3 id="chromedevtoolschrome-devtools-mcp"><a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp#readme">ChromeDevTools/chrome-devtools-mcp</a></h3>
+<p>这个 MCP server 和 CLI 把实时 Chrome 的性能
+trace、网络请求、截图、控制台和可靠自动化能力交给 coding agent，底层使用
+Chrome DevTools 与
+Puppeteer。它适合前端性能分析、浏览器调试和需要可观察反馈的网页自动化；限制是官方只支持
+Google Chrome 与 Chrome for Testing，浏览器内容会暴露给 MCP
+客户端，而且使用统计默认开启，需要按 README 选择退出。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp">TypeScript</a>
+· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+158★</a>
+·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">60,619★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE">Apache-2.0</a>
+· 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.15.0">v1.15.0（2026-12-02
+UTC）</a></p>
+<h3 id="tauricresearchtradingagents"><a target="_blank" rel="noopener" href="https://github.com/TauricResearch/TradingAgents#readme">TauricResearch/TradingAgents</a></h3>
+<p>TradingAgents 是一个 Agentic Finance Research CLI：主 Agent
+先规划问题，再调用数据与计算工具，并把任务分给股票、宏观、量化和风险等专用
+Agent；README 还说明回答中的数字会标注来源，并可导出 PDF 或
+Markdown。它适合研究人员和量化开发者学习“带证据的多 Agent
+研究工作流”，但项目明确只做研究与回答、不执行交易。限制是需要模型与数据提供商的
+API/登录配置，研究质量仍取决于数据源、模型和人工复核，不能把来源标注误读成投资结论。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/TauricResearch/TradingAgents">TypeScript</a>
+· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+215★</a>
+·
+日榜快照总星标：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">125,137★</a>
+·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/TauricResearch/TradingAgents/blob/main/LICENSE">Apache-2.0</a>
+· 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/TauricResearch/TradingAgents/releases/tag/v1.0.2">v1.0.2（2026-12-04
+UTC）</a></p>
+<h2 id="快速浏览">快速浏览</h2>
+<div class="briefing-quick-list">
+<p><a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/mattpocock/skills#readme"><span class="briefing-quick-item__source">Agent Skills · Shell · +694/日 ·
+339,577★</span><span class="briefing-quick-item__body"><strong>mattpocock/skills</strong><small>把需求澄清、TDD、调试和架构改进变成可安装的
+Agent 技能。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme"><span class="briefing-quick-item__source">Generative UI · TypeScript · +231/日
+· 17,232★</span><span class="briefing-quick-item__body"><strong>thesysdev/openui</strong><small>用流式语言和组件契约生成跨框架的结构化界面。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker#readme"><span class="briefing-quick-item__source">本地 Agent · Python · +297/日 ·
+20,430★</span><span class="briefing-quick-item__body"><strong>andrewyng/openworker</strong><small>把本地
+coworker、Harness SDK、审批和沙箱组合成可控执行面。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/ravindu644/Droidspaces-OSS#readme"><span class="briefing-quick-item__source">移动容器 · Kotlin · +135/日 ·
+3,090★</span><span class="briefing-quick-item__body"><strong>ravindu644/Droidspaces-OSS</strong><small>在
+rooted Android 或 Linux 上运行带独立 init
+的完整发行版容器。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon#readme"><span class="briefing-quick-item__source">授权红队 · Python · +28/日 ·
+7,211★</span><span class="briefing-quick-item__body"><strong>BitterSecurity/Decepticon</strong><small>把授权安全评估放进隔离网络和沙箱中的多
+Agent 流程。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/Infisical/infisical#readme"><span class="briefing-quick-item__source">密钥边界 · TypeScript · +66/日 ·
+31,386★</span><span class="briefing-quick-item__body"><strong>Infisical/infisical</strong><small>用代理、限时会话和日志让
+Agent 访问 API 而不持有长期密钥。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp#readme"><span class="briefing-quick-item__source">浏览器 MCP · TypeScript · +158/日 ·
+60,619★</span><span class="briefing-quick-item__body"><strong>ChromeDevTools/chrome-devtools-mcp</strong><small>把
+trace、网络、控制台和 Puppeteer 自动化接到 coding
+agent。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/TauricResearch/TradingAgents#readme"><span class="briefing-quick-item__source">金融研究 · TypeScript · +215/日 ·
+125,137★</span><span class="briefing-quick-item__body"><strong>TauricResearch/TradingAgents</strong><small>用多
+Agent、数据工具和来源标注生成可复核的研究回答。</small></span><span class="briefing-quick-item__arrow">↗</span></a></p>
 </div>
 
                 
