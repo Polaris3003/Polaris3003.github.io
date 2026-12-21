@@ -347,366 +347,140 @@
             
               <div class="markdown-body">
                 
-                <h2 id="今日论文概览">今日论文概览</h2>
-<p>今日收录 <strong>27 篇唯一论文</strong>：AI 主题 19 篇、金融主题 10
-篇，其中 2 篇为双主题；重点关注 6 篇，均已阅读原文（5 篇 arXiv PDF、1 篇
-arXiv HTML）。其余 21
-篇仅依据摘要撰写。文中实验结论均归于作者报告，未独立复现；金融论文区分模型拟合、统计证据与真实可交易结果，本文不构成投资建议。</p>
+                <h2 id="今日论文概览"><a class="markdownIt-Anchor" href="#今日论文概览"></a> 今日论文概览</h2>
+<p>今日收录 <strong>27 篇唯一论文</strong>：AI 主题 19 篇、金融主题 10 篇，其中 2 篇为双主题；重点关注 6 篇，均已阅读原文（5 篇 arXiv PDF、1 篇 arXiv HTML）。其余 21 篇仅依据摘要撰写。文中实验结论均归于作者报告，未独立复现；金融论文区分模型拟合、统计证据与真实可交易结果，本文不构成投资建议。</p>
 <span id="more"></span>
-<h2 id="重点关注">重点关注</h2>
-<h3 id="语言模型绘制非洲贫困与疟疾地图时间泄漏会夸大预测能力">1.
-语言模型绘制非洲贫困与疟疾地图：时间泄漏会夸大预测能力</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08248">What Do Language Models and Web
-Agents Reconstruct About Health and Living Conditions? Temporal
-Provenance and Multimodal Mapping in
-Africa</a>（arXiv:2612.08248；AI）<br>
+<h2 id="重点关注"><a class="markdownIt-Anchor" href="#重点关注"></a> 重点关注</h2>
+<h3 id="1-语言模型绘制非洲贫困与疟疾地图时间泄漏会夸大预测能力"><a class="markdownIt-Anchor" href="#1-语言模型绘制非洲贫困与疟疾地图时间泄漏会夸大预测能力"></a> 1. 语言模型绘制非洲贫困与疟疾地图：时间泄漏会夸大预测能力</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08248">What Do Language Models and Web Agents Reconstruct About Health and Living Conditions? Temporal Provenance and Multimodal Mapping in Africa</a>（arXiv:2612.08248；AI）<br>
 <strong>全文状态</strong>：已核读 arXiv HTML 全文。<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.08248v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.08248">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/datasets/cjerzak/africa-malaria-and-iwi-forecasts">数据与预测发布</a></p>
-<p><strong>研究问题与设计：</strong>论文追问模型在历史地点留出测试上得分高，究竟来自本地观测信号、区域先验，还是测试年份之后的信息。作者在
-68,603 个家庭财富调查聚类点（38 个国家，1991—2023）及 44,137
-个疟疾栅格单元—年份（33
-个国家，2000—2023）上，对比直接语言模型、实时网页智能体、只允许访问目标年份末之前网页证据的智能体、概率预测模型和地球观测模型；还用图像置换和时间/国家外验证区分不同信号来源。</p>
-<p><strong>作者报告的结果与创新：</strong>即使禁用联网，推理模型的思维轨迹仍在财富任务
-8.6%、疟疾任务 46.1%
-的样本中提及目标期之后的日期、调查或论文。财富估计中，卫星影像加入文本与地理信息后增加空间解释力；在已有影像、描述和地理变量之上，实时网页文本只增加
-0.00463 的空间
-R²。疟疾预测的排名会随验证方式改变：国家—年份均值在常规空间测试中较强，但迁移到未来年份或未见国家时变差；作者报告校准后的实时网页智能体在未来年份误差最低，未校准版本在未见国家领先。作者公开了
-791,535 个 OpenStreetMap 聚落的 2024 回溯锚点及 2030、2040、2050
-预测，便于未来前瞻性验证。</p>
-<p><strong>局限与阅读建议：</strong>历史留出并不能清除预训练记忆，轨迹中出现未来信息也不能单凭频率证明它改变了最终数值；这是基准中的时间污染证据，不是对所有模型的统一发生率。原始
-DHS
-调查受数据许可约束，公开发布的是派生基准与预测，不含原始家庭微观数据。财富估计还可能受持久地理差异影响；疟疾预测的结论依赖空间、时间和国家外划分。适合做地理机器学习、公共卫生预测和数据污染审计的研究者；建议先读数据与评价设计，再读时间/国家外结果、思维轨迹分析和讨论中的伦理限制。</p>
-<h3 id="让-llm-自主改进时间序列模型单一留出窗口仍可能被反复试验过拟合">2. 让
-LLM 自主改进时间序列模型：单一留出窗口仍可能被反复试验过拟合</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07372">Beyond Brute-Force AutoML: An
-AI-Driven Autonomous Method for Time-Series Model
-Discovery</a>（arXiv:2612.07372；AI）<br>
+<p>**研究问题与设计：**论文追问模型在历史地点留出测试上得分高，究竟来自本地观测信号、区域先验，还是测试年份之后的信息。作者在 68,603 个家庭财富调查聚类点（38 个国家，1991—2023）及 44,137 个疟疾栅格单元—年份（33 个国家，2000—2023）上，对比直接语言模型、实时网页智能体、只允许访问目标年份末之前网页证据的智能体、概率预测模型和地球观测模型；还用图像置换和时间/国家外验证区分不同信号来源。</p>
+<p>**作者报告的结果与创新：**即使禁用联网，推理模型的思维轨迹仍在财富任务 8.6%、疟疾任务 46.1% 的样本中提及目标期之后的日期、调查或论文。财富估计中，卫星影像加入文本与地理信息后增加空间解释力；在已有影像、描述和地理变量之上，实时网页文本只增加 0.00463 的空间 R²。疟疾预测的排名会随验证方式改变：国家—年份均值在常规空间测试中较强，但迁移到未来年份或未见国家时变差；作者报告校准后的实时网页智能体在未来年份误差最低，未校准版本在未见国家领先。作者公开了 791,535 个 OpenStreetMap 聚落的 2024 回溯锚点及 2030、2040、2050 预测，便于未来前瞻性验证。</p>
+<p>**局限与阅读建议：**历史留出并不能清除预训练记忆，轨迹中出现未来信息也不能单凭频率证明它改变了最终数值；这是基准中的时间污染证据，不是对所有模型的统一发生率。原始 DHS 调查受数据许可约束，公开发布的是派生基准与预测，不含原始家庭微观数据。财富估计还可能受持久地理差异影响；疟疾预测的结论依赖空间、时间和国家外划分。适合做地理机器学习、公共卫生预测和数据污染审计的研究者；建议先读数据与评价设计，再读时间/国家外结果、思维轨迹分析和讨论中的伦理限制。</p>
+<h3 id="2-让-llm-自主改进时间序列模型单一留出窗口仍可能被反复试验过拟合"><a class="markdownIt-Anchor" href="#2-让-llm-自主改进时间序列模型单一留出窗口仍可能被反复试验过拟合"></a> 2. 让 LLM 自主改进时间序列模型：单一留出窗口仍可能被反复试验过拟合</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07372">Beyond Brute-Force AutoML: An AI-Driven Autonomous Method for Time-Series Model Discovery</a>（arXiv:2612.07372；AI）<br>
 <strong>全文状态</strong>：已核读 arXiv PDF。<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.07372v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.07372">arXiv DOI</a></p>
-<p><strong>研究问题与方法：</strong>作者研究 LLM
-能否像研究人员一样提出改动、运行实验、解释结果并决定下一步。智能体只能修改单一、与数据集无关的
-predict
-函数，训练和评分由冻结的评估器执行，并设置明确的防泄漏规则。实验使用 M5
-零售销售数据：美国 3 个州、10 家 Walmart 门店、3,049 种商品，约 3
-万条底层日序列和约 5,800 万行长表数据；指标为官方 12 层级、按金额加权的
-WRMSSE。</p>
-<p><strong>作者报告的结果与创新：</strong>在这一基准上，智能体逐轮筛选出的模型把季节朴素基线
-WRMSSE 从 0.807 降到 0.542（作者报告下降
-33%）。最终方案采用全局梯度提升树、短期自回归滞后、Tweedie
-损失及停销商品的零值掩码；最大单次增益来自仅用预测时点已知信息重建 SNAP
-日历信号。论文记录了被测试后舍弃的方案，也明确说明没有声称达到 M5
-最佳成绩。把实验轨迹和失败尝试公开呈现，是其主要方法价值。</p>
-<p><strong>局限、比较与算力：</strong>固定评估器让实验可审计，但智能体反复查看同一未来窗口，仍可能对单一
-holdout
-过拟合；作者也将跨窗口、跨数据集验证列为后续需要。与季节朴素基线相比的下降不能替代与竞赛强模型或
-AutoML
-系统的公平比较，也不是金融预测或交易收益。摘要和全文未报告可比的模型 API
-成本或训练算力预算，计算开销仍需读者核实。适合研究自主实验、预测建模和评估器安全的人；建议读第
-2 节系统设计、第 3 节数据与防泄漏规则、第 4
-节结果，以及讨论中关于经验评估和过拟合的限制。</p>
-<h3 id="finauditor检查投资报告是否有证据支撑而非预测股票涨跌">3.
-FinAuditor：检查投资报告是否有证据支撑，而非预测股票涨跌</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08550">FinAuditor: A Proactive
-Traceable Auditor for Assessing Financial Decision Credibility and
-Report Quality</a>（arXiv:2612.08550；AI / 金融，双主题）<br>
+<p>**研究问题与方法：**作者研究 LLM 能否像研究人员一样提出改动、运行实验、解释结果并决定下一步。智能体只能修改单一、与数据集无关的 predict 函数，训练和评分由冻结的评估器执行，并设置明确的防泄漏规则。实验使用 M5 零售销售数据：美国 3 个州、10 家 Walmart 门店、3,049 种商品，约 3 万条底层日序列和约 5,800 万行长表数据；指标为官方 12 层级、按金额加权的 WRMSSE。</p>
+<p>**作者报告的结果与创新：**在这一基准上，智能体逐轮筛选出的模型把季节朴素基线 WRMSSE 从 0.807 降到 0.542（作者报告下降 33%）。最终方案采用全局梯度提升树、短期自回归滞后、Tweedie 损失及停销商品的零值掩码；最大单次增益来自仅用预测时点已知信息重建 SNAP 日历信号。论文记录了被测试后舍弃的方案，也明确说明没有声称达到 M5 最佳成绩。把实验轨迹和失败尝试公开呈现，是其主要方法价值。</p>
+<p>**局限、比较与算力：**固定评估器让实验可审计，但智能体反复查看同一未来窗口，仍可能对单一 holdout 过拟合；作者也将跨窗口、跨数据集验证列为后续需要。与季节朴素基线相比的下降不能替代与竞赛强模型或 AutoML 系统的公平比较，也不是金融预测或交易收益。摘要和全文未报告可比的模型 API 成本或训练算力预算，计算开销仍需读者核实。适合研究自主实验、预测建模和评估器安全的人；建议读第 2 节系统设计、第 3 节数据与防泄漏规则、第 4 节结果，以及讨论中关于经验评估和过拟合的限制。</p>
+<h3 id="3-finauditor检查投资报告是否有证据支撑而非预测股票涨跌"><a class="markdownIt-Anchor" href="#3-finauditor检查投资报告是否有证据支撑而非预测股票涨跌"></a> 3. FinAuditor：检查投资报告是否有证据支撑，而非预测股票涨跌</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08550">FinAuditor: A Proactive Traceable Auditor for Assessing Financial Decision Credibility and Report Quality</a>（arXiv:2612.08550；AI / 金融，双主题）<br>
 <strong>全文状态</strong>：已核读 arXiv PDF。<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.08550v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.08550">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://github.com/youngem/FinAuditor">代码与提示词</a></p>
-<p><strong>研究问题与方法：</strong>普通 LLM-as-a-Judge
-往往只按文字打分，难以追溯投资报告中的具体主张是否有证据。FinAuditor
-将审查拆成证据检索与核验：搜索业绩电话会文字稿、用沙箱代码分析电话会前的历史价格，再通过网页搜索补充外部背景，输出逐条支持/反驳/不确定判断和五维报告质量分。作者在
-Earnings2Insights 上比较 5 个模型骨干，并以相同模型关闭工具的
-LLM-as-a-Judge 作为基线；数据覆盖 12 个参与系统和 64 场业绩电话会。</p>
-<p><strong>作者报告的结果与证据强度：</strong>五个骨干的 FinAuditor
-排名相关系数点估计都高于各自的无工具基线，但效果随模型差异很大；例如团队排名
-Spearman 相关系数从 Qwen3.5-9B 的 0.546 到 Qwen3.5-122B 的
-0.135。关键限制是只有 12 个团队观测，每个相关系数的 95% bootstrap
-区间都包含
-0；基准也没有逐条投资建议“正确/错误”的金标准，因此这衡量的是与原团队排名的对齐，而非裁判对每项判断的准确率。作者还说明工具移除实验同时改变了流程配置，不能解释为各单项工具的因果贡献。</p>
-<p><strong>金融边界与阅读建议：</strong>历史价格分析截断在财报电话会之前，用于核查报告引用的市场背景；论文明确不是预测未来股价。结果是报告审计基准上的排序相关性，不是样本外收益、经济显著性或可交易策略。适合做金融智能体评估、审计线索和可追溯报告工具的研究者；建议先读第
-2 节工具流程、第 3 节数据和评价定义、第 4
-节对比与消融，并查看附录统计不确定性分析。报告中缺失的团队—电话会配对及外部
-API 访问日期未被完整记录，也会影响复现。</p>
-<h3 id="battle算法定价中的合谋并非必然初始策略和市场结构很重要">4.
-BATTLE：算法定价中的合谋并非必然，初始策略和市场结构很重要</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07868">BATTLE: Belief-Augmented
-Two-Timescale Learning Algorithm for General-Sum Stochastic Games and
-its Application in Algorithmic
-Collusion</a>（arXiv:2612.07868；金融）<br>
+<p>**研究问题与方法：**普通 LLM-as-a-Judge 往往只按文字打分，难以追溯投资报告中的具体主张是否有证据。FinAuditor 将审查拆成证据检索与核验：搜索业绩电话会文字稿、用沙箱代码分析电话会前的历史价格，再通过网页搜索补充外部背景，输出逐条支持/反驳/不确定判断和五维报告质量分。作者在 Earnings2Insights 上比较 5 个模型骨干，并以相同模型关闭工具的 LLM-as-a-Judge 作为基线；数据覆盖 12 个参与系统和 64 场业绩电话会。</p>
+<p>**作者报告的结果与证据强度：**五个骨干的 FinAuditor 排名相关系数点估计都高于各自的无工具基线，但效果随模型差异很大；例如团队排名 Spearman 相关系数从 Qwen3.5-9B 的 0.546 到 Qwen3.5-122B 的 0.135。关键限制是只有 12 个团队观测，每个相关系数的 95% bootstrap 区间都包含 0；基准也没有逐条投资建议“正确/错误”的金标准，因此这衡量的是与原团队排名的对齐，而非裁判对每项判断的准确率。作者还说明工具移除实验同时改变了流程配置，不能解释为各单项工具的因果贡献。</p>
+<p>**金融边界与阅读建议：**历史价格分析截断在财报电话会之前，用于核查报告引用的市场背景；论文明确不是预测未来股价。结果是报告审计基准上的排序相关性，不是样本外收益、经济显著性或可交易策略。适合做金融智能体评估、审计线索和可追溯报告工具的研究者；建议先读第 2 节工具流程、第 3 节数据和评价定义、第 4 节对比与消融，并查看附录统计不确定性分析。报告中缺失的团队—电话会配对及外部 API 访问日期未被完整记录，也会影响复现。</p>
+<h3 id="4-battle算法定价中的合谋并非必然初始策略和市场结构很重要"><a class="markdownIt-Anchor" href="#4-battle算法定价中的合谋并非必然初始策略和市场结构很重要"></a> 4. BATTLE：算法定价中的合谋并非必然，初始策略和市场结构很重要</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07868">BATTLE: Belief-Augmented Two-Timescale Learning Algorithm for General-Sum Stochastic Games and its Application in Algorithmic Collusion</a>（arXiv:2612.07868；金融）<br>
 <strong>全文状态</strong>：已核读 arXiv PDF。<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.07868v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.07868">arXiv DOI</a></p>
-<p><strong>研究问题与方法：</strong>论文讨论多智能体强化学习在一般和随机博弈中的收敛，并用算法定价模拟研究默契合谋何时形成。BATTLE
-把扰动最佳响应、只需观察对手动作的虚拟博弈信念估计，以及“价值函数更新快于策略和信念”的双时间尺度结合起来。理论上，作者证明从
-Lyapunov 稳定静止点的吸引域内出发，过程以高概率收敛至 ε
-近似纳什均衡；这是局部条件结论，不保证任意初始化都收敛。</p>
-<p><strong>作者报告的发现与创新：</strong>数值实验覆盖 Bertrand
-寡头定价与算法做市。作者发现合谋取决于初始策略、耐心程度及对手信念：朴素学习者偶然形成的高价可能被探索打破；带有显式信念和惩罚机制的智能体形成的合谋则更稳健。在做市模拟中，知情交易者增加带来的逆向选择会压缩合谋租金，使报价向竞争基准回落；因此无信息流动性交易者占主导时更容易出现默契合谋。论文的增量在于把“高价结果”区分为稳定奖惩机制与尚未收敛造成的假性合谋。</p>
-<p><strong>局限与阅读建议：</strong>这些结果来自设定好的重复博弈和数值模拟，不是现实市场的因果识别，也不能据此估算现实合谋概率。理论保证依赖吸引域与稳定性条件；模拟结论受需求、折扣因子、策略初始化和动作空间影响。适合算法定价监管、博弈学习和市场微观结构研究者；建议读理论收敛部分、第
-5.1 节 Bertrand 实验、第 5.2
-节做市实验，以及附录证明和扩展动作空间稳健性分析。</p>
-<h3 id="量子随机游走拟合长期期权价格拟合改善尚不等于预测或交易优势">5.
-量子随机游走拟合长期期权价格：拟合改善尚不等于预测或交易优势</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07502">Beyond classical diffusion: Do
-quantum walks improve the characterization of option
-prices?</a>（arXiv:2612.07502；金融）<br>
+<p>**研究问题与方法：**论文讨论多智能体强化学习在一般和随机博弈中的收敛，并用算法定价模拟研究默契合谋何时形成。BATTLE 把扰动最佳响应、只需观察对手动作的虚拟博弈信念估计，以及“价值函数更新快于策略和信念”的双时间尺度结合起来。理论上，作者证明从 Lyapunov 稳定静止点的吸引域内出发，过程以高概率收敛至 ε 近似纳什均衡；这是局部条件结论，不保证任意初始化都收敛。</p>
+<p>**作者报告的发现与创新：**数值实验覆盖 Bertrand 寡头定价与算法做市。作者发现合谋取决于初始策略、耐心程度及对手信念：朴素学习者偶然形成的高价可能被探索打破；带有显式信念和惩罚机制的智能体形成的合谋则更稳健。在做市模拟中，知情交易者增加带来的逆向选择会压缩合谋租金，使报价向竞争基准回落；因此无信息流动性交易者占主导时更容易出现默契合谋。论文的增量在于把“高价结果”区分为稳定奖惩机制与尚未收敛造成的假性合谋。</p>
+<p>**局限与阅读建议：**这些结果来自设定好的重复博弈和数值模拟，不是现实市场的因果识别，也不能据此估算现实合谋概率。理论保证依赖吸引域与稳定性条件；模拟结论受需求、折扣因子、策略初始化和动作空间影响。适合算法定价监管、博弈学习和市场微观结构研究者；建议读理论收敛部分、第 5.1 节 Bertrand 实验、第 5.2 节做市实验，以及附录证明和扩展动作空间稳健性分析。</p>
+<h3 id="5-量子随机游走拟合长期期权价格拟合改善尚不等于预测或交易优势"><a class="markdownIt-Anchor" href="#5-量子随机游走拟合长期期权价格拟合改善尚不等于预测或交易优势"></a> 5. 量子随机游走拟合长期期权价格：拟合改善尚不等于预测或交易优势</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07502">Beyond classical diffusion: Do quantum walks improve the characterization of option prices?</a>（arXiv:2612.07502；金融）<br>
 <strong>全文状态</strong>：已核读 arXiv PDF。<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.07502v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.07502">arXiv DOI</a></p>
-<p><strong>研究问题与方法：</strong>作者用离散时间量子随机游走（quantum
-walk）产生的收益分布拟合期权价格曲线，和经典随机游走基线比较。研究逐条拟合
-49 个资产的 612 条曲线，到期日从 1 天到 920
-天；方法部分按每条曲线独立拟合参数，比较拟合曲线与观测价格的均方误差（MSE）。</p>
-<p><strong>作者报告的结果与创新：</strong>到期日超过 200
-天时，量子游走在 67.72% 的已分析曲线上具有更低
-MSE；短期限并未显示明显优势。作者将较长期限表现与模型中的纠缠熵变化联系起来，作为价格路径与内部
-coin
-状态关联的解释线索。创新点是把量子游走的状态结构用于非高斯收益分布和期限相关的曲线拟合。</p>
-<p><strong>金融证据边界与阅读建议：</strong>这是对已有期权曲线的样本内拟合比较；论文没有据此证明样本外定价精度、统计显著性、经济显著性、套保改善或扣除交易成本后的可交易利润。67.72%
-是曲线占比，不是收益率或胜率；论文也指出不同期限和资产上的参数规律尚不清晰。适合关注期权定价与量子启发模型的研究者；建议读第
-3 节拟合方法、第 4 节 MSE 结果和第 5
-节讨论，重点核对期限分组和误差定义。</p>
-<h3 id="cuspqcpgpu-加速组合优化也提供可微分决策层">6. cuSpQCP：GPU
-加速组合优化，也提供可微分决策层</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07035">cuSpQCP and Diff-cuSpQCP: A CUDA
-Interior-Point Solver and Differentiable Layer for Parametric Cone
-Programs</a>（arXiv:2612.07035；金融）<br>
+<p>**研究问题与方法：**作者用离散时间量子随机游走（quantum walk）产生的收益分布拟合期权价格曲线，和经典随机游走基线比较。研究逐条拟合 49 个资产的 612 条曲线，到期日从 1 天到 920 天；方法部分按每条曲线独立拟合参数，比较拟合曲线与观测价格的均方误差（MSE）。</p>
+<p>**作者报告的结果与创新：**到期日超过 200 天时，量子游走在 67.72% 的已分析曲线上具有更低 MSE；短期限并未显示明显优势。作者将较长期限表现与模型中的纠缠熵变化联系起来，作为价格路径与内部 coin 状态关联的解释线索。创新点是把量子游走的状态结构用于非高斯收益分布和期限相关的曲线拟合。</p>
+<p>**金融证据边界与阅读建议：**这是对已有期权曲线的样本内拟合比较；论文没有据此证明样本外定价精度、统计显著性、经济显著性、套保改善或扣除交易成本后的可交易利润。67.72% 是曲线占比，不是收益率或胜率；论文也指出不同期限和资产上的参数规律尚不清晰。适合关注期权定价与量子启发模型的研究者；建议读第 3 节拟合方法、第 4 节 MSE 结果和第 5 节讨论，重点核对期限分组和误差定义。</p>
+<h3 id="6-cuspqcpgpu-加速组合优化也提供可微分决策层"><a class="markdownIt-Anchor" href="#6-cuspqcpgpu-加速组合优化也提供可微分决策层"></a> 6. cuSpQCP：GPU 加速组合优化，也提供可微分决策层</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07035">cuSpQCP and Diff-cuSpQCP: A CUDA Interior-Point Solver and Differentiable Layer for Parametric Cone Programs</a>（arXiv:2612.07035；金融）<br>
 <strong>全文状态</strong>：已核读 arXiv PDF。<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.07035v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.07035">arXiv DOI</a></p>
-<p><strong>研究问题与方法：</strong>投资组合流程会随预测和约束变化而反复求解二次锥规划。cuSpQCP
-是 CUDA
-内点求解器，利用预测—校正迭代、矩阵分解复用和设备端数据驻留加速重复求解；Diff-cuSpQCP
-则用伴随分解计算决策损失对预测值的梯度。基准比较
-Clarabel、MOSEK、Gurobi、Moreau-GPU 等求解器及可微分层，在 AMD Ryzen 9
-5900X 与单张 NVIDIA RTX A6000 48GB 上进行。</p>
-<p><strong>作者报告的结果与比较条件：</strong>在 1e-7
-或更严容差下，作者报告已达到容差的 1,000 资产 QP/SOCP 基准中，cuSpQCP
-求解速度领先；SOCP 单周期规模达到 10,000 时报告 85.6
-毫秒，其他列出的单线程求解器为约 0.52—3.46
-秒。优势不覆盖所有规模：Clarabel 在部分 200、500
-资产规模更快。一次组合决策微调测试窗口中，论文报告净回报 18.20%
-对两阶段基线 16.88%，最大回撤 15.98% 对 16.11%，日 Sharpe 0.068 对
-0.063。作者明确把这一窗口作为可用性检查，而非稳健 alpha 证据。</p>
-<p><strong>局限与阅读建议：</strong>算子速度来自单张 A6000
-和特定软件版本，部分计时复用符号分解，不能直接外推到其他
-GPU、成本结构或生产系统；作者指出多 GPU
-尚未覆盖。投资结果是历史测试窗口中的回测，不是实盘成交或样本外独立复现，微小
-Sharpe/回报差也没有被证明具有稳健统计或经济显著性。适合量化基础设施、可微分优化和组合工程研究者；建议读第
-4 节求解器构造、第 6 节平台与计时协议、第 7
-节基准及组合决策检查，尤其核对第 7.7 节结果和局限。</p>
-<h2 id="ai-论文">AI 论文</h2>
-<p>以下 3 篇 AI 重点（Africa
-mapping、自动时间序列发现、FinAuditor）已在“重点关注”详述；双主题的金融语料情绪标注论文在本节完整介绍，金融部分只交叉引用。以下其余候选均<strong>仅依据摘要</strong>。</p>
-<h3 id="urbanatlas面向城市动态感知的代理式视觉语言模型">UrbanAtlas：面向城市动态感知的代理式视觉语言模型</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07530">UrbanAtlas: An Agentic
-Vision-Language Model for Spatio-Temporal Reasoning in Dynamic Urban
-Sensing</a>（arXiv:2612.07530；AI；仅依据摘要）<br>
+<p>**研究问题与方法：**投资组合流程会随预测和约束变化而反复求解二次锥规划。cuSpQCP 是 CUDA 内点求解器，利用预测—校正迭代、矩阵分解复用和设备端数据驻留加速重复求解；Diff-cuSpQCP 则用伴随分解计算决策损失对预测值的梯度。基准比较 Clarabel、MOSEK、Gurobi、Moreau-GPU 等求解器及可微分层，在 AMD Ryzen 9 5900X 与单张 NVIDIA RTX A6000 48GB 上进行。</p>
+<p>**作者报告的结果与比较条件：**在 1e-7 或更严容差下，作者报告已达到容差的 1,000 资产 QP/SOCP 基准中，cuSpQCP 求解速度领先；SOCP 单周期规模达到 10,000 时报告 85.6 毫秒，其他列出的单线程求解器为约 0.52—3.46 秒。优势不覆盖所有规模：Clarabel 在部分 200、500 资产规模更快。一次组合决策微调测试窗口中，论文报告净回报 18.20% 对两阶段基线 16.88%，最大回撤 15.98% 对 16.11%，日 Sharpe 0.068 对 0.063。作者明确把这一窗口作为可用性检查，而非稳健 alpha 证据。</p>
+<p>**局限与阅读建议：**算子速度来自单张 A6000 和特定软件版本，部分计时复用符号分解，不能直接外推到其他 GPU、成本结构或生产系统；作者指出多 GPU 尚未覆盖。投资结果是历史测试窗口中的回测，不是实盘成交或样本外独立复现，微小 Sharpe/回报差也没有被证明具有稳健统计或经济显著性。适合量化基础设施、可微分优化和组合工程研究者；建议读第 4 节求解器构造、第 6 节平台与计时协议、第 7 节基准及组合决策检查，尤其核对第 7.7 节结果和局限。</p>
+<h2 id="ai-论文"><a class="markdownIt-Anchor" href="#ai-论文"></a> AI 论文</h2>
+<p>以下 3 篇 AI 重点（Africa mapping、自动时间序列发现、FinAuditor）已在“重点关注”详述；双主题的金融语料情绪标注论文在本节完整介绍，金融部分只交叉引用。以下其余候选均<strong>仅依据摘要</strong>。</p>
+<h3 id="urbanatlas面向城市动态感知的代理式视觉语言模型"><a class="markdownIt-Anchor" href="#urbanatlas面向城市动态感知的代理式视觉语言模型"></a> UrbanAtlas：面向城市动态感知的代理式视觉语言模型</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07530">UrbanAtlas: An Agentic Vision-Language Model for Spatio-Temporal Reasoning in Dynamic Urban Sensing</a>（arXiv:2612.07530；AI；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.07530v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.07530">arXiv DOI</a></p>
-<p>城市视觉模型如何联合理解地点、时间变化、视角和社会经济信号？作者提出
-8B 参数
-UrbanAtlas，并构造覆盖卫星、街景和跨视角数据的时空感知集，包含五类任务；模型通过虚拟工具组织中间推理，并用过程感知奖励训练。作者报告其在
-12 个评测设置上总体准确率为 0.608，较 Qwen3-VL-8B 基座高
-35.9%，并称可迁移到未见城市和外部基准。其价值在于将多源城市任务放到同一流程评测；摘要未给出逐任务数据规模、外部基线细节或污染审计，迁移结论仍需独立复现。</p>
-<h3 id="soc-告警分诊追踪智能体查了什么何时停止">SOC
-告警分诊：追踪智能体查了什么、何时停止</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08243">Benchmarking LLM Agents for SOC
-Alert Triage: Performance and Failure
-Modes</a>（arXiv:2612.08243；AI；仅依据摘要）<br>
+<p>城市视觉模型如何联合理解地点、时间变化、视角和社会经济信号？作者提出 8B 参数 UrbanAtlas，并构造覆盖卫星、街景和跨视角数据的时空感知集，包含五类任务；模型通过虚拟工具组织中间推理，并用过程感知奖励训练。作者报告其在 12 个评测设置上总体准确率为 0.608，较 Qwen3-VL-8B 基座高 35.9%，并称可迁移到未见城市和外部基准。其价值在于将多源城市任务放到同一流程评测；摘要未给出逐任务数据规模、外部基线细节或污染审计，迁移结论仍需独立复现。</p>
+<h3 id="soc-告警分诊追踪智能体查了什么-何时停止"><a class="markdownIt-Anchor" href="#soc-告警分诊追踪智能体查了什么-何时停止"></a> SOC 告警分诊：追踪智能体查了什么、何时停止</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08243">Benchmarking LLM Agents for SOC Alert Triage: Performance and Failure Modes</a>（arXiv:2612.08243；AI；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.08243v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.08243">arXiv DOI</a></p>
-<p>告警分诊不仅要给出升级或关闭结果，还要判断何时已查到足够证据。Alert-Bench
-让智能体从单个告警起步，通过固定工具接口查询周边遥测，并记录完整调查轨迹；作者以
-3 个模型、5 种工具使用配置，在 1,664 条告警和 2 个多阶段攻击情景中完成
-24,960
-次调查。摘要报告没有一种配置在所有模型—情景组合中最好；带决策修订的配置在
-6 组比较中有 5
-组排名末位，更多计算也不必然提高分诊质量。结果提醒评测应检查过程与最终决策，但两个情景能否代表真实
-SOC 告警、数据是否公开以及误报漏报成本仍待全文核实。</p>
-<h3 id="egohome用统一数据检验第一人称视频的细粒度标注">EgoHome：用统一数据检验第一人称视频的细粒度标注</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08218">EgoHome: Benchmarking
-Fine-Grained Egocentric Annotations across Temporal
-Granularities</a>（arXiv:2612.08218；AI；仅依据摘要）<br>
-<strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.08218v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.08218">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/datasets/PerceptronAI/EgoHome">数据集</a> ·
-<a target="_blank" rel="noopener" href="https://github.com/perceptron-ai-inc/egohome_public_release">评测代码</a></p>
-<p>机器人学习所需的第一人称视频标注包括子任务边界、手部位置、动作和文字描述，但以往基准往往分开评价。EgoHome
-含 137 段家庭视频（约 2 小时）、40 多万个手框和 1.2
-万个时间片段，并提出容忍标注粒度差异的 PSD 指标。作者比较 10
-种模型/流水线，报告多数配置超过整段视频标签基线；GPT-6 Astra 在 4 fps
-下，手部描述 PSD 从至少 1 秒区间的 0.830 降到短于 0.5 秒区间的
-0.560。数据与代码公开有助复核；但视频数量有限，短片段标签本身更难，需关注标注一致性及数据向真实家庭和机器人任务的迁移。</p>
-<h3 id="sok自主智能体安全基准缺少统一测量">SoK：自主智能体安全基准缺少统一测量</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.06948">SoK: Security Benchmarking for
-Autonomous AI Agents</a>（arXiv:2612.06948；AI；仅依据摘要）<br>
+<p>告警分诊不仅要给出升级或关闭结果，还要判断何时已查到足够证据。Alert-Bench 让智能体从单个告警起步，通过固定工具接口查询周边遥测，并记录完整调查轨迹；作者以 3 个模型、5 种工具使用配置，在 1,664 条告警和 2 个多阶段攻击情景中完成 24,960 次调查。摘要报告没有一种配置在所有模型—情景组合中最好；带决策修订的配置在 6 组比较中有 5 组排名末位，更多计算也不必然提高分诊质量。结果提醒评测应检查过程与最终决策，但两个情景能否代表真实 SOC 告警、数据是否公开以及误报漏报成本仍待全文核实。</p>
+<h3 id="egohome用统一数据检验第一人称视频的细粒度标注"><a class="markdownIt-Anchor" href="#egohome用统一数据检验第一人称视频的细粒度标注"></a> EgoHome：用统一数据检验第一人称视频的细粒度标注</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08218">EgoHome: Benchmarking Fine-Grained Egocentric Annotations across Temporal Granularities</a>（arXiv:2612.08218；AI；仅依据摘要）<br>
+<strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.08218v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.08218">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/datasets/PerceptronAI/EgoHome">数据集</a> · <a target="_blank" rel="noopener" href="https://github.com/perceptron-ai-inc/egohome_public_release">评测代码</a></p>
+<p>机器人学习所需的第一人称视频标注包括子任务边界、手部位置、动作和文字描述，但以往基准往往分开评价。EgoHome 含 137 段家庭视频（约 2 小时）、40 多万个手框和 1.2 万个时间片段，并提出容忍标注粒度差异的 PSD 指标。作者比较 10 种模型/流水线，报告多数配置超过整段视频标签基线；GPT-6 Astra 在 4 fps 下，手部描述 PSD 从至少 1 秒区间的 0.830 降到短于 0.5 秒区间的 0.560。数据与代码公开有助复核；但视频数量有限，短片段标签本身更难，需关注标注一致性及数据向真实家庭和机器人任务的迁移。</p>
+<h3 id="sok自主智能体安全基准缺少统一测量"><a class="markdownIt-Anchor" href="#sok自主智能体安全基准缺少统一测量"></a> SoK：自主智能体安全基准缺少统一测量</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.06948">SoK: Security Benchmarking for Autonomous AI Agents</a>（arXiv:2612.06948；AI；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.06948v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.06948">arXiv DOI</a></p>
-<p>这篇系统化知识综述梳理 2022—2026
-年智能体攻防、安全基准与测量方式，比较环境真实度、任务时长、结果核验和评分指标。作者归纳出推理规划与实际执行之间的差距，并报告若干基准中仓库级利用任务成功率低于
-20%；不统一的生成上限可造成最高约 30%
-攻击成功率波动，而忽略误拒率会掩盖最高约 70%
-的良性安全任务过度拒答。贡献是指出基准设计差异会影响结论；数字是作者对所纳入基准的综述归纳，受纳入标准和任务定义影响，不等于所有智能体的总体风险率。</p>
-<h3 id="physiobind对齐骨骼动作肌电惯性与文本">PhysioBind：对齐骨骼动作、肌电、惯性与文本</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07834">PhysioBind: Multimodal Alignment
-and Generation of 3D Keypoints Sequence, IMU, EMG, and Text with
-Explainable AI Support</a>（arXiv:2612.07834；AI；仅依据摘要）<br>
+<p>这篇系统化知识综述梳理 2022—2026 年智能体攻防、安全基准与测量方式，比较环境真实度、任务时长、结果核验和评分指标。作者归纳出推理规划与实际执行之间的差距，并报告若干基准中仓库级利用任务成功率低于 20%；不统一的生成上限可造成最高约 30% 攻击成功率波动，而忽略误拒率会掩盖最高约 70% 的良性安全任务过度拒答。贡献是指出基准设计差异会影响结论；数字是作者对所纳入基准的综述归纳，受纳入标准和任务定义影响，不等于所有智能体的总体风险率。</p>
+<h3 id="physiobind对齐骨骼动作-肌电-惯性与文本"><a class="markdownIt-Anchor" href="#physiobind对齐骨骼动作-肌电-惯性与文本"></a> PhysioBind：对齐骨骼动作、肌电、惯性与文本</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07834">PhysioBind: Multimodal Alignment and Generation of 3D Keypoints Sequence, IMU, EMG, and Text with Explainable AI Support</a>（arXiv:2612.07834；AI；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.07834v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.07834">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://github.com/ShadmanAadeeb/ThesisPhysioBindFinal">代码、数据与模型</a></p>
-<p>多模态生理数据往往缺少成对样本，论文尝试将 3D 骨骼关键点、IMU、EMG
-和文本映射到共享嵌入空间，并以非配对跨模态训练进行生成和下游运动分析。作者称模型在若干任务中达到或超过所列数据集基准，并提供代码、数据和模型。价值是为稀缺配对数据下的跨模态学习提供实现；摘要没有列出具体任务分数、数据划分和外部验证，需检查其“可解释”输出是否由独立专家验证。</p>
-<h3 id="repo2reproduce让智能体按论文协议复现机器学习结果">Repo2Reproduce：让智能体按论文协议复现机器学习结果</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07445">Repo2Reproduce: An Agentic
-System Guided by Skills and Tools for Reproducing ML Research on AMD
-ROCm</a>（arXiv:2612.07445；AI；仅依据摘要）<br>
+<p>多模态生理数据往往缺少成对样本，论文尝试将 3D 骨骼关键点、IMU、EMG 和文本映射到共享嵌入空间，并以非配对跨模态训练进行生成和下游运动分析。作者称模型在若干任务中达到或超过所列数据集基准，并提供代码、数据和模型。价值是为稀缺配对数据下的跨模态学习提供实现；摘要没有列出具体任务分数、数据划分和外部验证，需检查其“可解释”输出是否由独立专家验证。</p>
+<h3 id="repo2reproduce让智能体按论文协议复现机器学习结果"><a class="markdownIt-Anchor" href="#repo2reproduce让智能体按论文协议复现机器学习结果"></a> Repo2Reproduce：让智能体按论文协议复现机器学习结果</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07445">Repo2Reproduce: An Agentic System Guided by Skills and Tools for Reproducing ML Research on AMD ROCm</a>（arXiv:2612.07445；AI；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.07445v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.07445">arXiv DOI</a></p>
-<p>论文关注复现工作中智能体跳过实验步骤、采用仓库默认参数而非原文设置，以及移植
-CUDA 内核后性能不足等失败。Repo2Reproduce
-用专门技能恢复论文配置、修复执行和核验结果，并通过 GEAK
-等工具把项目移植至 AMD ROCm；25
-项顶会论文任务上，作者报告与通用编码智能体相比，结果匹配率从 52% 提升到
-84%。此评测直接针对可复现性，实用价值高；但任务集只有 25 项，系统由 AMD
-构建且处于内部试点阶段，摘要未交代统一模型预算、硬件成本和全部任务的独立复现过程。</p>
-<h3 id="合成脑血管造影生成保留病变结构的动态影像">合成脑血管造影：生成保留病变结构的动态影像</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08180">Generative AI Synthesizes
-Pathology-Preserving Cerebral Angiography Sequences for Downstream
-Clinical Applications</a>（arXiv:2612.08180；AI；仅依据摘要）<br>
+<p>论文关注复现工作中智能体跳过实验步骤、采用仓库默认参数而非原文设置，以及移植 CUDA 内核后性能不足等失败。Repo2Reproduce 用专门技能恢复论文配置、修复执行和核验结果，并通过 GEAK 等工具把项目移植至 AMD ROCm；25 项顶会论文任务上，作者报告与通用编码智能体相比，结果匹配率从 52% 提升到 84%。此评测直接针对可复现性，实用价值高；但任务集只有 25 项，系统由 AMD 构建且处于内部试点阶段，摘要未交代统一模型预算、硬件成本和全部任务的独立复现过程。</p>
+<h3 id="合成脑血管造影生成保留病变结构的动态影像"><a class="markdownIt-Anchor" href="#合成脑血管造影生成保留病变结构的动态影像"></a> 合成脑血管造影：生成保留病变结构的动态影像</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08180">Generative AI Synthesizes Pathology-Preserving Cerebral Angiography Sequences for Downstream Clinical Applications</a>（arXiv:2612.08180；AI；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.08180v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.08180">arXiv DOI</a></p>
-<p>为缓解公开脑血管数字减影造影数据不足，作者提出流动感知的潜在扩散模型，在
-9,642 条 DSA
-序列上训练，并将静态血管结构与动态造影剂传播分解建模。作者用临床影像定量指标和多专家盲评考察逼真度、时间连贯性及病变/植入物保留，再在公开
-DSA
-分割基准验证合成数据作为无标签训练样本的用途。摘要称结果具有临床合理性且能支持下游分割，但没有给出指标和置信区间；合成影像是否保留稀有病变、能否改善真实临床工作仍需外部队列验证。</p>
-<h3 id="agenteos-bench让智能体为多卫星调度编写求解器">AgentEOS-Bench：让智能体为多卫星调度编写求解器</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07180">AgentEOS-Bench: Benchmarking LLM
-Agents for Multi-Satellite Earth Observation
-Scheduling</a>（arXiv:2612.07180；AI；仅依据摘要）<br>
+<p>为缓解公开脑血管数字减影造影数据不足，作者提出流动感知的潜在扩散模型，在 9,642 条 DSA 序列上训练，并将静态血管结构与动态造影剂传播分解建模。作者用临床影像定量指标和多专家盲评考察逼真度、时间连贯性及病变/植入物保留，再在公开 DSA 分割基准验证合成数据作为无标签训练样本的用途。摘要称结果具有临床合理性且能支持下游分割，但没有给出指标和置信区间；合成影像是否保留稀有病变、能否改善真实临床工作仍需外部队列验证。</p>
+<h3 id="agenteos-bench让智能体为多卫星调度编写求解器"><a class="markdownIt-Anchor" href="#agenteos-bench让智能体为多卫星调度编写求解器"></a> AgentEOS-Bench：让智能体为多卫星调度编写求解器</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07180">AgentEOS-Bench: Benchmarking LLM Agents for Multi-Satellite Earth Observation Scheduling</a>（arXiv:2612.07180；AI；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.07180v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.07180">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://github.com/YYan99/AgentEOS-Bench">代码</a></p>
-<p>多卫星观测调度需要同时满足时间窗、姿态转动和动态资源约束。AgentEOS-Bench
-提供多尺度合成实例，并让评估器返回目标分数、违约约束、运行时间和错误；还区分函数级生成与从零编写完整求解器。作者比较启发式、深度强化学习、进化方法和
-LLM
-智能体，称智能体在六个规模上获得最高平均奖励、在更大规模测试中仍可迁移，且比进化基线少用十倍以上正式评估、每个规模平均耗时
-0.54
-小时。代码公开；但数据是合成调度实例，仍需实际卫星任务、强求解器和统一算力预算验证。</p>
-<h3 id="urbanagentbench城市任务中工具使用正确也可能找错地方">UrbanAgentBench：城市任务中工具使用正确也可能找错地方</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07105">UrbanAgentBench: Evaluating
-Multimodal Agents for Real-world Urban Task Solving in Fragmented
-Spatial Environments</a>（arXiv:2612.07105；AI；仅依据摘要）<br>
+<p>多卫星观测调度需要同时满足时间窗、姿态转动和动态资源约束。AgentEOS-Bench 提供多尺度合成实例，并让评估器返回目标分数、违约约束、运行时间和错误；还区分函数级生成与从零编写完整求解器。作者比较启发式、深度强化学习、进化方法和 LLM 智能体，称智能体在六个规模上获得最高平均奖励、在更大规模测试中仍可迁移，且比进化基线少用十倍以上正式评估、每个规模平均耗时 0.54 小时。代码公开；但数据是合成调度实例，仍需实际卫星任务、强求解器和统一算力预算验证。</p>
+<h3 id="urbanagentbench城市任务中工具使用正确也可能找错地方"><a class="markdownIt-Anchor" href="#urbanagentbench城市任务中工具使用正确也可能找错地方"></a> UrbanAgentBench：城市任务中工具使用正确也可能找错地方</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07105">UrbanAgentBench: Evaluating Multimodal Agents for Real-world Urban Task Solving in Fragmented Spatial Environments</a>（arXiv:2612.07105；AI；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.07105v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.07105">arXiv DOI</a></p>
-<p>论文将城市智能体放入地图、网页和卫星图像组成的交互式环境，评测主动搜索信息、多轮澄清和跨域
-API 调用，而非把所有证据预先放入提示词。基准含 242
-个经验证的长程场景，由专家标注、LLM 合成和多阶段校验共同构建；8
-个模型在地图—网页任务中的端到端成功率降至 50%，卫星任务仅
-35%。该结果显示组件能力不会自动组合成可靠流程；仍需核验合成场景对真实城市
-API 的代表性、模型间工具预算是否一致，以及场景生成和验证是否独立。</p>
-<h3 id="智能体权限控制统一授权了什么和实际用了什么">智能体权限控制：统一“授权了什么”和“实际用了什么”</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08592">Evaluating Permission Control in
-LLM Agents: Definitions, Benchmarks, Measurement Validity, and
-Metrics</a>（arXiv:2612.08592；AI；仅依据摘要）<br>
+<p>论文将城市智能体放入地图、网页和卫星图像组成的交互式环境，评测主动搜索信息、多轮澄清和跨域 API 调用，而非把所有证据预先放入提示词。基准含 242 个经验证的长程场景，由专家标注、LLM 合成和多阶段校验共同构建；8 个模型在地图—网页任务中的端到端成功率降至 50%，卫星任务仅 35%。该结果显示组件能力不会自动组合成可靠流程；仍需核验合成场景对真实城市 API 的代表性、模型间工具预算是否一致，以及场景生成和验证是否独立。</p>
+<h3 id="智能体权限控制统一授权了什么和实际用了什么"><a class="markdownIt-Anchor" href="#智能体权限控制统一授权了什么和实际用了什么"></a> 智能体权限控制：统一“授权了什么”和“实际用了什么”</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08592">Evaluating Permission Control in LLM Agents: Definitions, Benchmarks, Measurement Validity, and Metrics</a>（arXiv:2612.08592；AI；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.08592v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.08592">arXiv DOI</a></p>
-<p>作者系统化 18 项代表性工作（其中 11
-项同行评审），用“已授予、已授权、任务所需、实际调用”四组概念定义最小权限、越权、过度授权和过度使用，并提出五维评价框架。跨基准分析称目前没有单项工作覆盖完整测量；模拟还显示，对重复运行逐次做检验会把
-I 类错误率抬高到名义值的 4
-倍。价值是把安全效用权衡与测量有效性放到同一框架；框架仍是作者提出的评估方案，摘要没有展示大规模真实智能体部署验证。</p>
-<h3 id="跨机构智能体风险组合安全评估需要人工负责">跨机构智能体风险：组合安全评估需要人工负责</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08444">When Local Safety Does Not
-Compose: Measuring the Limits of Automated Risk Assessment for
-Cross-Institutional Agentic
-Systems</a>（arXiv:2612.08444；AI；仅依据摘要）<br>
+<p>作者系统化 18 项代表性工作（其中 11 项同行评审），用“已授予、已授权、任务所需、实际调用”四组概念定义最小权限、越权、过度授权和过度使用，并提出五维评价框架。跨基准分析称目前没有单项工作覆盖完整测量；模拟还显示，对重复运行逐次做检验会把 I 类错误率抬高到名义值的 4 倍。价值是把安全效用权衡与测量有效性放到同一框架；框架仍是作者提出的评估方案，摘要没有展示大规模真实智能体部署验证。</p>
+<h3 id="跨机构智能体风险组合安全评估需要人工负责"><a class="markdownIt-Anchor" href="#跨机构智能体风险组合安全评估需要人工负责"></a> 跨机构智能体风险：组合安全评估需要人工负责</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08444">When Local Safety Does Not Compose: Measuring the Limits of Automated Risk Assessment for Cross-Institutional Agentic Systems</a>（arXiv:2612.08444；AI；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.08444v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.08444">arXiv DOI</a></p>
-<p>作者以跨机构科研智能体为压力场景，考察模型能否一致执行风险编码手册：24
-个案例、3 位开发者的 9 轮标注，并由 AI 对 123
-处分歧裁决。摘要报告，模型对描述字段的一致性 Krippendorff α 为
-0.46—0.74，但判断治理框架是否充分覆盖风险的 α 只有
-0.41；跳过原始资料检索的系统在覆盖判断上降到 0.18。结构化裁决提高到
-0.60，不过该比较同时改变多个条件。该研究说明检索纪律和人类判断差异会影响治理评估；样本小、专家锚点也有差异，作者认为
-AI 可协助分流与描述，覆盖判断仍应由人负责。</p>
-<h3 id="可穿戴设备血糖预测个性化与跨人泛化的误差差距">可穿戴设备血糖预测：个性化与跨人泛化的误差差距</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08412">Generative AI for Glucose Level
-Prediction Using Wearable
-Devices</a>（arXiv:2612.08412；AI；仅依据摘要）<br>
+<p>作者以跨机构科研智能体为压力场景，考察模型能否一致执行风险编码手册：24 个案例、3 位开发者的 9 轮标注，并由 AI 对 123 处分歧裁决。摘要报告，模型对描述字段的一致性 Krippendorff α 为 0.46—0.74，但判断治理框架是否充分覆盖风险的 α 只有 0.41；跳过原始资料检索的系统在覆盖判断上降到 0.18。结构化裁决提高到 0.60，不过该比较同时改变多个条件。该研究说明检索纪律和人类判断差异会影响治理评估；样本小、专家锚点也有差异，作者认为 AI 可协助分流与描述，覆盖判断仍应由人负责。</p>
+<h3 id="可穿戴设备血糖预测个性化与跨人泛化的误差差距"><a class="markdownIt-Anchor" href="#可穿戴设备血糖预测个性化与跨人泛化的误差差距"></a> 可穿戴设备血糖预测：个性化与跨人泛化的误差差距</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08412">Generative AI for Glucose Level Prediction Using Wearable Devices</a>（arXiv:2612.08412；AI；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.08412v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.08412">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.1109/ciees66347.2025.11300174">期刊 DOI</a></p>
-<p>作者使用 BIG IDEAs Lab 的 16 名参与者数据，比较
-XGBoost、VAE、序列到序列、ARIMA、ETS 和
-LSTM，并采用留一人交叉验证及个性化训练。摘要报告，个性化低数据场景下
-XGBoost RMSE 为 4.04 mg/dL；留一人泛化设置中生成模型最低 RMSE 为 17.45
-mg/dL；个性化 VAE 编码器加 LSTM 预测管线为 12.9
-mg/dL。主要价值是直接展示个人适配与跨人迁移的误差差异；16
-人样本、外部临床数据、传感器误差和实际预警时效都限制了部署结论。</p>
-<h3 id="codev通过代码代理控制视频生成中的时空约束">CodeV：通过代码代理控制视频生成中的时空约束</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07890">CodeV: Taming Video Generation
-via Agentic Coding</a>（arXiv:2612.07890；AI；仅依据摘要）<br>
+<p>作者使用 BIG IDEAs Lab 的 16 名参与者数据，比较 XGBoost、VAE、序列到序列、ARIMA、ETS 和 LSTM，并采用留一人交叉验证及个性化训练。摘要报告，个性化低数据场景下 XGBoost RMSE 为 4.04 mg/dL；留一人泛化设置中生成模型最低 RMSE 为 17.45 mg/dL；个性化 VAE 编码器加 LSTM 预测管线为 12.9 mg/dL。主要价值是直接展示个人适配与跨人迁移的误差差异；16 人样本、外部临床数据、传感器误差和实际预警时效都限制了部署结论。</p>
+<h3 id="codev通过代码代理控制视频生成中的时空约束"><a class="markdownIt-Anchor" href="#codev通过代码代理控制视频生成中的时空约束"></a> CodeV：通过代码代理控制视频生成中的时空约束</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07890">CodeV: Taming Video Generation via Agentic Coding</a>（arXiv:2612.07890；AI；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.07890v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.07890">arXiv DOI</a></p>
-<p>CodeV
-先用代码构建时空代理场景，再由扩散模型合成写实视频；代理编排负责解析约束、规划动作和摄像机变化，执行结果用于迭代修正。作者提出包含动作、摄像机和场景状态约束的
-CodeVid-Bench，称方法优于现有开源视频模型，并在约束满足、运动质量和场景状态一致性上接近领先闭源系统。该路线将可执行几何约束带入生成流程；摘要没有提供具体分数、模型版本、算力与采样预算，无法判断开放/闭源比较是否完全同预算，也需防止基准泄漏。</p>
-<h3 id="x-政治表达情绪识别模型共识仍弱于人类标注一致性">X
-政治表达情绪识别：模型共识仍弱于人类标注一致性</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07862">Evaluating AI Large Language
-Models for Multimodal Sentiment Analysis: A Brief Inter-Rater
-Reliability Study of Political Expressions in
-X</a>（arXiv:2612.07862；AI；仅依据摘要）<br>
+<p>CodeV 先用代码构建时空代理场景，再由扩散模型合成写实视频；代理编排负责解析约束、规划动作和摄像机变化，执行结果用于迭代修正。作者提出包含动作、摄像机和场景状态约束的 CodeVid-Bench，称方法优于现有开源视频模型，并在约束满足、运动质量和场景状态一致性上接近领先闭源系统。该路线将可执行几何约束带入生成流程；摘要没有提供具体分数、模型版本、算力与采样预算，无法判断开放/闭源比较是否完全同预算，也需防止基准泄漏。</p>
+<h3 id="x-政治表达情绪识别模型共识仍弱于人类标注一致性"><a class="markdownIt-Anchor" href="#x-政治表达情绪识别模型共识仍弱于人类标注一致性"></a> X 政治表达情绪识别：模型共识仍弱于人类标注一致性</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07862">Evaluating AI Large Language Models for Multimodal Sentiment Analysis: A Brief Inter-Rater Reliability Study of Political Expressions in X</a>（arXiv:2612.07862；AI；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.07862v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.07862">arXiv DOI</a></p>
-<p>作者在 195 条与美国选举相关的 X 图文帖子上，将
-ChatGPT、DeepSeek、Llama、Gemini 和 Claude
-的情绪判断与人工编码比较。多模型多数票准确率为 0.831、Cohen κ 为
-0.662；单模型中 Claude 准确率 0.826、F1 0.823。模型彼此一致性
-Krippendorff α 为 0.739，而与人工标签的一致性为
-0.660，分歧常来自讽刺和多模态误读。小样本和特定政治语境限制了泛化；多数票可能放大相关模型的共同偏差，不能把模型间一致误当成人类效度。</p>
-<h3 id="vdsg用场景图检查视频描述中的关系是否讲对">VDSG：用场景图检查视频描述中的关系是否讲对</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07641">VDSG: Towards Comprehensive
-Dense Video Caption Evaluation for Vision-Language Models via Video
-Directed Scene Graphs</a>（arXiv:2612.07641；AI；仅依据摘要）<br>
+<p>作者在 195 条与美国选举相关的 X 图文帖子上，将 ChatGPT、DeepSeek、Llama、Gemini 和 Claude 的情绪判断与人工编码比较。多模型多数票准确率为 0.831、Cohen κ 为 0.662；单模型中 Claude 准确率 0.826、F1 0.823。模型彼此一致性 Krippendorff α 为 0.739，而与人工标签的一致性为 0.660，分歧常来自讽刺和多模态误读。小样本和特定政治语境限制了泛化；多数票可能放大相关模型的共同偏差，不能把模型间一致误当成人类效度。</p>
+<h3 id="vdsg用场景图检查视频描述中的关系是否讲对"><a class="markdownIt-Anchor" href="#vdsg用场景图检查视频描述中的关系是否讲对"></a> VDSG：用场景图检查视频描述中的关系是否讲对</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07641">VDSG: Towards Comprehensive Dense Video Caption Evaluation for Vision-Language Models via Video Directed Scene Graphs</a>（arXiv:2612.07641；AI；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.07641v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.07641">arXiv DOI</a></p>
-<p>现有视频描述指标常看文本相似度或拆分后的实体，难以核验实体间时空关系。作者用有向场景图表示实体节点及关系边，分别计算节点和边匹配，并构建覆盖九个领域、带人工核验图标注的
-VDSG-Bench。摘要称该指标与人类判断的对齐优于现有方法，同时发现当前视觉语言模型对关系建模仍有不足。结构化关系评分有助定位描述错误；但摘要未列出数据规模、相关系数和标注者一致性，图结构本身也可能漏掉开放式场景中的语义。</p>
-<h3 id="双主题llm-为金融电话会标注情绪稳定不代表正确">双主题：LLM
-为金融电话会标注情绪，稳定不代表正确</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07863">LLMs for Reliable and Robust
-Emotion Annotations in Financial Corpora</a>（arXiv:2612.07863；AI /
-金融，双主题；仅依据摘要）<br>
+<p>现有视频描述指标常看文本相似度或拆分后的实体，难以核验实体间时空关系。作者用有向场景图表示实体节点及关系边，分别计算节点和边匹配，并构建覆盖九个领域、带人工核验图标注的 VDSG-Bench。摘要称该指标与人类判断的对齐优于现有方法，同时发现当前视觉语言模型对关系建模仍有不足。结构化关系评分有助定位描述错误；但摘要未列出数据规模、相关系数和标注者一致性，图结构本身也可能漏掉开放式场景中的语义。</p>
+<h3 id="双主题llm-为金融电话会标注情绪稳定不代表正确"><a class="markdownIt-Anchor" href="#双主题llm-为金融电话会标注情绪稳定不代表正确"></a> 双主题：LLM 为金融电话会标注情绪，稳定不代表正确</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07863">LLMs for Reliable and Robust Emotion Annotations in Financial Corpora</a>（arXiv:2612.07863；AI / 金融，双主题；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.07863v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.07863">arXiv DOI</a></p>
-<p>作者以 GPT-4o
-对业绩电话会逐句标注情绪，比较两阶段提示、十种配置、不同温度和声学特征；以重复响应一致性、解释的一致性与证据扎根度评估缺乏唯一金标准的主观任务。作者报告低温度配置输出更稳定、更扎根，固定配置内解释一致性与标签一致性的相关较弱但为正；专家研究生对低温度系统只有小幅且受呈现顺序影响的偏好，对是否加入声学特征没有可靠偏好，Llama
-3.3 和 Claude Sonnet 4.6
-的结果仅作方向性检查。研究提供了无金标准场景下的评价思路；标签稳定不等于情绪判断有效，摘要未给样本规模、代码和跨金融语料外部验证。</p>
-<h2 id="金融论文">金融论文</h2>
-<p>以下双主题 FinAuditor、BATTLE、量子游走期权曲线及 cuSpQCP
-已在“重点关注”详述；LLM 金融情绪标注已在“AI
-论文”完整介绍。以下其余金融候选仅依据摘要，逐篇保留边界说明。</p>
-<h3 id="投资组合权重的多时间尺度实施">投资组合权重的多时间尺度实施</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08253">Implementing Portfolio Weights
-Across Time Scales: A Spectral Multiresolution Framework for Strategic
-and Tactical Sleeves</a>（arXiv:2612.08253；金融；仅依据摘要）<br>
+<p>作者以 GPT-4o 对业绩电话会逐句标注情绪，比较两阶段提示、十种配置、不同温度和声学特征；以重复响应一致性、解释的一致性与证据扎根度评估缺乏唯一金标准的主观任务。作者报告低温度配置输出更稳定、更扎根，固定配置内解释一致性与标签一致性的相关较弱但为正；专家研究生对低温度系统只有小幅且受呈现顺序影响的偏好，对是否加入声学特征没有可靠偏好，Llama 3.3 和 Claude Sonnet 4.6 的结果仅作方向性检查。研究提供了无金标准场景下的评价思路；标签稳定不等于情绪判断有效，摘要未给样本规模、代码和跨金融语料外部验证。</p>
+<h2 id="金融论文"><a class="markdownIt-Anchor" href="#金融论文"></a> 金融论文</h2>
+<p>以下双主题 FinAuditor、BATTLE、量子游走期权曲线及 cuSpQCP 已在“重点关注”详述；LLM 金融情绪标注已在“AI 论文”完整介绍。以下其余金融候选仅依据摘要，逐篇保留边界说明。</p>
+<h3 id="投资组合权重的多时间尺度实施"><a class="markdownIt-Anchor" href="#投资组合权重的多时间尺度实施"></a> 投资组合权重的多时间尺度实施</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08253">Implementing Portfolio Weights Across Time Scales: A Spectral Multiresolution Framework for Strategic and Tactical Sleeves</a>（arXiv:2612.08253；金融；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.08253v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.08253">arXiv DOI</a></p>
-<p>作者把目标组合权重路径本身而非收益、风险或信号拆成多时间尺度，并在二次交易成本假设下用傅里叶域求精确解；频率惩罚为
-4sin²(ω/2)，慢变净预算进入战略仓，快变零预算调仓进入战术仓。作者以合成示例展示不同成本下的频率切换，并讨论冲击成本和约束扩展。它是实施和归因框架，不是经真实市场验证的策略；摘要没有回测、样本外或真实交易结果，理论优势取决于二次成本及线性分解假设。</p>
-<h3 id="宏观预测不同模型的优势取决于数据生成情景">宏观预测：不同模型的优势取决于数据生成情景</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07826">A
-Scenario-Based Comparative Analysis of Forecasting Methods for
-Multivariate Time
-Series</a>（arXiv:2612.07826；金融/宏观预测；仅依据摘要）<br>
+<p>作者把目标组合权重路径本身而非收益、风险或信号拆成多时间尺度，并在二次交易成本假设下用傅里叶域求精确解；频率惩罚为 4sin²(ω/2)，慢变净预算进入战略仓，快变零预算调仓进入战术仓。作者以合成示例展示不同成本下的频率切换，并讨论冲击成本和约束扩展。它是实施和归因框架，不是经真实市场验证的策略；摘要没有回测、样本外或真实交易结果，理论优势取决于二次成本及线性分解假设。</p>
+<h3 id="宏观预测不同模型的优势取决于数据生成情景"><a class="markdownIt-Anchor" href="#宏观预测不同模型的优势取决于数据生成情景"></a> 宏观预测：不同模型的优势取决于数据生成情景</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07826">A Scenario-Based Comparative Analysis of Forecasting Methods for Multivariate Time Series</a>（arXiv:2612.07826；金融/宏观预测；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.07826v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.07826">arXiv DOI</a></p>
-<p>作者在平稳、季节、离群值、高阶依赖和异方差五种模拟场景中比较
-VAR、集成树、SVR 与 LSTM，再分析 7 条意大利月度宏观指标；评价指标为 MSE
-和 SMAPE。摘要称 VAR 在平稳线性场景表现较强，提升树/SVR
-对突变和不规则数据有竞争力，LSTM
-在非线性、周期和时变波动情景及三条宏观序列上误差最低。结论强调模型应匹配数据环境；摘要没有给滚动样本外设定、显著性检验、完整误差表或经济价值，预测准确并不等同于政策因果结论或可交易收益。</p>
-<h3 id="ecb-政策声明的新颖性更像机构属性还是个人风格">ECB
-政策声明的“新颖性”更像机构属性还是个人风格</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07188">Persons or institutions? Novelty
-in the ECB's monetary policy
-statements</a>（arXiv:2612.07188；金融/宏观经济；仅依据摘要）<br>
+<p>作者在平稳、季节、离群值、高阶依赖和异方差五种模拟场景中比较 VAR、集成树、SVR 与 LSTM，再分析 7 条意大利月度宏观指标；评价指标为 MSE 和 SMAPE。摘要称 VAR 在平稳线性场景表现较强，提升树/SVR 对突变和不规则数据有竞争力，LSTM 在非线性、周期和时变波动情景及三条宏观序列上误差最低。结论强调模型应匹配数据环境；摘要没有给滚动样本外设定、显著性检验、完整误差表或经济价值，预测准确并不等同于政策因果结论或可交易收益。</p>
+<h3 id="ecb-政策声明的新颖性更像机构属性还是个人风格"><a class="markdownIt-Anchor" href="#ecb-政策声明的新颖性更像机构属性还是个人风格"></a> ECB 政策声明的“新颖性”更像机构属性还是个人风格</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07188">Persons or institutions? Novelty in the ECB’s monetary policy statements</a>（arXiv:2612.07188；金融/宏观经济；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.07188v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.07188">arXiv DOI</a></p>
-<p>作者用 2002—2025 年 235
-份欧洲央行导言声明，按各自历史版本衡量文本变化，以尽量固定比较主题，并考察主席更替、金融压力、政策不确定性和地缘政治风险。摘要报告主席更换没有改变新颖性，金融压力提高新颖性、政策不确定性降低新颖性，地缘政治风险影响新内容出现的位置。该设计把语言指标连到宏观情境；摘要无法核验文本距离定义、控制变量和显著性，所述关系是观测关联，不能直接解释为因果效应，也不等同于市场反应预测。</p>
-<h3 id="比特币储备支持的永续优先股结构模型">比特币储备支持的永续优先股结构模型</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07739">Perpetual Preferred Equity
-Against Bitcoin: A Closed-Form Structural Credit
-Model</a>（arXiv:2612.07739；金融）<br>
+<p>作者用 2002—2025 年 235 份欧洲央行导言声明，按各自历史版本衡量文本变化，以尽量固定比较主题，并考察主席更替、金融压力、政策不确定性和地缘政治风险。摘要报告主席更换没有改变新颖性，金融压力提高新颖性、政策不确定性降低新颖性，地缘政治风险影响新内容出现的位置。该设计把语言指标连到宏观情境；摘要无法核验文本距离定义、控制变量和显著性，所述关系是观测关联，不能直接解释为因果效应，也不等同于市场反应预测。</p>
+<h3 id="比特币储备支持的永续优先股结构模型"><a class="markdownIt-Anchor" href="#比特币储备支持的永续优先股结构模型"></a> 比特币储备支持的永续优先股结构模型</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07739">Perpetual Preferred Equity Against Bitcoin: A Closed-Form Structural Credit Model</a>（arXiv:2612.07739；金融）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.07739v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.07739">arXiv DOI</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.2139/ssrn.7730198">SSRN 版本</a> · <a target="_blank" rel="noopener" href="https://github.com/jacksonfairbanks/perpetual-preferred-against-bitcoin-structural-credit-model">代码</a></p>
-<p>论文针对以比特币储备支持、仅支付优先股息且无本金到期偿还义务的永续优先股，借用
-Black–Cox
-永续索赔结构推导封闭式价格与“覆盖率违约距离”指标；储备价值和波动率取自市场，覆盖障碍则外生设为一年远期覆盖水平。作者明确指出模型输出既不估计何处开始陷入困境，也不是债券违约概率。贡献主要是契约结构的解析建模；摘要没有经验校准、样本外定价或实盘交易检验，障碍设定和波动率估计假设决定结果，不构成投资建议。</p>
-<h3 id="随机波动率模型中的凸序条件">随机波动率模型中的凸序条件</h3>
-<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07824">(Convex) order restored:
-Gatheral conjecture in uncorrelated
-models</a>（arXiv:2612.07824；金融数学；仅依据摘要）<br>
+<p>论文针对以比特币储备支持、仅支付优先股息且无本金到期偿还义务的永续优先股，借用 Black–Cox 永续索赔结构推导封闭式价格与“覆盖率违约距离”指标；储备价值和波动率取自市场，覆盖障碍则外生设为一年远期覆盖水平。作者明确指出模型输出既不估计何处开始陷入困境，也不是债券违约概率。贡献主要是契约结构的解析建模；摘要没有经验校准、样本外定价或实盘交易检验，障碍设定和波动率估计假设决定结果，不构成投资建议。</p>
+<h3 id="随机波动率模型中的凸序条件"><a class="markdownIt-Anchor" href="#随机波动率模型中的凸序条件"></a> 随机波动率模型中的凸序条件</h3>
+<p><strong>论文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.07824">(Convex) order restored: Gatheral conjecture in uncorrelated models</a>（arXiv:2612.07824；金融数学；仅依据摘要）<br>
 <strong>链接</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.07824v1">PDF</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2612.07824">arXiv DOI</a></p>
-<p>论文研究方差过程与现货布朗运动独立的随机波动率模型，讨论隐含波动率的微笑形状与局部波动率切片之间何时满足
-Gatheral 猜想。作者给出一组正则条件下的判据，并用 Heston
-模型及既有反例说明条件作用。价值在于澄清模型内部形状约束及其与条件期望单调性的等价表达；这是数学模型定理与例子，不是对真实期权数据的预测、校准或样本外交易测试，结论不应外推到相关性非零或其他假设外的波动率模型。</p>
+<p>论文研究方差过程与现货布朗运动独立的随机波动率模型，讨论隐含波动率的微笑形状与局部波动率切片之间何时满足 Gatheral 猜想。作者给出一组正则条件下的判据，并用 Heston 模型及既有反例说明条件作用。价值在于澄清模型内部形状约束及其与条件期望单调性的等价表达；这是数学模型定理与例子，不是对真实期权数据的预测、校准或样本外交易测试，结论不应外推到相关性非零或其他假设外的波动率模型。</p>
 
                 
               </div>

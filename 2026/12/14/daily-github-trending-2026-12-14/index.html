@@ -18,12 +18,12 @@
   <meta name="author" content="Polaris">
   <meta name="keywords" content="">
   
-    <meta name="description" content="GITHUB TRENDING · 2026.12.14   本文采用 GitHub all-languages 日榜 的 2026-12-14 页面快照：12 个候选中保留 9 个。今天的主线不是又一个聊天界面，而是 Agent 周围的执行边界正在变得具体：上下文被索引和压缩，安全测试开始以真实利用验证，模型能否在本机或集群运行被量化，消息入口、客服流程和金融数据也被拆成可组合的运行时。星标">
+    <meta name="description" content="GITHUB TRENDING · 2026.12.14   本文采用 GitHub all-languages 日榜 的 2026-12-14 页面快照：12 个候选中保留 9 个。今天的主线不是又一个聊天界面，而是 Agent 周围的执行边界正在变得具体：上下文被索引和压缩，安全测试开始以真实利用验证，模型能否在本机或集群运行被量化，消息入口、客服流程和金融数据也被拆成可组合的运行时。星">
 <meta property="og:type" content="article">
 <meta property="og:title" content="2026-12-14 GitHub 热榜简报：Agent 从上下文走向执行边界，本地推理与安全工具一起升温">
 <meta property="og:url" content="https://www.polarisac.top/2026/12/14/daily-github-trending-2026-12-14/index.html">
 <meta property="og:site_name" content="Polarisのblog">
-<meta property="og:description" content="GITHUB TRENDING · 2026.12.14   本文采用 GitHub all-languages 日榜 的 2026-12-14 页面快照：12 个候选中保留 9 个。今天的主线不是又一个聊天界面，而是 Agent 周围的执行边界正在变得具体：上下文被索引和压缩，安全测试开始以真实利用验证，模型能否在本机或集群运行被量化，消息入口、客服流程和金融数据也被拆成可组合的运行时。星标">
+<meta property="og:description" content="GITHUB TRENDING · 2026.12.14   本文采用 GitHub all-languages 日榜 的 2026-12-14 页面快照：12 个候选中保留 9 个。今天的主线不是又一个聊天界面，而是 Agent 周围的执行边界正在变得具体：上下文被索引和压缩，安全测试开始以真实利用验证，模型能否在本机或集群运行被量化，消息入口、客服流程和金融数据也被拆成可组合的运行时。星">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.polarisac.top/img/covers/pixiv-weekly/2026-06-20/pixiv-rank-001-146031498.jpg">
 <meta property="article:published_time" content="2026-12-14T01:00:00.000Z">
@@ -34,8 +34,8 @@
 <meta property="article:tag" content="Agent">
 <meta property="article:tag" content="自托管">
 <meta property="article:tag" content="上下文工程">
-<meta property="article:tag" content="本地推理">
 <meta property="article:tag" content="安全工程">
+<meta property="article:tag" content="本地推理">
 <meta property="article:tag" content="Rust">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.polarisac.top/img/covers/pixiv-weekly/2026-06-20/pixiv-rank-001-146031498.jpg">
@@ -353,249 +353,54 @@
               <div class="markdown-body">
                 
                 <div class="briefing-masthead">
-<p class="briefing-masthead__eyebrow">
-GITHUB TRENDING · 2026.12.14
-</p>
-<p>
-本文采用 <a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">GitHub
-all-languages 日榜</a> 的 2026-12-14 页面快照：12 个候选中保留 9
-个。今天的主线不是又一个聊天界面，而是 Agent
-周围的执行边界正在变得具体：上下文被索引和压缩，安全测试开始以真实利用验证，模型能否在本机或集群运行被量化，消息入口、客服流程和金融数据也被拆成可组合的运行时。星标只描述当日注意力，是否值得研究仍以
-README、许可证、最近活动和明确限制为准。
-</p>
-<div class="briefing-masthead__topics">
-<span>上下文治理</span><span>Agent
-安全</span><span>本地推理</span><span>自托管运行时</span><span>模型硬件适配</span><span>金融时序</span><span>客服自动化</span>
-</div>
+  <p class="briefing-masthead__eyebrow">GITHUB TRENDING · 2026.12.14</p>
+  <p>本文采用 <a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">GitHub all-languages 日榜</a> 的 2026-12-14 页面快照：12 个候选中保留 9 个。今天的主线不是又一个聊天界面，而是 Agent 周围的执行边界正在变得具体：上下文被索引和压缩，安全测试开始以真实利用验证，模型能否在本机或集群运行被量化，消息入口、客服流程和金融数据也被拆成可组合的运行时。星标只描述当日注意力，是否值得研究仍以 README、许可证、最近活动和明确限制为准。</p>
+  <div class="briefing-masthead__topics"><span>上下文治理</span><span>Agent 安全</span><span>本地推理</span><span>自托管运行时</span><span>模型硬件适配</span><span>金融时序</span><span>客服自动化</span></div>
 </div>
 <span id="more"></span>
-<h2 id="今日要点">今日要点</h2>
-<p>今天最强的信号，是 Agent
-开始补齐“上下文之外的控制面”：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">Context
-Mode</a> 把工具输出留在本地 SQLite FTS5
-索引，只把需要的片段送回模型；<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme">Cloudflare
-security-audit</a> 把全仓库审计、分支复核和隔离复现组织成
-skill；<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon#readme">Shannon</a>
-更进一步，只有能在目标环境中复现的漏洞才进入报告。共同的问题是：Agent
-不仅要会调用工具，还要留下可检索、可复核、可控制的证据链。</p>
-<p>本地推理也从“能不能跑”进入“应该跑什么”：<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme">llmfit</a>
-根据 CPU、RAM、GPU、VRAM 和量化格式给出模型适配建议，还能规划多 GPU
-集群；<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor#readme">World
-Monitor</a> 则把实时数据同时铺到 Web、桌面、终端、SDK 和 MCP，并支持用
-Ollama
-在本地运行。这里的学习价值不在于某个模型的排名，而在于它们如何把硬件、数据、协议和部署表面拆成独立边界。</p>
-<p>运行时正在离开单一聊天窗口：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">Hermes
-Agent</a>
-把记忆、技能、定时任务、消息网关和隔离后端组合起来，<a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI#readme">PraisonAI</a>
-把 Agents、Bot、Code、MCP 和 Train 收进 Python
-栈，<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk#readme">LibreDesk</a>
-则把邮件、实时聊天、WhatsApp、知识库和 AI
-助手放进单体客服系统。<a target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos#readme">Kronos</a>
-代表另一条值得跟踪的线：把金融 K 线当作一种语言来建模，但 README
-也明确提醒，原始预测和可交易的纯 Alpha
-之间仍隔着组合优化、交易成本和风险管理。</p>
-<h2 id="值得尝试">值得尝试</h2>
-<h3 id="mksglucontext-mode"><a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">mksglu/context-mode</a></h3>
-<p>Context Mode 是一个面向 11 个 coding agent
-的本地插件：它在沙箱中执行文件、命令和抓取任务，把完整输出写入本机
-SQLite FTS5 索引，只把 Agent
-请求的部分送回上下文（<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">README</a>）。它适合研究上下文预算、离线检索和长会话恢复；限制是需要
-Node.js 24.15+，Windows 还需要 Git for Windows，且
-<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/blob/main/LICENSE">Elastic
-License 2.0</a> 不允许把软件作为托管或管理服务提供。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode">JavaScript</a>
-·
-日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,059★</a>
-· API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode">39,768★</a> ·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/blob/main/LICENSE">Elastic
-License 2.0</a> ·
-<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/commit/c2cc3fafe45cf28cd3cbe707b96c59efe148126e">最近提交
-c2cc3fa（2026-12-14 UTC）</a> ·
-<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/releases/tag/v2.2.20">Release
-v2.2.20（2026-12-13 UTC）</a></p>
-<h3 id="cloudflaresecurity-audit-skill"><a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme">cloudflare/security-audit-skill</a></h3>
-<p>security-audit 把代码库审计、分支变更复核和六阶段隔离复现组织成
-coding-agent
-skill，输出攻击路径、影响、修复建议和独立复核结果（<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme">README</a>）。它适合想把安全检查接进日常开发的团队；限制是中型仓库完整审计约需
-1–2.5 小时和 17–51
-美元模型费用，默认审计只读代码不执行程序，发现仍是需要确认的强线索而非证明（<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme">工作流说明</a>）。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill">JavaScript</a>
-· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+820★</a>
-· API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill">87,387★</a>
-·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill/blob/main/LICENSE">MIT</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill/commit/b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6">最近提交
-b76cf16（2026-12-09 UTC）</a></p>
-<h3 id="koala73worldmonitor"><a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor#readme">koala73/worldmonitor</a></h3>
-<p>World Monitor
-是实时全球信息仪表盘，把新闻聚合、地缘政治、冲突、航运、市场和国家风险放进统一界面，并提供
-Web、Tauri 桌面端、终端面板、CLI、SDK 和 MCP
-server（<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor#readme">README</a>）。它适合研究同一份实时数据如何服务人和
-Agent；限制是部分数据源需要凭据，商业集成还要遵守
-<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor/blob/main/LICENSE">AGPL-3.0-only</a>
-的源代码和商标边界，即使 README 也提供了 Ollama 本地运行路径。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor">TypeScript</a>
-· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+604★</a>
-· API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor">94,584★</a> ·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor/blob/main/LICENSE">AGPL-3.0-only</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor/commit/9ff4c72bb3fc80b303ad9fe436bc2ad0cef82932">最近提交
-9ff4c72（2026-12-14 UTC）</a> ·
-<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor/releases/tag/v2.11.11">Release
-v2.11.11（2026-12-07 UTC）</a></p>
-<h3 id="keygraphhqshannon"><a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon#readme">KeygraphHQ/shannon</a></h3>
-<p>Shannon 是可本地运行的 AI 渗透测试 Agent：它分析 Web
-应用源代码和攻击路径，使用浏览器与命令行工具执行真实利用，只有能复现的漏洞才进入报告，并可输出
-Markdown、PDF、JSON 和
-SARIF（<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon#readme">README</a>）。它适合在明确授权的
-staging 或开发环境做持续验证；限制是需要 Docker、Node.js 22+
-和模型提供商凭据，执行可能创建用户、提交表单或改变目标状态，完整扫描约需
-1–1.5 小时且仍需要人工复核。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon">TypeScript</a>
-· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+83★</a> ·
-API 总星标：<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon">53,729★</a>
-·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon/blob/main/LICENSE">AGPL-3.0</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon/commit/ccd96a286f635c6d1d7ccab1e353f7146ed81fc0">最近提交
-ccd96a2（2026-12-02 UTC）</a> ·
-<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon/releases/tag/v3.7.0">Release
-v3.7.0（2026-12-02 UTC）</a></p>
-<h3 id="alexsjonesllmfit"><a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme">AlexsJones/llmfit</a></h3>
-<p>llmfit 读取 CPU、系统 RAM、GPU、VRAM
-和加速器配置，再结合参数量、上下文长度与 GGUF/AWQ/GPTQ/EXL2
-等量化格式，推荐本机能舒适运行的模型；最新 README 还加入了
-Kubernetes、Ray 和多节点 GPU
-集群规划（<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme">README</a>）。它适合做本地推理硬件选型、部署前筛选和模型服务
-API；限制是 fit 表首先是硬件估算，真实吞吐要用自己的机器跑
-benchmark（<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme">benchmark
-说明</a>），不能把推荐结果当成跨硬件的性能承诺（<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit/blob/main/LICENSE">MIT
-许可证</a>）。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit">Rust</a> ·
-日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+202★</a> ·
-API 总星标：<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit">40,477★</a> ·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit/blob/main/LICENSE">MIT</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit/commit/fb7aea5ccaf9603d680e56801ed1e6b9bd7167f7">最近提交
-fb7aea5（2026-12-14 UTC）</a> ·
-<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit/releases/tag/v1.1.24">Release
-v1.1.24（2026-12-13 UTC）</a></p>
-<h3 id="nousresearchhermes-agent"><a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">NousResearch/hermes-agent</a></h3>
-<p>Hermes Agent 把持久记忆、FTS5
-会话检索、技能自我改进、定时任务、并行子
-Agent、Telegram/Discord/Slack/WhatsApp/Signal
-网关和本地、Docker、SSH、Modal、Daytona
-等终端后端组合成一个可迁移运行时（<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">README</a>）。它适合研究个人
-Agent
-如何跨会话和跨平台工作；限制是命令审批、私聊配对、容器隔离、凭据和模型提供商仍要自行配置，且分叉项目不能复用
-Nous Research 的 Google Cloud OAuth
-客户端（<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE">MIT
-与凭据说明</a>）。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent">Python</a>
-· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+576★</a>
-· API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent">271,944★</a>
-·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE">MIT</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/commit/13c9d6764fb9d9ef1a231c6f97fe40cbb8e8c34c">最近提交
-13c9d67（2026-12-14 UTC）</a> ·
-<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261214T070524Z-v1.0.3">Release
-canary.20261214T070524Z-v1.0.3（2026-12-14 UTC）</a></p>
-<h3 id="shiyu-coderkronos"><a target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos#readme">shiyu-coder/Kronos</a></h3>
-<p>Kronos 是面向金融 K 线的开源基础模型：先把 OHLCV
-连续数据量化成层级离散 token，再用 decoder-only Transformer
-预训练，并提供来自 45 个全球交易所数据训练的模型族与 Hugging Face
-权重（<a target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos#readme">README</a>）。它适合学习金融时序
-tokenizer、预训练和回测衔接；限制是 README 明确把演示信号称为 raw
-prediction，简单 top-K
-回测没有完整建模交易成本、滑点、市场冲击和组合风险，仓库最近提交为
-2026-04-13，<a target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos/releases">Release
-列表当前为空</a>。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos">Python</a>
-· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+67★</a> ·
-API 总星标：<a target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos">49,223★</a>
-·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos/blob/master/LICENSE">MIT</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos/commit/67b630e67f6a18c9e9be918d9b4337c960db1e9a">最近提交
-67b630e（2026-04-13 UTC）</a></p>
-<h3 id="mervinpraisonpraisonai"><a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI#readme">MervinPraison/PraisonAI</a></h3>
-<p>PraisonAI 是 Python Agent 栈，把 Agents、Bot、Code、MCP 和 Train
-拆成可安装组件，支持记忆、工作流、工具、沙箱、消息渠道，并可通过 Ollama
-在没有 API key
-的情况下完全离线运行（<a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI#readme">README</a>）。它适合想把
-Agent 放进本机、编辑器或受监管环境的开发者；限制是面向监管团队的 Private
-AI 仍处于 early access，本地运行仍需要准备
-Ollama、模型和硬件，工具函数还必须自行避免把未经验证的输入交给
-<code>eval</code>、<code>exec</code> 或
-<code>subprocess</code>（<a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI/blob/main/LICENSE">MIT
-许可证</a>）。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI">Python</a>
-· 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+31★</a> ·
-API
-总星标：<a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI">10,453★</a>
-·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI/blob/main/LICENSE">MIT</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI/commit/62411ceb5987a06eb498d1c7bf67e871ccf418bd">最近提交
-62411ce（2026-12-14 UTC）</a> ·
-<a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI/releases/tag/v4.9.0">Release
-v4.9.0（2026-12-10 UTC）</a></p>
-<h3 id="abhinavxdlibredesk"><a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk#readme">abhinavxd/libredesk</a></h3>
-<p>LibreDesk
-是单二进制、自托管客服系统，把邮件、实时聊天、WhatsApp、知识库、AI
-助手、Copilot、自动分派、SLA、SSO 和 Webhook
-放进同一个工作台（<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk#readme">README</a>）。它适合研究轻量客服产品如何在不依赖大型
-SaaS 的情况下组合渠道与自动化；限制是
-<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/blob/main/docker-compose.yml">Docker
-Compose 部署</a>仍要配合 Postgres 和 Redis，WhatsApp 需要 Meta Cloud
-API，商业改造还要核对
-<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/blob/main/LICENSE">AGPL-3.0</a>
-义务。</p>
-<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk">Go</a> ·
-日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+134★</a> ·
-API 总星标：<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk">4,531★</a>
-·
-许可证：<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/blob/main/LICENSE">AGPL-3.0</a>
-·
-<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/commit/554b77bd6125e83a8262c7ad49a5ab506b0b7b3a">最近提交
-554b77b（2026-12-13 UTC）</a> ·
-<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/releases/tag/v2.10.0">Release
-v2.10.0（2026-12-02 UTC）</a></p>
-<h2 id="快速浏览">快速浏览</h2>
+<h2 id="今日要点"><a class="markdownIt-Anchor" href="#今日要点"></a> 今日要点</h2>
+<p>今天最强的信号，是 Agent 开始补齐“上下文之外的控制面”：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">Context Mode</a> 把工具输出留在本地 SQLite FTS5 索引，只把需要的片段送回模型；<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme">Cloudflare security-audit</a> 把全仓库审计、分支复核和隔离复现组织成 skill；<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon#readme">Shannon</a> 更进一步，只有能在目标环境中复现的漏洞才进入报告。共同的问题是：Agent 不仅要会调用工具，还要留下可检索、可复核、可控制的证据链。</p>
+<p>本地推理也从“能不能跑”进入“应该跑什么”：<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme">llmfit</a> 根据 CPU、RAM、GPU、VRAM 和量化格式给出模型适配建议，还能规划多 GPU 集群；<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor#readme">World Monitor</a> 则把实时数据同时铺到 Web、桌面、终端、SDK 和 MCP，并支持用 Ollama 在本地运行。这里的学习价值不在于某个模型的排名，而在于它们如何把硬件、数据、协议和部署表面拆成独立边界。</p>
+<p>运行时正在离开单一聊天窗口：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">Hermes Agent</a> 把记忆、技能、定时任务、消息网关和隔离后端组合起来，<a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI#readme">PraisonAI</a> 把 Agents、Bot、Code、MCP 和 Train 收进 Python 栈，<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk#readme">LibreDesk</a> 则把邮件、实时聊天、WhatsApp、知识库和 AI 助手放进单体客服系统。<a target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos#readme">Kronos</a> 代表另一条值得跟踪的线：把金融 K 线当作一种语言来建模，但 README 也明确提醒，原始预测和可交易的纯 Alpha 之间仍隔着组合优化、交易成本和风险管理。</p>
+<h2 id="值得尝试"><a class="markdownIt-Anchor" href="#值得尝试"></a> 值得尝试</h2>
+<h3 id="a-hrefhttpsgithubcommksglucontext-modereadmemksglucontext-modea"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcommksglucontext-modereadmemksglucontext-modea"></a> <a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">mksglu/context-mode</a></h3>
+<p>Context Mode 是一个面向 11 个 coding agent 的本地插件：它在沙箱中执行文件、命令和抓取任务，把完整输出写入本机 SQLite FTS5 索引，只把 Agent 请求的部分送回上下文（<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme">README</a>）。它适合研究上下文预算、离线检索和长会话恢复；限制是需要 Node.js 24.15+，Windows 还需要 Git for Windows，且 <a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/blob/main/LICENSE">Elastic License 2.0</a> 不允许把软件作为托管或管理服务提供。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode">JavaScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+1,059★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode">39,768★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/blob/main/LICENSE">Elastic License 2.0</a> · <a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/commit/c2cc3fafe45cf28cd3cbe707b96c59efe148126e">最近提交 c2cc3fa（2026-12-14 UTC）</a> · <a target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode/releases/tag/v2.2.20">Release v2.2.20（2026-12-13 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomcloudflaresecurity-audit-skillreadmecloudflaresecurity-audit-skilla"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomcloudflaresecurity-audit-skillreadmecloudflaresecurity-audit-skilla"></a> <a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme">cloudflare/security-audit-skill</a></h3>
+<p>security-audit 把代码库审计、分支变更复核和六阶段隔离复现组织成 coding-agent skill，输出攻击路径、影响、修复建议和独立复核结果（<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme">README</a>）。它适合想把安全检查接进日常开发的团队；限制是中型仓库完整审计约需 1–2.5 小时和 17–51 美元模型费用，默认审计只读代码不执行程序，发现仍是需要确认的强线索而非证明（<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme">工作流说明</a>）。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill">JavaScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+820★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill">87,387★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill/blob/main/LICENSE">MIT</a> · <a target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill/commit/b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6">最近提交 b76cf16（2026-12-09 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomkoala73worldmonitorreadmekoala73worldmonitora"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomkoala73worldmonitorreadmekoala73worldmonitora"></a> <a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor#readme">koala73/worldmonitor</a></h3>
+<p>World Monitor 是实时全球信息仪表盘，把新闻聚合、地缘政治、冲突、航运、市场和国家风险放进统一界面，并提供 Web、Tauri 桌面端、终端面板、CLI、SDK 和 MCP server（<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor#readme">README</a>）。它适合研究同一份实时数据如何服务人和 Agent；限制是部分数据源需要凭据，商业集成还要遵守 <a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor/blob/main/LICENSE">AGPL-3.0-only</a> 的源代码和商标边界，即使 README 也提供了 Ollama 本地运行路径。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor">TypeScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+604★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor">94,584★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor/blob/main/LICENSE">AGPL-3.0-only</a> · <a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor/commit/9ff4c72bb3fc80b303ad9fe436bc2ad0cef82932">最近提交 9ff4c72（2026-12-14 UTC）</a> · <a target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor/releases/tag/v2.11.11">Release v2.11.11（2026-12-07 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomkeygraphhqshannonreadmekeygraphhqshannona"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomkeygraphhqshannonreadmekeygraphhqshannona"></a> <a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon#readme">KeygraphHQ/shannon</a></h3>
+<p>Shannon 是可本地运行的 AI 渗透测试 Agent：它分析 Web 应用源代码和攻击路径，使用浏览器与命令行工具执行真实利用，只有能复现的漏洞才进入报告，并可输出 Markdown、PDF、JSON 和 SARIF（<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon#readme">README</a>）。它适合在明确授权的 staging 或开发环境做持续验证；限制是需要 Docker、Node.js 22+ 和模型提供商凭据，执行可能创建用户、提交表单或改变目标状态，完整扫描约需 1–1.5 小时且仍需要人工复核。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon">TypeScript</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+83★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon">53,729★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon/blob/main/LICENSE">AGPL-3.0</a> · <a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon/commit/ccd96a286f635c6d1d7ccab1e353f7146ed81fc0">最近提交 ccd96a2（2026-12-02 UTC）</a> · <a target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon/releases/tag/v3.7.0">Release v3.7.0（2026-12-02 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomalexsjonesllmfitreadmealexsjonesllmfita"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomalexsjonesllmfitreadmealexsjonesllmfita"></a> <a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme">AlexsJones/llmfit</a></h3>
+<p>llmfit 读取 CPU、系统 RAM、GPU、VRAM 和加速器配置，再结合参数量、上下文长度与 GGUF/AWQ/GPTQ/EXL2 等量化格式，推荐本机能舒适运行的模型；最新 README 还加入了 Kubernetes、Ray 和多节点 GPU 集群规划（<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme">README</a>）。它适合做本地推理硬件选型、部署前筛选和模型服务 API；限制是 fit 表首先是硬件估算，真实吞吐要用自己的机器跑 benchmark（<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme">benchmark 说明</a>），不能把推荐结果当成跨硬件的性能承诺（<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit/blob/main/LICENSE">MIT 许可证</a>）。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit">Rust</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+202★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit">40,477★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit/blob/main/LICENSE">MIT</a> · <a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit/commit/fb7aea5ccaf9603d680e56801ed1e6b9bd7167f7">最近提交 fb7aea5（2026-12-14 UTC）</a> · <a target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit/releases/tag/v1.1.24">Release v1.1.24（2026-12-13 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomnousresearchhermes-agentreadmenousresearchhermes-agenta"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomnousresearchhermes-agentreadmenousresearchhermes-agenta"></a> <a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">NousResearch/hermes-agent</a></h3>
+<p>Hermes Agent 把持久记忆、FTS5 会话检索、技能自我改进、定时任务、并行子 Agent、Telegram/Discord/Slack/WhatsApp/Signal 网关和本地、Docker、SSH、Modal、Daytona 等终端后端组合成一个可迁移运行时（<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">README</a>）。它适合研究个人 Agent 如何跨会话和跨平台工作；限制是命令审批、私聊配对、容器隔离、凭据和模型提供商仍要自行配置，且分叉项目不能复用 Nous Research 的 Google Cloud OAuth 客户端（<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE">MIT 与凭据说明</a>）。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent">Python</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+576★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent">271,944★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE">MIT</a> · <a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/commit/13c9d6764fb9d9ef1a231c6f97fe40cbb8e8c34c">最近提交 13c9d67（2026-12-14 UTC）</a> · <a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261214T070524Z-v1.0.3">Release canary.20261214T070524Z-v1.0.3（2026-12-14 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomshiyu-coderkronosreadmeshiyu-coderkronosa"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomshiyu-coderkronosreadmeshiyu-coderkronosa"></a> <a target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos#readme">shiyu-coder/Kronos</a></h3>
+<p>Kronos 是面向金融 K 线的开源基础模型：先把 OHLCV 连续数据量化成层级离散 token，再用 decoder-only Transformer 预训练，并提供来自 45 个全球交易所数据训练的模型族与 Hugging Face 权重（<a target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos#readme">README</a>）。它适合学习金融时序 tokenizer、预训练和回测衔接；限制是 README 明确把演示信号称为 raw prediction，简单 top-K 回测没有完整建模交易成本、滑点、市场冲击和组合风险，仓库最近提交为 2026-04-13，<a target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos/releases">Release 列表当前为空</a>。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos">Python</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+67★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos">49,223★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos/blob/master/LICENSE">MIT</a> · <a target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos/commit/67b630e67f6a18c9e9be918d9b4337c960db1e9a">最近提交 67b630e（2026-04-13 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcommervinpraisonpraisonaireadmemervinpraisonpraisonaia"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcommervinpraisonpraisonaireadmemervinpraisonpraisonaia"></a> <a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI#readme">MervinPraison/PraisonAI</a></h3>
+<p>PraisonAI 是 Python Agent 栈，把 Agents、Bot、Code、MCP 和 Train 拆成可安装组件，支持记忆、工作流、工具、沙箱、消息渠道，并可通过 Ollama 在没有 API key 的情况下完全离线运行（<a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI#readme">README</a>）。它适合想把 Agent 放进本机、编辑器或受监管环境的开发者；限制是面向监管团队的 Private AI 仍处于 early access，本地运行仍需要准备 Ollama、模型和硬件，工具函数还必须自行避免把未经验证的输入交给 <code>eval</code>、<code>exec</code> 或 <code>subprocess</code>（<a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI/blob/main/LICENSE">MIT 许可证</a>）。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI">Python</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+31★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI">10,453★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI/blob/main/LICENSE">MIT</a> · <a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI/commit/62411ceb5987a06eb498d1c7bf67e871ccf418bd">最近提交 62411ce（2026-12-14 UTC）</a> · <a target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI/releases/tag/v4.9.0">Release v4.9.0（2026-12-10 UTC）</a></p>
+<h3 id="a-hrefhttpsgithubcomabhinavxdlibredeskreadmeabhinavxdlibredeska"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomabhinavxdlibredeskreadmeabhinavxdlibredeska"></a> <a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk#readme">abhinavxd/libredesk</a></h3>
+<p>LibreDesk 是单二进制、自托管客服系统，把邮件、实时聊天、WhatsApp、知识库、AI 助手、Copilot、自动分派、SLA、SSO 和 Webhook 放进同一个工作台（<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk#readme">README</a>）。它适合研究轻量客服产品如何在不依赖大型 SaaS 的情况下组合渠道与自动化；限制是 <a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/blob/main/docker-compose.yml">Docker Compose 部署</a>仍要配合 Postgres 和 Redis，WhatsApp 需要 Meta Cloud API，商业改造还要核对 <a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/blob/main/LICENSE">AGPL-3.0</a> 义务。</p>
+<p>主要语言：<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk">Go</a> · 日榜新增：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">+134★</a> · API 总星标：<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk">4,531★</a> · 许可证：<a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/blob/main/LICENSE">AGPL-3.0</a> · <a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/commit/554b77bd6125e83a8262c7ad49a5ab506b0b7b3a">最近提交 554b77b（2026-12-13 UTC）</a> · <a target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk/releases/tag/v2.10.0">Release v2.10.0（2026-12-02 UTC）</a></p>
+<h2 id="快速浏览"><a class="markdownIt-Anchor" href="#快速浏览"></a> 快速浏览</h2>
 <div class="briefing-quick-list">
-<p><a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme"><span class="briefing-quick-item__source">上下文治理 · JavaScript · +1,059/日
-· 39,768★</span><span class="briefing-quick-item__body"><strong>mksglu/context-mode</strong><small>把大段工具输出留在本地索引，只将
-Agent 需要的部分送回上下文。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme"><span class="briefing-quick-item__source">安全审计 · JavaScript · +820/日 ·
-87,387★</span><span class="briefing-quick-item__body"><strong>cloudflare/security-audit-skill</strong><small>把代码审计、分支复核和隔离复现做成可重复的
-Agent skill。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor#readme"><span class="briefing-quick-item__source">实时信息面 · TypeScript · +604/日 ·
-94,584★</span><span class="briefing-quick-item__body"><strong>koala73/worldmonitor</strong><small>把实时全球信息铺到
-Web、桌面、终端、SDK 和 MCP。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon#readme"><span class="briefing-quick-item__source">安全执行 · TypeScript · +83/日 ·
-53,729★</span><span class="briefing-quick-item__body"><strong>KeygraphHQ/shannon</strong><small>用真实可复现的利用证据筛选
-Web 应用漏洞。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme"><span class="briefing-quick-item__source">本地推理 · Rust · +202/日 ·
-40,477★</span><span class="briefing-quick-item__body"><strong>AlexsJones/llmfit</strong><small>根据你的
-CPU、内存和 GPU 选择能真正运行的模型。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme"><span class="briefing-quick-item__source">个人 Agent · Python · +576/日 ·
-271,944★</span><span class="briefing-quick-item__body"><strong>NousResearch/hermes-agent</strong><small>把记忆、技能、消息网关、定时任务和子
-Agent 组成运行时。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos#readme"><span class="briefing-quick-item__source">金融时序 · Python · +67/日 ·
-49,223★</span><span class="briefing-quick-item__body"><strong>shiyu-coder/Kronos</strong><small>把金融
-K 线 token 化，再用基础模型学习市场序列。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI#readme"><span class="briefing-quick-item__source">离线 Agent · Python · +31/日 ·
-10,453★</span><span class="briefing-quick-item__body"><strong>MervinPraison/PraisonAI</strong><small>把本地模型、Bot、MCP、工作流和沙箱收进
-Python 栈。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
-<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk#readme"><span class="briefing-quick-item__source">自托管客服 · Go · +134/日 ·
-4,531★</span><span class="briefing-quick-item__body"><strong>abhinavxd/libredesk</strong><small>用单二进制整合邮件、实时聊天、WhatsApp
-和 AI 客服流程。</small></span><span class="briefing-quick-item__arrow">↗</span></a></p>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/mksglu/context-mode#readme"><span class="briefing-quick-item__source">上下文治理 · JavaScript · +1,059/日 · 39,768★</span><span class="briefing-quick-item__body"><strong>mksglu/context-mode</strong><small>把大段工具输出留在本地索引，只将 Agent 需要的部分送回上下文。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/cloudflare/security-audit-skill#readme"><span class="briefing-quick-item__source">安全审计 · JavaScript · +820/日 · 87,387★</span><span class="briefing-quick-item__body"><strong>cloudflare/security-audit-skill</strong><small>把代码审计、分支复核和隔离复现做成可重复的 Agent skill。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/koala73/worldmonitor#readme"><span class="briefing-quick-item__source">实时信息面 · TypeScript · +604/日 · 94,584★</span><span class="briefing-quick-item__body"><strong>koala73/worldmonitor</strong><small>把实时全球信息铺到 Web、桌面、终端、SDK 和 MCP。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/KeygraphHQ/shannon#readme"><span class="briefing-quick-item__source">安全执行 · TypeScript · +83/日 · 53,729★</span><span class="briefing-quick-item__body"><strong>KeygraphHQ/shannon</strong><small>用真实可复现的利用证据筛选 Web 应用漏洞。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/AlexsJones/llmfit#readme"><span class="briefing-quick-item__source">本地推理 · Rust · +202/日 · 40,477★</span><span class="briefing-quick-item__body"><strong>AlexsJones/llmfit</strong><small>根据你的 CPU、内存和 GPU 选择能真正运行的模型。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme"><span class="briefing-quick-item__source">个人 Agent · Python · +576/日 · 271,944★</span><span class="briefing-quick-item__body"><strong>NousResearch/hermes-agent</strong><small>把记忆、技能、消息网关、定时任务和子 Agent 组成运行时。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/shiyu-coder/Kronos#readme"><span class="briefing-quick-item__source">金融时序 · Python · +67/日 · 49,223★</span><span class="briefing-quick-item__body"><strong>shiyu-coder/Kronos</strong><small>把金融 K 线 token 化，再用基础模型学习市场序列。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/MervinPraison/PraisonAI#readme"><span class="briefing-quick-item__source">离线 Agent · Python · +31/日 · 10,453★</span><span class="briefing-quick-item__body"><strong>MervinPraison/PraisonAI</strong><small>把本地模型、Bot、MCP、工作流和沙箱收进 Python 栈。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/abhinavxd/libredesk#readme"><span class="briefing-quick-item__source">自托管客服 · Go · +134/日 · 4,531★</span><span class="briefing-quick-item__body"><strong>abhinavxd/libredesk</strong><small>用单二进制整合邮件、实时聊天、WhatsApp 和 AI 客服流程。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
 </div>
 
                 
@@ -640,9 +445,9 @@ Python 栈。</small></span><span class="briefing-quick-item__arrow">↗</span><
       
         <a href="/tags/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/" class="print-no-link">#上下文工程</a>
       
-        <a href="/tags/%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86/" class="print-no-link">#本地推理</a>
-      
         <a href="/tags/%E5%AE%89%E5%85%A8%E5%B7%A5%E7%A8%8B/" class="print-no-link">#安全工程</a>
+      
+        <a href="/tags/%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86/" class="print-no-link">#本地推理</a>
       
         <a href="/tags/Rust/" class="print-no-link">#Rust</a>
       
