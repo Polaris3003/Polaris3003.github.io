@@ -1,0 +1,834 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/icon.JPG">
+  <link rel="icon" href="/img/icon.JPG">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Polaris">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="GITHUB TRENDING · 2026.12.26   今天的项目把 Agent 带到手机和终端，也把代码审查、运行追踪与生成式界面接进更完整的工作流。下面挑出 8 个有可读实现或近期版本信号的仓库，日增星标只作热度快照，技术判断以项目文档和版本记录为准。   Agent 多端入口ACP 终端代码审查可观测性生成式界面本地语音">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2026-12-26 GitHub 热榜简报：Agent 入口走向手机与终端，代码验证与 GenUI 并进">
+<meta property="og:url" content="https://www.polarisac.top/2026/12/26/daily-github-trending-2026-12-26/index.html">
+<meta property="og:site_name" content="Polarisのblog">
+<meta property="og:description" content="GITHUB TRENDING · 2026.12.26   今天的项目把 Agent 带到手机和终端，也把代码审查、运行追踪与生成式界面接进更完整的工作流。下面挑出 8 个有可读实现或近期版本信号的仓库，日增星标只作热度快照，技术判断以项目文档和版本记录为准。   Agent 多端入口ACP 终端代码审查可观测性生成式界面本地语音">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.polarisac.top/img/covers/pixiv-weekly/2026-06-20/pixiv-rank-003-146019366.jpg">
+<meta property="article:published_time" content="2026-12-26T02:20:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:33:22.990Z">
+<meta property="article:author" content="Polaris">
+<meta property="article:tag" content="GitHub">
+<meta property="article:tag" content="开源">
+<meta property="article:tag" content="开发工具">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="GenUI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.polarisac.top/img/covers/pixiv-weekly/2026-06-20/pixiv-rank-003-146019366.jpg">
+  
+  
+  
+  <title>2026-12-26 GitHub 热榜简报：Agent 入口走向手机与终端，代码验证与 GenUI 并进 - Polarisのblog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css">
+<link rel="stylesheet" href="//cdn.jsdelivr.net/gh/bynotes/texiao/source/css/shubiao.css# 鼠标指针.css">
+<link rel="stylesheet" href="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/scroll.css">
+<link rel="stylesheet" href="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/gradient.css">
+<link rel="stylesheet" href="//cdn.jsdelivr.net/gh/bynotes/texiao/source/css/gundongtiao.css# 滚动条颜色.css">
+<link rel="stylesheet" href="/css/cloudedGlass.css">
+<link rel="stylesheet" href="/css/mac.css">
+<link rel="stylesheet" href="/css/scrollAnimation.css">
+<link rel="stylesheet" href="/css/quantDoc.css">
+<link rel="stylesheet" href="/css/dailyBriefing.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"www.polarisac.top","root":"/","version":"1.9.7","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":"4619a4e86212bdbd71da264ccce66185","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":"TWgwMoIn138RL2suCBNDihzh-MdYXbMMI","app_key":"pVouTJxhL8gR9SmK3t9P5Vvn","server_url":null,"path":"window.location.pathname","ignore_local":true}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+    <!-- Baidu Analytics -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        var _hmt = _hmt || [];
+        (function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?4619a4e86212bdbd71da264ccce66185";
+          var s = document.getElementsByTagName("script")[0];
+          s.parentNode.insertBefore(hm, s);
+        })();
+      }
+    </script>
+  
+
+  
+    <!-- Google tag (gtag.js) -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        Fluid.utils.createScript("https://www.googletagmanager.com/gtag/js?id=", function() {
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', '');
+        });
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+  
+<!-- hexo injector head_end start --><script> let HEXO_MMEDIA_DATA = { js: [], css: [], aplayerData: [], metingData: [], artPlayerData: [], dplayerData: []}; </script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Polarisのblog" type="application/atom+xml">
+</head>
+
+
+<body><!-- hexo injector body_begin start --><div id="web_bg"></div><!-- hexo injector body_begin end -->
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Polaris</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/covers/pixiv-weekly/2026-08-30/pixiv-rank-012-148845010.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="2026-12-26 GitHub 热榜简报：Agent 入口走向手机与终端，代码验证与 GenUI 并进"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-26 10:20" pubdate>
+          2026年12月26日 上午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1.5k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          13 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="leancloud-page-views-container" class="post-meta" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="leancloud-page-views"></span> 次
+        </span>
+        
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">2026-12-26 GitHub 热榜简报：Agent 入口走向手机与终端，代码验证与 GenUI 并进</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <div class="briefing-masthead">
+  <p class="briefing-masthead__eyebrow">GITHUB TRENDING · 2026.12.26</p>
+  <p>今天的项目把 Agent 带到手机和终端，也把代码审查、运行追踪与生成式界面接进更完整的工作流。下面挑出 8 个有可读实现或近期版本信号的仓库，日增星标只作热度快照，技术判断以项目文档和版本记录为准。</p>
+  <div class="briefing-masthead__topics"><span>Agent 多端入口</span><span>ACP 终端</span><span>代码审查</span><span>可观测性</span><span>生成式界面</span><span>本地语音</span></div>
+</div>
+<span id="more"></span>
+<h2 id="今日要点"><a class="markdownIt-Anchor" href="#今日要点"></a> 今日要点</h2>
+<p>Agent 的使用入口继续从桌面扩展到不同终端：<a target="_blank" rel="noopener" href="https://github.com/ccch1mneyyy/dsh-Go#readme">dsh-Go</a> 面向移动与桌面设备，<a target="_blank" rel="noopener" href="https://github.com/ccch1mneyyy/dsh-TUI#readme">dsh-TUI</a> 则接入 ACP 后端。开发流程里的验证环节也在变厚，<a target="_blank" rel="noopener" href="https://github.com/alibaba/open-code-review#readme">Open Code Review</a> 聚焦代码审查，<a target="_blank" rel="noopener" href="https://github.com/mlflow/mlflow#readme">MLflow</a> 将追踪、评估和回归测试连起来。</p>
+<p>界面与设备侧有两种更具体的探索：<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme">OpenUI</a> 用结构化流式内容生成多端界面，<a target="_blank" rel="noopener" href="https://github.com/Gamer92000/echo-dot-assist#readme">echo-dot-assist</a> 尝试把 Echo 设备接入 Home Assistant 语音管线。它们一个受前端组件能力限制，一个保留 Echo 原有的麦克风前端与唤醒词引擎，部署前都需要看清边界。</p>
+<h2 id="值得尝试"><a class="markdownIt-Anchor" href="#值得尝试"></a> 值得尝试</h2>
+<h3 id="a-hrefhttpsgithubcomccch1mneyyydsh-goreadmeccch1mneyyydsh-goa"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomccch1mneyyydsh-goreadmeccch1mneyyydsh-goa"></a> <a target="_blank" rel="noopener" href="https://github.com/ccch1mneyyy/dsh-Go#readme">ccch1mneyyy/dsh-Go</a></h3>
+<p>这个 Dart 客户端让用户从移动端和桌面端连接 DSH 服务，远程查看和管理 Agent 会话；<a target="_blank" rel="noopener" href="https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.3.3">v2.3.3</a> 延续了多端控制能力。它适合想观察 Agent 如何从本机 IDE 扩展到随身入口的开发者，但这是社区客户端，macOS 安装包未公证、iOS 构建未签名，核心许可为 AGPL-3.0，SDK 与示例另用 MIT（<a target="_blank" rel="noopener" href="https://github.com/ccch1mneyyy/dsh-Go/blob/main/LICENSE">许可与仓库说明</a>）。</p>
+<p>主要语言：Dart · 日榜新增：+2,386★ · 总星标：77,546★ · 许可证：AGPL-3.0（SDK/示例 MIT） · 最近 Release：<a target="_blank" rel="noopener" href="https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.3.3">v2.3.3（12 月 23 日）</a></p>
+<h3 id="a-hrefhttpsgithubcomccch1mneyyydsh-tuireadmeccch1mneyyydsh-tuia"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomccch1mneyyydsh-tuireadmeccch1mneyyydsh-tuia"></a> <a target="_blank" rel="noopener" href="https://github.com/ccch1mneyyy/dsh-TUI#readme">ccch1mneyyy/dsh-TUI</a></h3>
+<p>这是面向终端的 DSH 客户端，<a target="_blank" rel="noopener" href="https://github.com/ccch1mneyyy/dsh-TUI/releases/tag/v0.21.4">v0.21.4</a> 加入 ACP 后端支持，可连接 Antigravity、OpenCode、Gemini CLI、Qwen、Pi 等 Agent。它适合想在统一 TUI 中切换不同编码 Agent 的用户；实际能力取决于各后端声明的 ACP 支持，且 README 提醒 Windows 默认安全档案为 <code>danger-full-access/never approval</code>，敏感环境应先收紧权限。</p>
+<p>主要语言：TypeScript · 日榜新增：+55★ · 总星标：9,645★ · 许可证：MIT · 最近 Release：<a target="_blank" rel="noopener" href="https://github.com/ccch1mneyyy/dsh-TUI/releases/tag/v0.21.4">v0.21.4（12 月 25 日）</a></p>
+<h3 id="a-hrefhttpsgithubcomkalil0321reverse-api-engineerreadmekalil0321reverse-api-engineera"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomkalil0321reverse-api-engineerreadmekalil0321reverse-api-engineera"></a> <a target="_blank" rel="noopener" href="https://github.com/kalil0321/reverse-api-engineer#readme">kalil0321/reverse-api-engineer</a></h3>
+<p>它从浏览器流量或 HAR 记录整理接口，再生成 Python、JavaScript/TypeScript、Go 等语言的类型化客户端；<a target="_blank" rel="noopener" href="https://github.com/kalil0321/reverse-api-engineer/releases/tag/v0.19.0">v0.19.0</a> 增加隔离运行，以及按站点生成 CLI/MCP 的能力。适合需要把重复网页操作变成可维护 API 的工程师，但捕获内容可能带有 Cookie 或令牌，生成代码需审查，而且可选 sandbox 默认关闭。</p>
+<p>主要语言：Python · 日榜新增：+1,522★ · 总星标：11,443★ · 许可证：MIT · 最近 Release：<a target="_blank" rel="noopener" href="https://github.com/kalil0321/reverse-api-engineer/releases/tag/v0.19.0">v0.19.0（12 月 23 日）</a></p>
+<h3 id="a-hrefhttpsgithubcomalibabaopen-code-reviewreadmealibabaopen-code-reviewa"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomalibabaopen-code-reviewreadmealibabaopen-code-reviewa"></a> <a target="_blank" rel="noopener" href="https://github.com/alibaba/open-code-review#readme">alibaba/open-code-review</a></h3>
+<p>Open Code Review 把确定性规则与大模型审查组合起来，目标是把问题定位到代码行；<a target="_blank" rel="noopener" href="https://github.com/alibaba/open-code-review/releases/tag/v1.15.2">v1.15.2</a> 增加 DSH bundle 与 OCR 健康检查，并补充 SDK 重试配置。它适合希望把审查接入团队流水线的工程师，接入时仍需配置模型服务，模型给出的意见也要经过人工判断。</p>
+<p>主要语言：Go · 日榜新增：+455★ · 总星标：61,249★ · 许可证：Apache-2.0 · 最近 Release：<a target="_blank" rel="noopener" href="https://github.com/alibaba/open-code-review/releases/tag/v1.15.2">v1.15.2（12 月 25 日）</a></p>
+<h3 id="a-hrefhttpsgithubcommlflowmlflowreadmemlflowmlflowa"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcommlflowmlflowreadmemlflowmlflowa"></a> <a target="_blank" rel="noopener" href="https://github.com/mlflow/mlflow#readme">mlflow/mlflow</a></h3>
+<p>MLflow 3.19.0 把 trace 搜索、会话层级、从 trace 或 prompt 生成回归数据集等能力继续往模型应用开发流程里补；同版的 issue detection 仍标为实验功能（<a target="_blank" rel="noopener" href="https://github.com/mlflow/mlflow/releases/tag/v3.19.0">v3.19.0 Release</a>）。它适合已经在评估或追踪模型应用的团队；自托管检测能力需要数据库、后台任务和模型配置，实验性功能应先在测试环境验证。</p>
+<p>主要语言：Python · 日榜新增：+95★ · 总星标：30,244★ · 许可证：Apache-2.0 · 最近 Release：<a target="_blank" rel="noopener" href="https://github.com/mlflow/mlflow/releases/tag/v3.19.0">v3.19.0（12 月 21 日）</a></p>
+<h3 id="a-hrefhttpsgithubcomthesysdevopenuireadmethesysdevopenuia"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomthesysdevopenuireadmethesysdevopenuia"></a> <a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme">thesysdev/openui</a></h3>
+<p>OpenUI 提供一种结构化流式界面表达方式，让 Agent 回复可以逐步变成可交互 UI，并覆盖 React、Vue、Svelte、Angular、SwiftUI 和 Jetpack Compose 等客户端（<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme">README</a>）。它适合在聊天产品中试做生成式界面；最终效果受模型输出和已注册组件范围约束，接入前要核对目标框架支持情况。</p>
+<p>主要语言：TypeScript · 日榜新增：+301★ · 总星标：约 26,000★ · 许可证：MIT · 最近 Release：<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui/releases/tag/%40openuidev%2Fvue-lang%401.3.2">@openuidev/vue-lang 1.3.2（12 月 23 日）</a></p>
+<h3 id="a-hrefhttpsgithubcomgamer92000echo-dot-assistreadmegamer92000echo-dot-assista"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcomgamer92000echo-dot-assistreadmegamer92000echo-dot-assista"></a> <a target="_blank" rel="noopener" href="https://github.com/Gamer92000/echo-dot-assist#readme">Gamer92000/echo-dot-assist</a></h3>
+<p>这个 C 项目尝试把部分 Echo 设备改造成 Home Assistant 语音卫星；README 说明项目保留 Amazon 的麦克风处理与唤醒词引擎，并声称通过防火墙阻断 Amazon 云连接（<a target="_blank" rel="noopener" href="https://github.com/Gamer92000/echo-dot-assist#readme">README</a>）。它适合熟悉嵌入式设备、愿意承担刷机风险的 Home Assistant 用户，但作者标注项目由 AI 辅助编写、未经审计且只在少量设备试用，解锁和写入系统分区也可能导致设备变砖。</p>
+<p>主要语言：C · 日榜新增：+293★ · 总星标：3,736★ · 许可证：MIT · 最近 Release：<a target="_blank" rel="noopener" href="https://github.com/Gamer92000/echo-dot-assist/releases/tag/v2026.12.25.032604-beta">beta v2026.12.25.032604（12 月 25 日）</a></p>
+<h3 id="a-hrefhttpsgithubcom0x0funkyagent-sprite-forgereadme0x0funkyagent-sprite-forgea"><a class="markdownIt-Anchor" href="#a-hrefhttpsgithubcom0x0funkyagent-sprite-forgereadme0x0funkyagent-sprite-forgea"></a> <a target="_blank" rel="noopener" href="https://github.com/0x0funky/agent-sprite-forge#readme">0x0funky/agent-sprite-forge</a></h3>
+<p>Agent Sprite Forge 是围绕 2D 精灵图和浏览器小游戏素材的技能与工具链，<a target="_blank" rel="noopener" href="https://github.com/0x0funky/agent-sprite-forge/releases/tag/v1.0.1">v1.0.1</a> 修复了洋红背景移除问题。它适合做原型或学习生成式美术资产流水线的开发者；生成结果仍需要人工检查边缘和背景残留，不能把自动抠图视为稳定的专业美术流程。</p>
+<p>主要语言：Python · 日榜新增：+127★ · 总星标：7,395★ · 许可证：MIT · 最近 Release：<a target="_blank" rel="noopener" href="https://github.com/0x0funky/agent-sprite-forge/releases/tag/v1.0.1">v1.0.1（12 月 25 日）</a></p>
+<h2 id="快速浏览"><a class="markdownIt-Anchor" href="#快速浏览"></a> 快速浏览</h2>
+<div class="briefing-quick-list">
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/ccch1mneyyy/dsh-Go#readme"><span class="briefing-quick-item__source">多端 Agent · Dart · +2,386/日 · 77,546★</span><span class="briefing-quick-item__body"><strong>ccch1mneyyy/dsh-Go</strong><small>把 DSH 会话管理带到移动端和桌面端。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/ccch1mneyyy/dsh-TUI#readme"><span class="briefing-quick-item__source">ACP 终端 · TypeScript · +55/日 · 9,645★</span><span class="briefing-quick-item__body"><strong>ccch1mneyyy/dsh-TUI</strong><small>用一个 TUI 接入多个 ACP 编码 Agent。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/kalil0321/reverse-api-engineer#readme"><span class="briefing-quick-item__source">API 逆向 · Python · +1,522/日 · 11,443★</span><span class="briefing-quick-item__body"><strong>kalil0321/reverse-api-engineer</strong><small>把站点请求整理成可调用的类型化客户端。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/alibaba/open-code-review#readme"><span class="briefing-quick-item__source">代码审查 · Go · +455/日 · 61,249★</span><span class="briefing-quick-item__body"><strong>alibaba/open-code-review</strong><small>把规则检查与模型审查放进代码流水线。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/mlflow/mlflow#readme"><span class="briefing-quick-item__source">模型追踪 · Python · +95/日 · 30,244★</span><span class="briefing-quick-item__body"><strong>mlflow/mlflow</strong><small>连接 trace、评估和回归数据集。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/thesysdev/openui#readme"><span class="briefing-quick-item__source">生成式 UI · TypeScript · +301/日 · 约 26,000★</span><span class="briefing-quick-item__body"><strong>thesysdev/openui</strong><small>让模型逐步输出结构化、可交互界面。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/Gamer92000/echo-dot-assist#readme"><span class="briefing-quick-item__source">HA 语音设备 · C · +293/日 · 3,736★</span><span class="briefing-quick-item__body"><strong>Gamer92000/echo-dot-assist</strong><small>探索把 Echo 硬件接入 Home Assistant。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+  <a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/0x0funky/agent-sprite-forge#readme"><span class="briefing-quick-item__source">像素素材 · Python · +127/日 · 7,395★</span><span class="briefing-quick-item__body"><strong>0x0funky/agent-sprite-forge</strong><small>用技能和工具链制作精灵图与游戏素材。</small></span><span class="briefing-quick-item__arrow">↗</span></a>
+</div>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/GitHub-%E7%83%AD%E6%A6%9C/" class="category-chain-item">GitHub 热榜</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/GitHub/" class="print-no-link">#GitHub</a>
+      
+        <a href="/tags/%E5%BC%80%E6%BA%90/" class="print-no-link">#开源</a>
+      
+        <a href="/tags/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" class="print-no-link">#开发工具</a>
+      
+        <a href="/tags/Agent/" class="print-no-link">#Agent</a>
+      
+        <a href="/tags/GenUI/" class="print-no-link">#GenUI</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>2026-12-26 GitHub 热榜简报：Agent 入口走向手机与终端，代码验证与 GenUI 并进</div>
+      <div>https://www.polarisac.top/2026/12/26/daily-github-trending-2026-12-26/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Polaris</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月26日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/26/daily-briefing-2026-12-26/" title="每日信息简报｜2026 年 12 月 26 日">
+                        <span class="hidden-mobile">每日信息简报｜2026 年 12 月 26 日</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <div> <span id="timeDate">载入天数...</span> <span id="times">载入时分秒...</span> <script src="/js/duration.js"></script> </div> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="leancloud-site-pv-container" style="display: none">
+        总访问量 
+        <span id="leancloud-site-pv"></span>
+         次
+      </span>
+    
+    
+      <span id="leancloud-site-uv-container" style="display: none">
+        总访客数 
+        <span id="leancloud-site-uv"></span>
+         人
+      </span>
+    
+    
+
+  
+</div>
+
+  
+  
+    <!-- 备案信息 ICP for China -->
+    <div class="beian">
+  <span>
+    <a href="http://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">
+      京ICP证123456号
+    </a>
+  </span>
+  
+    
+      <span>
+        <a
+          href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=12345678"
+          rel="nofollow noopener"
+          class="beian-police"
+          target="_blank"
+        >
+          
+            <span style="visibility: hidden; width: 0">|</span>
+            <img src="/img/police_beian.png" srcset="/img/loading.gif" lazyload alt="police-icon"/>
+          
+          <span>京公网安备12345678号</span>
+        </a>
+      </span>
+    
+  
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script defer src="/js/leancloud.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/DynamicLine.js"></script>
+<script src="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/DynamicRibbon.min.js"></script>
+<script src="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/star.min.js"></script>
+<script src="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/snowflake.min.js"></script>
+<script src="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/love.min.js"></script>
+<script src="/js/scrollAnimation.js"></script>
+<script src="//cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script>
+<script src="//cdn.jsdelivr.net/gh/metowolf/MetingJS@1.2/dist/Meting.min.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+<!-- hexo injector body_end start --><script src="/assets/mmedia/mmedia-loader.js"></script><script src="/js/backgroundize.js"></script><!-- hexo injector body_end end --><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"/live2dw/assets/koharu.model.json"},"display":{"position":"right","width":150,"height":300},"mobile":{"show":true},"react":{"opacity":0.7},"log":false});</script></body>
+</html>
