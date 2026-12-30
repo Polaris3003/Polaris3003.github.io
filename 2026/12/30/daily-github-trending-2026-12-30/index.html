@@ -1,0 +1,938 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/icon.JPG">
+  <link rel="icon" href="/img/icon.JPG">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Polaris">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="GITHUB TRENDING · 2026.12.30   今天的项目把 Agent 接到更多数据源、消息入口和本地创作环境，也把设计审查与安全执行做成可组合的工具链。星标只反映当日热度；下面的判断以仓库说明、版本记录和许可信息为准。   多平台数据接入Agent 工作流本地媒体生成界面设计检查隔离式安全测试">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2026-12-30 GitHub 热榜简报：Agent 数据入口扩张，本地创作工具走向可执行">
+<meta property="og:url" content="https://www.polarisac.top/2026/12/30/daily-github-trending-2026-12-30/index.html">
+<meta property="og:site_name" content="Polarisのblog">
+<meta property="og:description" content="GITHUB TRENDING · 2026.12.30   今天的项目把 Agent 接到更多数据源、消息入口和本地创作环境，也把设计审查与安全执行做成可组合的工具链。星标只反映当日热度；下面的判断以仓库说明、版本记录和许可信息为准。   多平台数据接入Agent 工作流本地媒体生成界面设计检查隔离式安全测试">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.polarisac.top/img/covers/pixiv-weekly/2026-06-20/pixiv-rank-006-146021321.jpg">
+<meta property="article:published_time" content="2026-12-30T02:20:00.000Z">
+<meta property="article:modified_time" content="2026-12-30T02:20:27.484Z">
+<meta property="article:author" content="Polaris">
+<meta property="article:tag" content="GitHub">
+<meta property="article:tag" content="开源">
+<meta property="article:tag" content="开发工具">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="本地 AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.polarisac.top/img/covers/pixiv-weekly/2026-06-20/pixiv-rank-006-146021321.jpg">
+  
+  
+  
+  <title>2026-12-30 GitHub 热榜简报：Agent 数据入口扩张，本地创作工具走向可执行 - Polarisのblog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css">
+<link rel="stylesheet" href="//cdn.jsdelivr.net/gh/bynotes/texiao/source/css/shubiao.css# 鼠标指针.css">
+<link rel="stylesheet" href="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/scroll.css">
+<link rel="stylesheet" href="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/gradient.css">
+<link rel="stylesheet" href="//cdn.jsdelivr.net/gh/bynotes/texiao/source/css/gundongtiao.css# 滚动条颜色.css">
+<link rel="stylesheet" href="/css/cloudedGlass.css">
+<link rel="stylesheet" href="/css/mac.css">
+<link rel="stylesheet" href="/css/scrollAnimation.css">
+<link rel="stylesheet" href="/css/quantDoc.css">
+<link rel="stylesheet" href="/css/dailyBriefing.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"www.polarisac.top","root":"/","version":"1.9.7","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":"4619a4e86212bdbd71da264ccce66185","google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":"TWgwMoIn138RL2suCBNDihzh-MdYXbMMI","app_key":"pVouTJxhL8gR9SmK3t9P5Vvn","server_url":null,"path":"window.location.pathname","ignore_local":true}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+    <!-- Baidu Analytics -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        var _hmt = _hmt || [];
+        (function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?4619a4e86212bdbd71da264ccce66185";
+          var s = document.getElementsByTagName("script")[0];
+          s.parentNode.insertBefore(hm, s);
+        })();
+      }
+    </script>
+  
+
+  
+    <!-- Google tag (gtag.js) -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        Fluid.utils.createScript("https://www.googletagmanager.com/gtag/js?id=", function() {
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', '');
+        });
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+  
+<!-- hexo injector head_end start --><script> let HEXO_MMEDIA_DATA = { js: [], css: [], aplayerData: [], metingData: [], artPlayerData: [], dplayerData: []}; </script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Polarisのblog" type="application/atom+xml">
+</head>
+
+
+<body><!-- hexo injector body_begin start --><div id="web_bg"></div><!-- hexo injector body_begin end -->
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Polaris</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/covers/pixiv-weekly/2026-10-25/pixiv-rank-003-150971777.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="2026-12-30 GitHub 热榜简报：Agent 数据入口扩张，本地创作工具走向可执行"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-30 10:20" pubdate>
+          2026年12月30日 上午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1.7k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          15 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="leancloud-page-views-container" class="post-meta" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="leancloud-page-views"></span> 次
+        </span>
+        
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">2026-12-30 GitHub 热榜简报：Agent 数据入口扩张，本地创作工具走向可执行</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <div class="briefing-masthead">
+<p class="briefing-masthead__eyebrow">
+GITHUB TRENDING · 2026.12.30
+</p>
+<p>
+今天的项目把 Agent
+接到更多数据源、消息入口和本地创作环境，也把设计审查与安全执行做成可组合的工具链。星标只反映当日热度；下面的判断以仓库说明、版本记录和许可信息为准。
+</p>
+<div class="briefing-masthead__topics">
+<span>多平台数据接入</span><span>Agent
+工作流</span><span>本地媒体生成</span><span>界面设计检查</span><span>隔离式安全测试</span>
+</div>
+</div>
+<span id="more"></span>
+<h2 id="今日要点">今日要点</h2>
+<p>Agent
+正从单一聊天入口走向具体的数据和账户接口：<a target="_blank" rel="noopener" href="https://github.com/thisnick/agent-wechat#readme">agent-wechat</a>
+提供桌面、CLI、HTTP/WebSocket 与 OpenClaw
+接入，<a target="_blank" rel="noopener" href="https://github.com/Panniantong/Agent-Reach#readme">Agent-Reach</a>
+把多个网站和内容平台组织到一个本地
+CLI，<a target="_blank" rel="noopener" href="https://github.com/Thysrael/Horizon#readme">Horizon</a>
+则让个人简报接入 Bluesky、GitHub Trending
+等来源。边界也更具体了：平台登录态、模型配置和内容抽取质量仍要逐项检查。</p>
+<p>另一条线是让创作和审查进入可执行工作流：<a target="_blank" rel="noopener" href="https://github.com/0x0funky/agent-sprite-forge#readme">Agent
+Sprite Forge</a>
+把素材生成延伸到动画和可玩的浏览器游戏，<a target="_blank" rel="noopener" href="https://github.com/shinyobjectz/raea#readme">raea</a>
+让 Agent 编写 React/TypeScript 并在本地 GPU
+上渲染，<a target="_blank" rel="noopener" href="https://github.com/pbakaus/impeccable#readme">Impeccable</a>
+为界面设计提供可调用的审查命令。Hermes 的长时任务和 Decepticon
+的隔离红队执行，也展示了 Agent
+从回答问题走向持续运行时需要面对的调度与权限边界。</p>
+<h2 id="值得尝试">值得尝试</h2>
+<h3 id="bittersecuritydecepticon"><a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon#readme">BitterSecurity/Decepticon</a></h3>
+<p>Decepticon
+面向获授权的红队演练，把侦察、利用和后渗透编排成多阶段流程；README
+描述了 16 个专门 Agent、持久交互式终端，以及与管理网络分离的 Kali
+沙箱。它适合安全团队研究多 Agent 编排与隔离执行，但正式 OSS Release 仍是
+v2.2.2（10 月 28 日），README 明确说明主分支中的 Rust/Quantum
+迁移尚未发布，不能把开发分支能力当成现成安装包。</p>
+<p>主要语言：Python · 日榜新增：+2,508★ · 总星标：30.4k★ ·
+许可证：Apache-2.0 · 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon/releases/tag/v2.2.2">v2.2.2（10
+月 28 日）</a>；主分支 API
+最近推送：<a target="_blank" rel="noopener" href="https://api.github.com/repos/BitterSecurity/Decepticon">12
+月 29 日</a></p>
+<h3 id="x0funkyagent-sprite-forge"><a target="_blank" rel="noopener" href="https://github.com/0x0funky/agent-sprite-forge#readme">0x0funky/agent-sprite-forge</a></h3>
+<p>它把角色参考图、像素素材、动作帧、地图和浏览器小游戏串成一条
+coding-agent 工作流；最新的
+<a target="_blank" rel="noopener" href="https://github.com/0x0funky/agent-sprite-forge/releases/tag/v1.2.1">v1.2.1</a>
+增加成品帧预览
+GIF，并修正多处动画、地图和导出问题。适合做游戏原型或研究生成式美术资产的工程师；生成流程仍依赖外部图像/视频模型，新游戏目前输出为
+HTML 页面，不能直接当作完整 Godot/Unity 工程。</p>
+<p>主要语言：Python · 日榜新增：+2,086★ · 总星标：13.1k★ · 许可证：MIT ·
+最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/0x0funky/agent-sprite-forge/releases/tag/v1.2.1">v1.2.1（12
+月 29 日）</a></p>
+<h3 id="thisnickagent-wechat"><a target="_blank" rel="noopener" href="https://github.com/thisnick/agent-wechat#readme">thisnick/agent-wechat</a></h3>
+<p>这是一个 Rust
+编写的非官方微信客户端替代方案，桌面程序、<code>wx</code>
+CLI、HTTP/WebSocket API 和 OpenClaw
+插件共用同一套协议后端。<a target="_blank" rel="noopener" href="https://github.com/thisnick/agent-wechat/releases/tag/v4.18.0">v4.18.0</a>
+增加了 WeChat ClawBot
+会话的读写与部分媒体支持；不支持的消息类型会明确拒绝，且单文件限制为 25
+MB，微信协议或服务端变化也可能影响兼容性。</p>
+<p>主要语言：Rust · 日榜新增：+1,877★ · 总星标：5.2k★ ·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/thisnick/agent-wechat/blob/main/LICENSE">MIT</a>
+· 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/thisnick/agent-wechat/releases/tag/v4.18.0">v4.18.0（12
+月 26 日）</a></p>
+<h3 id="panniantongagent-reach"><a target="_blank" rel="noopener" href="https://github.com/Panniantong/Agent-Reach#readme">Panniantong/Agent-Reach</a></h3>
+<p>Agent-Reach 用一个 CLI 为 AI Agent
+提供多平台阅读和搜索入口，涵盖视频字幕、社交内容和 GitHub
+文件等任务；<a target="_blank" rel="noopener" href="https://github.com/Panniantong/Agent-Reach/releases/tag/v1.6.3">v1.6.3</a>
+改进了 YouTube 字幕选择、网页限流回退和 GitHub 文件/Release
+页读取。它适合做跨站研究与资料整理，部分渠道需要登录或本机配置；README
+也同时介绍了单独收费的托管云服务，需与本地 MIT 版本区分。</p>
+<p>主要语言：Python · 日榜新增：+1,676★ · 总星标：130k★ ·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/Panniantong/Agent-Reach/blob/main/LICENSE">MIT</a>
+· 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/Panniantong/Agent-Reach/releases/tag/v1.6.3">v1.6.3（12
+月 22 日）</a></p>
+<h3 id="thysraelhorizon"><a target="_blank" rel="noopener" href="https://github.com/Thysrael/Horizon#readme">Thysrael/Horizon</a></h3>
+<p>Horizon
+是可自托管的新闻雷达，能按不同处理配置采集、评分和整理日常简报；<a target="_blank" rel="noopener" href="https://github.com/Thysrael/Horizon/releases/tag/v2.1.0">v2.1.0</a>
+新增 Bluesky、GitHub Trending、OpenBB
+与企业微信投递，并补上阿拉伯语和法语简报能力。它适合想把个人信息源和筛选规则放在自己环境中的读者，但来源抓取、模型回退和推送都依赖各自的网络与凭据配置。</p>
+<p>主要语言：Python · 日榜新增：+1,197★ · 总星标：23.8k★ ·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/Thysrael/Horizon/blob/main/LICENSE">MIT</a>
+· 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/Thysrael/Horizon/releases/tag/v2.1.0">v2.1.0（12
+月 28 日）</a></p>
+<h3 id="pbakausimpeccable"><a target="_blank" rel="noopener" href="https://github.com/pbakaus/impeccable#readme">pbakaus/impeccable</a></h3>
+<p>Impeccable 把界面设计词汇、改进命令和
+<code>critique</code>/<code>audit</code> 检查组织成 coding-agent
+技能，安装后可以让 Agent 按更明确的设计目标修改 Web
+UI。它适合前端开发者把界面打磨纳入日常审查；这类规则不能替代浏览器交互、无障碍和真实用户验证，项目
+GitHub API 最近推送记录为 12 月 29 日。</p>
+<p>主要语言：Rust · 日榜新增：+561★ · 总星标：133k★ ·
+许可证：<a target="_blank" rel="noopener" href="https://github.com/pbakaus/impeccable/blob/main/LICENSE">Apache-2.0</a>
+· 最近 API
+推送：<a target="_blank" rel="noopener" href="https://api.github.com/repos/pbakaus/impeccable">12 月 29
+日</a></p>
+<h3 id="nousresearchhermes-agent"><a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme">NousResearch/hermes-agent</a></h3>
+<p>Hermes 是带有持久记忆、技能和多平台网关的长时运行
+Agent；<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2">v1.1.2</a>
+加入了可选的“重复已完成任务”排程提示，主分支近期也修正了摘要压缩时引用锚点与后续更正的优先关系。它适合研究从单轮对话走向持续工作的
+Agent 运行时；GitHub API
+未识别出标准许可证，发布说明还列有浏览器版已知问题，采用前应先核对许可和部署边界。</p>
+<p>主要语言：Python · 日榜新增：+390★ · 总星标：278k★ · 许可证：GitHub
+API 为 NOASSERTION · 最近
+Release：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2">v1.1.2（12
+月 28 日）</a> ·
+最近提交：<a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent/commit/ee32223812b3f40544899c00672926c4119d6ec8">摘要压缩锚点修正（12
+月 29 日）</a></p>
+<h3 id="shinyobjectzraea"><a target="_blank" rel="noopener" href="https://github.com/shinyobjectz/raea#readme">shinyobjectz/raea</a></h3>
+<p>raea 让 Agent 编写 React/TypeScript，再用本地 GPU
+渲染视频、动态图形、3D 场景和游戏；README
+展示了可手动剪辑的时间线、可行走的 3D
+场景和本地素材索引。它适合探索生成式创作如何连接到可编辑工程，但作者明确标注软件仍处于实验阶段，尤其
+Linux 和 Windows 版本可能不稳定；GitHub API 的许可证字段为
+NOASSERTION。</p>
+<p>主要语言：TypeScript · 日榜新增：+295★ · 总星标：7.9k★ ·
+许可证：GitHub API 为 NOASSERTION · 最近 API
+推送：<a target="_blank" rel="noopener" href="https://api.github.com/repos/shinyobjectz/raea">12 月 30
+日</a></p>
+<h2 id="快速浏览">快速浏览</h2>
+<div class="briefing-quick-list">
+<p><a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/BitterSecurity/Decepticon#readme"><span class="briefing-quick-item__source">红队 Agent · Python · +2,508/日 ·
+30.4k★</span><span class="briefing-quick-item__body"><strong>BitterSecurity/Decepticon</strong><small>在
+Kali 沙箱里编排多阶段、获授权的红队工作。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/0x0funky/agent-sprite-forge#readme"><span class="briefing-quick-item__source">游戏素材生成 · Python · +2,086/日 ·
+13.1k★</span><span class="briefing-quick-item__body"><strong>0x0funky/agent-sprite-forge</strong><small>把参考图扩展成像素角色、动作帧和浏览器小游戏。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/thisnick/agent-wechat#readme"><span class="briefing-quick-item__source">微信客户端 API · Rust · +1,877/日 ·
+5.2k★</span><span class="briefing-quick-item__body"><strong>thisnick/agent-wechat</strong><small>用同一协议后端连接桌面、命令行和
+Agent。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/Panniantong/Agent-Reach#readme"><span class="briefing-quick-item__source">多平台搜索 · Python · +1,676/日 ·
+130k★</span><span class="briefing-quick-item__body"><strong>Panniantong/Agent-Reach</strong><small>把视频、社交平台和
+GitHub 阅读接入一个 CLI。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/Thysrael/Horizon#readme"><span class="briefing-quick-item__source">自托管简报 · Python · +1,197/日 ·
+23.8k★</span><span class="briefing-quick-item__body"><strong>Thysrael/Horizon</strong><small>用可配置的信息源与处理配置生成个人简报。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/pbakaus/impeccable#readme"><span class="briefing-quick-item__source">界面设计审查 · Rust · +561/日 ·
+133k★</span><span class="briefing-quick-item__body"><strong>pbakaus/impeccable</strong><small>为
+Agent 提供界面改进、批评与审查命令。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent#readme"><span class="briefing-quick-item__source">长时运行 Agent · Python · +390/日 ·
+278k★</span><span class="briefing-quick-item__body"><strong>NousResearch/hermes-agent</strong><small>把持久记忆、技能、网关与任务排程组合起来。</small></span><span class="briefing-quick-item__arrow">↗</span></a><br>
+<a class="briefing-quick-item" target="_blank" rel="noopener" href="https://github.com/shinyobjectz/raea#readme"><span class="briefing-quick-item__source">本地创作引擎 · TypeScript · +295/日
+· 7.9k★</span><span class="briefing-quick-item__body"><strong>shinyobjectz/raea</strong><small>让
+Agent 写 React/TypeScript 并在本机 GPU 上渲染。</small></span><span class="briefing-quick-item__arrow">↗</span></a></p>
+</div>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/GitHub-%E7%83%AD%E6%A6%9C/" class="category-chain-item">GitHub 热榜</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/GitHub/" class="print-no-link">#GitHub</a>
+      
+        <a href="/tags/%E5%BC%80%E6%BA%90/" class="print-no-link">#开源</a>
+      
+        <a href="/tags/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" class="print-no-link">#开发工具</a>
+      
+        <a href="/tags/Agent/" class="print-no-link">#Agent</a>
+      
+        <a href="/tags/%E6%9C%AC%E5%9C%B0-AI/" class="print-no-link">#本地 AI</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>2026-12-30 GitHub 热榜简报：Agent 数据入口扩张，本地创作工具走向可执行</div>
+      <div>https://www.polarisac.top/2026/12/30/daily-github-trending-2026-12-30/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Polaris</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月30日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/30/daily-briefing-2026-12-30/" title="每日信息简报｜2026 年 12 月 30 日">
+                        <span class="hidden-mobile">每日信息简报｜2026 年 12 月 30 日</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <div> <span id="timeDate">载入天数...</span> <span id="times">载入时分秒...</span> <script src="/js/duration.js"></script> </div> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="leancloud-site-pv-container" style="display: none">
+        总访问量 
+        <span id="leancloud-site-pv"></span>
+         次
+      </span>
+    
+    
+      <span id="leancloud-site-uv-container" style="display: none">
+        总访客数 
+        <span id="leancloud-site-uv"></span>
+         人
+      </span>
+    
+    
+
+  
+</div>
+
+  
+  
+    <!-- 备案信息 ICP for China -->
+    <div class="beian">
+  <span>
+    <a href="http://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">
+      京ICP证123456号
+    </a>
+  </span>
+  
+    
+      <span>
+        <a
+          href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=12345678"
+          rel="nofollow noopener"
+          class="beian-police"
+          target="_blank"
+        >
+          
+            <span style="visibility: hidden; width: 0">|</span>
+            <img src="/img/police_beian.png" srcset="/img/loading.gif" lazyload alt="police-icon"/>
+          
+          <span>京公网安备12345678号</span>
+        </a>
+      </span>
+    
+  
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script defer src="/js/leancloud.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/DynamicLine.js"></script>
+<script src="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/DynamicRibbon.min.js"></script>
+<script src="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/star.min.js"></script>
+<script src="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/snowflake.min.js"></script>
+<script src="//cdn.jsdelivr.net/gh/EmoryHuang/BlogBeautify@1.1/love.min.js"></script>
+<script src="/js/scrollAnimation.js"></script>
+<script src="//cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script>
+<script src="//cdn.jsdelivr.net/gh/metowolf/MetingJS@1.2/dist/Meting.min.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+<!-- hexo injector body_end start --><script src="/assets/mmedia/mmedia-loader.js"></script><script src="/js/backgroundize.js"></script><!-- hexo injector body_end end --><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"/live2dw/assets/koharu.model.json"},"display":{"position":"right","width":150,"height":300},"mobile":{"show":true},"react":{"opacity":0.7},"log":false});</script></body>
+</html>
